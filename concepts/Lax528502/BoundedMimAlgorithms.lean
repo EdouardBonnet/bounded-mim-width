@@ -57,6 +57,15 @@ axiom longestInducedPath (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPol
         branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
         Problem.longestInducedPath.Answer G (solve x)
 
+/-- A common word RAM minimizes deletion weight or hits all cycles through a marked vertex set. -/
+axiom feedback (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
+    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
+      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
+        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
+        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
+        (∀ cost : Fin n → ℕ, (Problem.weightedFeedback cost).Answer G (solve (input x (.weightedFeedback cost)))) ∧
+        (∀ marked : Finset (Fin n), (Problem.subsetFeedback marked).Answer G (solve (input x (.subsetFeedback marked))))
+
 /-- A common solver for every optimization problem in the corollary. -/
 axiom optimization (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
     ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧

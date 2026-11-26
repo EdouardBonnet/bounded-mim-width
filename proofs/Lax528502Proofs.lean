@@ -41,6 +41,8 @@ import Lax528502Proofs.ColoringMatrices
 import Lax528502Proofs.ColoringMembership
 import Lax528502Proofs.ColoringTests
 import Lax528502Proofs.ColoringWitness
+import Lax528502Proofs.ComponentCounts
+import Lax528502Proofs.ComponentProfiles
 import Lax528502Proofs.ComponentProgram
 import Lax528502Proofs.ComponentQueries
 import Lax528502Proofs.ComponentRows
@@ -53,8 +55,11 @@ import Lax528502Proofs.ContextSums
 import Lax528502Proofs.CountingBuffer
 import Lax528502Proofs.CountingLogic
 import Lax528502Proofs.CountingOutput
+import Lax528502Proofs.CountingPorts
 import Lax528502Proofs.CountingProgram
 import Lax528502Proofs.CountingTerms
+import Lax528502Proofs.CrossingProfiles
+import Lax528502Proofs.CutCodes
 import Lax528502Proofs.CutMatching
 import Lax528502Proofs.DecompositionTape
 import Lax528502Proofs.DegreeProfiles
@@ -62,6 +67,11 @@ import Lax528502Proofs.DisjointPaths
 import Lax528502Proofs.DominationAlgorithms
 import Lax528502Proofs.DominationProfiles
 import Lax528502Proofs.DominationProgram
+import Lax528502Proofs.EdgeCountProgram
+import Lax528502Proofs.EdgeCounts
+import Lax528502Proofs.EdgeRank
+import Lax528502Proofs.FeedbackProfiles
+import Lax528502Proofs.FeedbackProgram
 import Lax528502Proofs.FinitePass
 import Lax528502Proofs.FiniteQueries
 import Lax528502Proofs.FixedColoring
@@ -85,6 +95,7 @@ import Lax528502Proofs.HierarchyTree
 import Lax528502Proofs.IntervalColors
 import Lax528502Proofs.JointProfiles
 import Lax528502Proofs.ListTables
+import Lax528502Proofs.MarkedCycles
 import Lax528502Proofs.MarkerEdges
 import Lax528502Proofs.MarkerIndices
 import Lax528502Proofs.MatrixRead
@@ -93,6 +104,7 @@ import Lax528502Proofs.MergePhases
 import Lax528502Proofs.MergeTables
 import Lax528502Proofs.MinimumColoring
 import Lax528502Proofs.NeighborProfiles
+import Lax528502Proofs.OptimizationAlgorithms
 import Lax528502Proofs.OptimizationProgram
 import Lax528502Proofs.OptimizationStack
 import Lax528502Proofs.OptimizationTables
