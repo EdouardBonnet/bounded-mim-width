@@ -7,5 +7,9 @@ import Lax528502Proofs.ColoringGadgets
 import Lax528502Proofs.CutMatching
 import Lax528502Proofs.GraphAlgorithms
 import Lax528502Proofs.MinimumColoring
+import Lax528502Proofs.TreeBagPaths
 import Lax528502Proofs.TreeBags
+import Lax528502Proofs.TreeDecomposition
+import Lax528502Proofs.TreeNodeGraph
+import Lax528502Proofs.TreeTopology
 import Lax528502Proofs.WidthBounds
