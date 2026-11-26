@@ -68,6 +68,7 @@
 
 \newcommand{\nae}{\text{NAE}}
 \newcommand{\gate}{\text{GATE}}
+\DeclareTextFontCommand{\problemname}{\upshape\scshape}
 \DeclareMathOperator{\tw}{tw}
 \DeclareMathOperator{\mim}{mim}
 \newcommand{\reduced}[1]{{#1}^{\downarrow}}
@@ -151,8 +152,8 @@ These partitions therefore define a~rooted tree of bounded degree, which we turn
 The decomposition from Theorem~\ref{thm:main} allows us to apply known algorithms for graphs of bounded mim-width~\cite{BJL23,BPT22,JKT20:mim1,JKT20:mim2}.
 
 \begin{corollary}
-On graphs given with a~$2$-sequence, \textsc{$k$-Coloring} can be solved in polynomial time for every fixed~$k$.
-The same holds for \textsc{Minimum Dominating Set}, \textsc{Total Dominating Set}, \textsc{Independent Dominating Set}, \textsc{Connected Dominating Set}, \textsc{Weighted Feedback Vertex Set}, \textsc{Subset Feedback Vertex Set}, and \textsc{Longest Induced Path}.
+On graphs given with a~$2$-sequence, \problemname{$k$-Coloring} can be solved in polynomial time for every fixed~$k$.
+The same holds for \problemname{Minimum Dominating Set}, \problemname{Total Dominating Set}, \problemname{Independent Dominating Set}, \problemname{Connected Dominating Set}, \problemname{Weighted Feedback Vertex Set}, \problemname{Subset Feedback Vertex Set}, and \problemname{Longest Induced Path}.
 \end{corollary}
 
 In the decision version of \textsc{Minimum Coloring}, the number~$k$ of available colors is part of the input.
@@ -688,7 +689,7 @@ This completes the proof.
 \subsection{Graph problems}
 % lax begin Lax528502.GraphAlgorithms
 \begin{corollary}
-Let~$G$ be a~graph of twin-width at most~$2$, and suppose that a~witnessing contraction sequence is given. Then, the following problems can be solved in polynomial time on~$G$\textup{:} \textsc{$k$-Coloring} for every fixed~$k$, \textsc{Minimum Dominating Set}, \textsc{Total Dominating Set}, \textsc{Independent Dominating Set}, \textsc{Connected Dominating Set}, \textsc{Weighted Feedback Vertex Set}, \textsc{Subset Feedback Vertex Set} and \textsc{Longest Induced Path}.
+Let~$G$ be a~graph of twin-width at most~$2$, and suppose that a~witnessing contraction sequence is given. Then, the following problems can be solved in polynomial time on~$G$\textup{:} \problemname{$k$-Coloring} for every fixed~$k$, \problemname{Minimum Dominating Set}, \problemname{Total Dominating Set}, \problemname{Independent Dominating Set}, \problemname{Connected Dominating Set}, \problemname{Weighted Feedback Vertex Set}, \problemname{Subset Feedback Vertex Set} and \problemname{Longest Induced Path}.
 \end{corollary}
 % lax end
 
@@ -975,7 +976,7 @@ where each operation is applied to the clique introduced by the preceding operat
 
 % lax begin Lax528502.MinimumColoring
 \begin{theorem}
-    \textsc{Minimum Coloring} is NP-complete on graphs of twin-width at most~$2$, even when a~witnessing contraction sequence is given.
+    \problemname{Minimum Coloring} is NP-complete on graphs of twin-width at most~$2$, even when a~witnessing contraction sequence is given.
 \end{theorem}
 % lax end
 
