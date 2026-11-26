@@ -17,6 +17,7 @@ import Lax528502Proofs.BlockGrowth
 import Lax528502Proofs.BlockPrefixes
 import Lax528502Proofs.BoundedIteration
 import Lax528502Proofs.BranchProgram
+import Lax528502Proofs.BudgetIteration
 import Lax528502Proofs.CertificateLength
 import Lax528502Proofs.CertificateTape
 import Lax528502Proofs.ChainHistory
@@ -49,7 +50,11 @@ import Lax528502Proofs.CountingProgram
 import Lax528502Proofs.CountingTerms
 import Lax528502Proofs.CutMatching
 import Lax528502Proofs.DecompositionTape
+import Lax528502Proofs.DegreeProfiles
 import Lax528502Proofs.DisjointPaths
+import Lax528502Proofs.DominationAlgorithms
+import Lax528502Proofs.DominationProfiles
+import Lax528502Proofs.DominationProgram
 import Lax528502Proofs.FinitePass
 import Lax528502Proofs.FiniteQueries
 import Lax528502Proofs.FixedColoring
@@ -80,6 +85,9 @@ import Lax528502Proofs.MergePhases
 import Lax528502Proofs.MergeTables
 import Lax528502Proofs.MinimumColoring
 import Lax528502Proofs.NeighborProfiles
+import Lax528502Proofs.OptimizationProgram
+import Lax528502Proofs.OptimizationStack
+import Lax528502Proofs.OptimizationTables
 import Lax528502Proofs.PaddingTables
 import Lax528502Proofs.PartitionHierarchy
 import Lax528502Proofs.PartitionStages
@@ -112,8 +120,10 @@ import Lax528502Proofs.RedMerges
 import Lax528502Proofs.RedQueries
 import Lax528502Proofs.ReductionBoundary
 import Lax528502Proofs.ReductionProgram
+import Lax528502Proofs.Representatives
 import Lax528502Proofs.RouteSelection
 import Lax528502Proofs.RoutingSweep
+import Lax528502Proofs.RowEncoding
 import Lax528502Proofs.RuleEncoding
 import Lax528502Proofs.RuleMachine
 import Lax528502Proofs.SatMarks
@@ -144,5 +154,10 @@ import Lax528502Proofs.TreeTopology
 import Lax528502Proofs.TupleWitness
 import Lax528502Proofs.VertexScans
 import Lax528502Proofs.WidthBounds
+import Lax528502Proofs.WordChoice
+import Lax528502Proofs.WordEnumeration
+import Lax528502Proofs.WordGraph
+import Lax528502Proofs.WordLogic
 import Lax528502Proofs.WordParsing
 import Lax528502Proofs.WordPositions
+import Lax528502Proofs.WordPrograms

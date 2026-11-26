@@ -72,11 +72,13 @@ theorem shift_value {k : ℕ} (e : Term k) (d : ℕ) (xs : List ℕ) (N : ℕ) (
   | bin op a b ih jh => exact congrArg₂ op.machine.apply (ih η) (jh η)
   | sum a ih => simp only [shift,Term.eval,partialSum,ih]
 
-theorem compile {X : Type} {input output : X → List ℕ} (h : Table (root input) word output) :
+theorem compileWords {X : Type} {input output : X → List ℕ}
+    (sizeBound : Number (root input) (fun x => (output x).length))
+    (wordCode : Computes ((root input).push (fun x => (output x).length)) (fun z => (output z.1).get z.2)) :
     ∃ f : List ℕ → List ℕ, RamPolytime f ∧ ∀ x, f (input x)=output x := by
-  obtain ⟨c,i,hc⟩ := h.size.code
-  obtain ⟨e,j,he⟩ := (h.cell ()).code
-  obtain ⟨l,hl⟩ := h.size.small
+  obtain ⟨c,i,hc⟩ := sizeBound.code
+  obtain ⟨e,j,he⟩ := wordCode
+  obtain ⟨l,hl⟩ := sizeBound.small
   let d := i+j+l
   let countTerm := minimum (shift c) .length
   let readTerm := shift e
@@ -110,5 +112,9 @@ theorem compile {X : Type} {input output : X → List ℕ} (h : Table (root inpu
   change e.eval xs ys.length (Fin.cases a Fin.elim0)=_ at code
   have env : (fun _ : Fin 1 => a)=Fin.cases a Fin.elim0 := by funext q; fin_cases q; rfl
   rw [env]; exact code
+
+theorem compile {X : Type} {input output : X → List ℕ} (h : Table (root input) word output) :
+    ∃ f : List ℕ → List ℕ, RamPolytime f ∧ ∀ x, f (input x)=output x :=
+  compileWords h.size (h.cell ()).code
 
 end Lax528502Proofs.TableMachine
