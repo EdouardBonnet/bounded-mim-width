@@ -14,9 +14,8 @@ Corollary 3.11 gives polynomial-time algorithms for fixed-$k$ Coloring and 7 opt
 
 ## Proof status
 
-Lean proves Theorems 1.1 and 4.1, including both word-RAM constructions. The first program computes every auxiliary partition from the input matrices, writes the auxiliary tree in prefix order, and refines that tree to mim-width at most 8. The second enumerates tuples of $4(t-1)+1$ neighbors and writes the tree and bag incidence matrices in preorder. Its instruction count and its word-size requirement satisfy the bounds in Theorem 4.1.
+Lean proves Theorems 1.1, 4.1, and 5.2. For Theorem 1.1, the word RAM computes every auxiliary partition from the input matrices, writes the auxiliary tree in prefix order, and refines that tree to mim-width at most 8. For Theorem 4.1, it enumerates tuples of $4(t-1)+1$ neighbors and writes the tree and bag incidence matrices in preorder. Its instruction count and its word-size requirement satisfy the bounds in the theorem.
 
-| Where used | Claims requiring proofs |
-| --- | --- |
-| Theorem 5.2 | Lean verifies NP membership for Minimum Coloring, derives NP-completeness of disjoint paths on a DAG from Cook–Levin, and proves that the padded graph is colorable exactly when the paths exist. It checks red degree at most 2 throughout the serialized contraction sequence. The polynomial-time word-RAM implementation of the reduction remains open. [PlanSequence](proofs/Lax528502Proofs/PlanSequence.lean) · [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](proofs/Lax528502Proofs/DisjointPaths.lean) |
-| Corollary 3.11 | The cited algorithms for fixed-color decision and optimization run in polynomial time given a branch decomposition of bounded mim-width. [BoundedMimAlgorithms](concepts/Lax528502/BoundedMimAlgorithms.lean) |
+For Theorem 5.2, Lean verifies NP membership and derives NP-hardness of disjoint paths on a DAG from Cook–Levin. The reduction writes a colorable graph exactly when the paths exist. Every output includes a contraction sequence of red degree at most 2. Malformed inputs map to a fixed negative instance. The word-RAM program and its polynomial running-time proof cover the entire output, including the equivalence matrix after each merge. [Reduction program](proofs/Lax528502Proofs/ReductionProgram.lean) · [Contraction sequence](proofs/Lax528502Proofs/PlanSequence.lean) · [Disjoint paths](proofs/Lax528502Proofs/DisjointPaths.lean)
+
+The application in Corollary 3.11 currently depends on 2 open bounded-mim-width algorithm theorems covering fixed-color decision and the 7 optimization problems. [BoundedMimAlgorithms](concepts/Lax528502/BoundedMimAlgorithms.lean)

@@ -22,7 +22,7 @@ private theorem close (m previous : ℕ) (hm : 0 < m) :
   _ = m := by have := Nat.mod_lt previous hm; omega
   _ ≡ 0 [MOD m] := Nat.modEq_zero_iff_dvd.mpr dvd_rfl
 
-private theorem next_column (m previous p : ℕ) (hm : 0 < m) :
+theorem next_column (m previous p : ℕ) (hm : 0 < m) :
     previous + (1 + (p % m + (m - previous % m)) % m) + 1 ≡ p + 2 [MOD m] := calc
   _ ≡ previous + (1 + (p % m + (m - previous % m))) + 1 [MOD m] :=
     (((Nat.mod_modEq _ m).add_left 1).add_left previous).add_right 1
