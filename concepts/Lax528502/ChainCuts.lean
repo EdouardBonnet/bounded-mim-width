@@ -22,6 +22,11 @@ namespace Lax528502.ChainCuts
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The neighborhoods of vertices of Y in X are linearly ordered by inclusion. -/
+def ChainOn (G : SimpleGraph V) (X Y : Finset V) : Prop :=
+  ∀ y ∈ Y, ∀ z ∈ Y,
+    (∀ x ∈ X, G.Adj x y → G.Adj x z) ∨ (∀ x ∈ X, G.Adj x z → G.Adj x y)
+
 /-- For each chain and outside vertex, specify its neighbors on the inside. -/
 structure Cover (G : SimpleGraph V) (X : Finset V) (r : ℕ) where
   neighbors : Fin r → V → Finset V

@@ -24,6 +24,11 @@ open Lax228581.TwinWidth
 
 variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 
+/-- The bipartite graph between two distinct parts of a 1-sequence is a chain graph. -/
+axiom one_sequence (S : PartitionSequence G 1) (i : ℕ) (hi : i ≤ S.stepCount)
+    (X Y : Finset V) (hX : X ∈ S.partition i) (hY : Y ∈ S.partition i) (hne : X ≠ Y) :
+    ChainCuts.ChainOn G X Y
+
 /-- Red adjacency at a partition. -/
 def Red (P : Finset (Finset V)) (A B : Finset V) : Prop :=
   A ∈ P ∧ B ∈ P ∧ A ≠ B ∧ ¬ Homogeneous G A B

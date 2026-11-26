@@ -45,9 +45,6 @@ private theorem internal_bag {s : AuxiliaryTree.Tree V} (hs : children s ≠ [])
       ∃ c ∈ children s, v ∈ inside G c.support k := by
   cases s <;> first | contradiction | exact Finset.mem_union.trans (or_congr_right child_labels_mem)
 
-omit [Fintype V] in
-private theorem leaf_support (v : V) : (Tree.leaf v).support = {v} := rfl
-
 omit [Fintype V] [DecidableEq V] in
 private theorem child_internal {s c : AuxiliaryTree.Tree V} (hc : c ∈ children s) :
     children s ≠ [] := fun h => by simp [h] at hc
@@ -60,7 +57,7 @@ private theorem heavy_bag (hk : 1 ≤ k) {s : AuxiliaryTree.Tree V} {v : V}
     (hh : v ∈ heavy G s.support k) : v ∈ bag G k (some s) := by
   by_cases hs : children s = []
   · obtain ⟨w, rfl⟩ := leaf_of_no_children hs
-    exact (heavy_leaf hk w v (by simpa only [leaf_support] using hh)).elim
+    exact (heavy_leaf hk w v hh).elim
   · exact (internal_bag hs).mpr (.inl hh)
 
 private theorem child_inside_bag {s c : AuxiliaryTree.Tree V} {v : V}
@@ -77,7 +74,7 @@ private theorem outside_bag {s : AuxiliaryTree.Tree V} {v : V} (hout : v ∉ s.s
     (hb : v ∈ bag G k (some s)) : v ∈ heavy G s.support k := by
   by_cases hs : children s = []
   · obtain ⟨w,rfl⟩ := leaf_of_no_children hs
-    exact (hout (by simpa only [leaf_support, bag] using hb)).elim
+    exact (hout hb).elim
   · rcases (internal_bag hs).mp hb with hh | ⟨c, hc, hi⟩
     · exact hh
     · exact (hout (support_child hc (mem_inside.mp hi).1)).elim
@@ -99,7 +96,7 @@ private theorem meet_heavy (hk : 1 ≤ k) {u v : V} (adj : G.Adj u v)
   induction s using induction_children with
   | step s ih =>
     rcases leaf_or_child hu with rfl | ⟨c, hc, hcu⟩
-    · exact (heavy_leaf hk u v (by simpa only [leaf_support] using hv)).elim
+    · exact (heavy_leaf hk u v hv).elim
     · by_cases hh : v ∈ heavy G c.support k
       · obtain ⟨x, hx, hm⟩ := ih c hc hcu hh
         exact ⟨x, below_child hc hx, hm⟩
@@ -115,7 +112,7 @@ theorem edge_bag (hk : 1 ≤ k) {u v : V} (adj : G.Adj u v)
   induction s using induction_children with
   | step s ih =>
     rcases leaf_or_child hu with rfl | ⟨a, ha, hau⟩
-    · have e : v = u := by simpa [leaf_support] using hv
+    · have e : v = u := Finset.mem_singleton.mp hv
       exact (adj.ne e.symm).elim
     rcases leaf_or_child hv with hl | ⟨b, hb, hbv⟩
     · subst s
