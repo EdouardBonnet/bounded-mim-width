@@ -31,6 +31,7 @@ import Lax528502Proofs.CliqueTrace
 import Lax528502Proofs.ColorCodes
 import Lax528502Proofs.ColorDerivations
 import Lax528502Proofs.ColorProfiles
+import Lax528502Proofs.ColorRules
 import Lax528502Proofs.ColoringFields
 import Lax528502Proofs.ColoringGadgets
 import Lax528502Proofs.ColoringMatrices
@@ -47,9 +48,11 @@ import Lax528502Proofs.CountingOutput
 import Lax528502Proofs.CountingProgram
 import Lax528502Proofs.CountingTerms
 import Lax528502Proofs.CutMatching
+import Lax528502Proofs.DecompositionTape
 import Lax528502Proofs.DisjointPaths
 import Lax528502Proofs.FinitePass
 import Lax528502Proofs.FiniteQueries
+import Lax528502Proofs.FixedColoring
 import Lax528502Proofs.FlatRows
 import Lax528502Proofs.FlatTables
 import Lax528502Proofs.ForkProgram
@@ -118,6 +121,7 @@ import Lax528502Proofs.SatOccurrences
 import Lax528502Proofs.SatQueries
 import Lax528502Proofs.SatWindows
 import Lax528502Proofs.SequenceRelations
+import Lax528502Proofs.SetQueries
 import Lax528502Proofs.ShiftProgram
 import Lax528502Proofs.SourceTables
 import Lax528502Proofs.StageMarks

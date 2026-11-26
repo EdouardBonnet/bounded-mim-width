@@ -33,7 +33,7 @@ private theorem padded_word (d : ℕ) (xs : List ℕ) (j : ℕ) : (padded d xs).
     rw [List.getD_eq_default _ _ (by omega : xs.length≤ j)]
     simp [List.getD_eq_getElem?_getD,List.getElem?_replicate]; split_ifs <;> rfl
 
-private theorem padded_poly (d : ℕ) : RamPolytime (padded d) := by
+theorem padded_poly (d : ℕ) : RamPolytime (padded d) := by
   let c : Term 0 := 1+.length+power d
   let e : Term 1 := choose (equal (.var 0) 0) .length (.input (.var 0-1))
   have cnt (xs : List ℕ) : count c xs xs.length=1+xs.length+(xs.length+2)^d := by
