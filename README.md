@@ -18,5 +18,5 @@ Lean proves Theorems 1.1 and 4.1, including both word-RAM constructions. The fir
 
 | Where used | Claims requiring proofs |
 | --- | --- |
-| Theorem 5.2 | The ordered-clique construction gives a correct polynomial-time reduction, the target language is in NP, and the source disjoint paths problem is NP-complete. [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](concepts/Lax528502/DisjointPaths.lean) |
+| Theorem 5.2 | The ordered-clique construction gives a correct polynomial-time reduction and the source disjoint paths problem is NP-complete. Lean verifies the NP certificate for Minimum Coloring, including the supplied 2-sequence and the binary input encoding. [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](concepts/Lax528502/DisjointPaths.lean) |
 | Corollary 3.11 | The cited algorithms for fixed-color decision and optimization run in polynomial time given a branch decomposition of bounded mim-width. [BoundedMimAlgorithms](concepts/Lax528502/BoundedMimAlgorithms.lean) |
