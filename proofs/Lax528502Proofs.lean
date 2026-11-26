@@ -10,6 +10,11 @@ import Lax528502Proofs.BagTape
 import Lax528502Proofs.BinaryBridge
 import Lax528502Proofs.BinaryRefinement
 import Lax528502Proofs.BitParsing
+import Lax528502Proofs.BlockCollapse
+import Lax528502Proofs.BlockGeometry
+import Lax528502Proofs.BlockGrid
+import Lax528502Proofs.BlockGrowth
+import Lax528502Proofs.BlockPrefixes
 import Lax528502Proofs.BranchProgram
 import Lax528502Proofs.CertificateLength
 import Lax528502Proofs.CertificateTape
@@ -54,6 +59,7 @@ import Lax528502Proofs.HierarchyTree
 import Lax528502Proofs.MarkerEdges
 import Lax528502Proofs.MarkerIndices
 import Lax528502Proofs.MatrixRead
+import Lax528502Proofs.MergeChecks
 import Lax528502Proofs.MinimumColoring
 import Lax528502Proofs.PartitionHierarchy
 import Lax528502Proofs.PartitionStages
@@ -68,6 +74,7 @@ import Lax528502Proofs.PlanColoring
 import Lax528502Proofs.PlanInstance
 import Lax528502Proofs.PlanLayout
 import Lax528502Proofs.PlanRoutes
+import Lax528502Proofs.PlanSequence
 import Lax528502Proofs.PowerBuffer
 import Lax528502Proofs.PrefixLayout
 import Lax528502Proofs.QueryArithmetic

@@ -23,6 +23,11 @@ namespace Lax528502.ColoringReduction
 open Lax434930.PolynomialTime Lax434930.NondeterministicPolynomialTime
 open Lax759944.RamPolytime ColoringInstances
 
+/-- The serialized clique graph carries a valid 2-sequence and is colorable
+exactly when the specified directed paths exist. -/
+axiom correct (I : DisjointPaths.Instance) : ∃ J : ColoringInstances.Instance,
+    CliqueConstruction.words I=J.words ∧ (J.graph.Colorable J.colors ↔ I.Routable)
+
 /-- The same reduction on the RAM and as a map on binary words. -/
 axiom reduce :
     ∃ (ram : List ℕ → List ℕ) (f : Word → Word), RamPolytime ram ∧

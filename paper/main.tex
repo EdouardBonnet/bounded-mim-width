@@ -1171,6 +1171,7 @@ We omit some vertices and all edges within each clique.}
 
     Every $\cs_j$ or $\cc_j$ used in the construction satisfies~$j\le k-2$. Thus, by Lemma~\ref{lemma:coloringedgegadget}, the color in position~$k$ is unchanged along~$B_1,\ldots,B_{N-1}$, and hence $\sigma(x_{N-1, k})=c$. Since the neighbors of~$x_k$ before its deletion are precisely the vertices in~$B_0$ and~$B_{N-1}\setminus \{x_{N-1, k}\}$, none of these vertices has color~$c$. So, we can set $\sigma(x_k)=c$ to obtain a~proper~$k$-coloring of the graph before deletion. Along each inserted sequence of $\ce$ operations, corresponding positions have the same color. Thus, restricting~$\sigma$ to the original columns gives a~proper~$k$-coloring of~$G_\mathcal{D}$.
 
+% lax begin Lax528502Proofs.PlanSequence.image
     Consequently,~$\mathcal{D}$ has the required disjoint paths if and only if~$G_\mathcal{D}^*$ is~$k$-colorable.
 
     We now show that $\tww(G_\mathcal{D}^*) \le 2$.
@@ -1359,6 +1360,7 @@ We omit edges within each column.}
 
         Finally, the parts~$Z_{0,k-1},\ldots,Z_{M-1,k-1}$ form a~red cycle. We successively contract adjacent parts of this cycle until only one part remains, keeping the red degree at most~$2$.
     \end{clproof}
+% lax end
 
 % lax begin Lax528502.ColoringReduction
     Each $\cc^*_{(p,q)}$ introduces $O(k)$ columns, and we use $O(k^2)$ such operations. Hence,~$G_\mathcal{D}$ has $O(k^3)$ columns. We insert at most~$k-1$ columns before each original operation and at most~$k-1$ columns between~$A_{\text{last}}$ and~$A_0$, so~$N=O(k^4)$ and $|V(G_\mathcal{D}^*)|=O(k^5)$.
