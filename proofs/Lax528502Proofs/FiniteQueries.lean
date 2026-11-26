@@ -12,6 +12,7 @@ inductive Expr where
   | len
   | read (a : Expr)
   | op (f : Op) (a b : Expr)
+  | sum (name : String) (body : Expr)
 
 instance (n : ℕ) : OfNat Expr n := ⟨.num n⟩
 instance : Add Expr := ⟨.op .add⟩
@@ -25,6 +26,7 @@ inductive Formula where
   | neg (p : Formula)
   | and (p q : Formula)
   | existsBelow (name : String) (bound : Expr) (p : Formula)
+  | letValue (name : String) (value : Expr) (p : Formula)
 
 def disj (p q : Formula) := (p.neg.and q.neg).neg
 def imp (p q : Formula) := (p.and q.neg).neg
@@ -42,6 +44,7 @@ def val (xs : List ℕ) (ρ : Val) : Expr → ℕ
   | .len => xs.length
   | .read a => xs.getD (val xs ρ a) 0
   | .op f a b => f.machine.apply (val xs ρ a) (val xs ρ b)
+  | .sum s a => partialSum (fun j => val xs (assign ρ s j) a) xs.length
 
 def holds (xs : List ℕ) (ρ : Val) : Formula → Prop
   | .eq a b => val xs ρ a = val xs ρ b
@@ -49,6 +52,7 @@ def holds (xs : List ℕ) (ρ : Val) : Formula → Prop
   | .neg p => ¬ holds xs ρ p
   | .and p q => holds xs ρ p ∧ holds xs ρ q
   | .existsBelow s bound p => ∃ a < min (val xs ρ bound) xs.length, holds xs (assign ρ s a) p
+  | .letValue s a p => holds xs (assign ρ s (val xs ρ a)) p
 
 theorem true_disj (xs : List ℕ) (ρ : Val) (p q : Formula) :
     holds xs ρ (disj p q) ↔ holds xs ρ p ∨ holds xs ρ q := by classical unfold disj; simp only [holds]; tauto
@@ -61,12 +65,13 @@ theorem true_all (xs : List ℕ) (ρ : Val) (s : String) (b : Expr) (p : Formula
 
 variable {k : ℕ}
 
-def expr (ρ : Code k) : Expr → Term k
-  | .num n => .lit n
-  | .var s => ρ s
-  | .len => .length
-  | .read a => .input (expr ρ a)
-  | .op f a b => .bin f (expr ρ a) (expr ρ b)
+def expr : {k : ℕ} → Code k → Expr → Term k
+  | _,_,.num n => .lit n
+  | _,ρ,.var s => ρ s
+  | _,_,.len => .length
+  | _,ρ,.read a => .input (expr ρ a)
+  | _,ρ,.op f a b => .bin f (expr ρ a) (expr ρ b)
+  | _,ρ,.sum s a => .sum (expr (assign (lift ∘ ρ) s here) a)
 
 def compile : Formula → {k : ℕ} → Code k → Term k
   | .eq a b,_,ρ => equal (expr ρ a) (expr ρ b)
@@ -74,10 +79,20 @@ def compile : Formula → {k : ℕ} → Code k → Term k
   | .neg p,_,ρ => 1-compile p ρ
   | .and p q,_,ρ => compile p ρ * compile q ρ
   | .existsBelow s b p,_,ρ => someBelow (minimum (expr ρ b) .length) (compile p (assign (lift ∘ ρ) s here))
+  | .letValue s a p,_,ρ => compile p (assign ρ s (expr ρ a))
 
 theorem expr_val (xs : List ℕ) (σ : Code k) (η : Fin k → ℕ) (ρ : Val)
     (e : ∀ s, (σ s).eval xs xs.length η = ρ s) (a : Expr) : (expr σ a).eval xs xs.length η = val xs ρ a := by
-  induction a <;> simp_all [expr,Term.eval,val]
+  induction a generalizing k ρ with
+  | num | var | len => simp_all [expr,Term.eval,val]
+  | read a ih => simp [expr,Term.eval,val,ih σ η ρ e]
+  | op f a b ha hb => simp [expr,Term.eval,val,ha σ η ρ e,hb σ η ρ e]
+  | sum s a ih =>
+    simp only [expr,Term.eval,val,partialSum]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply ih
+    intro x; by_cases hv : x=s <;> simp [assign,hv,Function.comp_def,e]
 
 theorem compile_spec (p : Formula) (xs : List ℕ) (σ : Code k) (η : Fin k → ℕ) (ρ : Val)
     (e : ∀ s, (σ s).eval xs xs.length η = ρ s) : Holds (compile p σ) xs xs.length η ↔ holds xs ρ p := by
@@ -93,6 +108,9 @@ theorem compile_spec (p : Formula) (xs : List ℕ) (σ : Code k) (η : Fin k →
     intro j; apply and_congr_right; intro _
     apply ih
     intro x; by_cases hv : x=s <;> simp [assign,hv,Function.comp_def,e]
+  | letValue s a p ih =>
+    apply ih
+    intro x; by_cases hv : x=s <;> simp [assign,hv,expr_val _ _ _ _ e,e]
 
 def bit (p : Formula) (xs : List ℕ) : ℕ := (positive (compile p (fun _ => (0 : Term 1)))).eval xs xs.length (fun _ => 0)
 
