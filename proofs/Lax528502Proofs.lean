@@ -66,6 +66,7 @@ import Lax528502Proofs.PartitionStages
 import Lax528502Proofs.PartitionTables
 import Lax528502Proofs.PathCertificate
 import Lax528502Proofs.PathFormatQuery
+import Lax528502Proofs.PathNormalize
 import Lax528502Proofs.PathOwners
 import Lax528502Proofs.PathSchema
 import Lax528502Proofs.PathWords
@@ -87,6 +88,7 @@ import Lax528502Proofs.Receivers
 import Lax528502Proofs.RedComponents
 import Lax528502Proofs.RedMerges
 import Lax528502Proofs.RedQueries
+import Lax528502Proofs.ReductionBoundary
 import Lax528502Proofs.RouteSelection
 import Lax528502Proofs.RoutingSweep
 import Lax528502Proofs.SatMarks
