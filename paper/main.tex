@@ -628,11 +628,13 @@ Given a~graph~$G$ and a~$2$-sequence of~$G$, we can construct in polynomial time
 % lax end
 
 \begin{proof}
+% lax begin Lax528502Proofs.HierarchyTree.exists_tree
 By construction,~$\mathcal{A}_n$ consists of singletons and~$\mathcal{A}_1=\{V(G)\}$. We start with one leaf for each part of~$\mathcal{A}_n$. For each~$i=n,n-1,\ldots,2$ and each~$X\in\mathcal{A}_{i-1}$, if~$X\in\mathcal{A}_i$, we keep the node for~$X$. Otherwise, we create a~node for~$X$ and make the nodes corresponding to the parts of~$\mathcal{A}_i$ contained in~$X$ its children.
 
 By Lemma~\ref{lem:refines}, every part of~$\mathcal{A}_{i-1}$ is a~union of parts of~$\mathcal{A}_i$. If~$X\in\mathcal{A}_{i-1}$ does not belong to~$\mathcal{A}_i$, then~$X$ contains at least~$2$ parts of~$\mathcal{A}_i$. Hence, every internal node has at least~$2$ children. Since~$\mathcal{A}_n$ consists of~$n$ singletons, the tree has~$n$ leaves, and therefore at most~$n-1$ internal nodes. Thus, the tree has at most $2n-1$ nodes.
 
 By Lemma~\ref{lem:15bound}, every part of~$\mathcal{A}_{i-1}$ is the union of at most~$5$ parts of~$\mathcal{A}_i$. Hence, every internal node has at most~$5$ children. For every node~$t$, the set~$X_t$ belongs to some~$\mathcal{A}_i$. Thus, by Lemma~\ref{lem:Aimimwidthbound}, $\mim_G(X_t,\overline{X_t})\leq 4$.
+% lax end
 
 All sets used in the construction can be computed in polynomial time. We first compute $\mathcal{R}(G/\mathcal{P}_i)$ and~$\mathcal{E}_i$ for every~$i\in[n]$. For each edge in~$\mathcal{E}_i$, we consider at most~$n$ partitions to determine its fringe. Since each~$\mathcal{E}_i$ has at most~$n$ edges and there are at most~$n$ partitions, all fringes can be computed in polynomial time. We can then compute the maps~$\lambda_i$ and the auxiliary partitions~$\mathcal{A}_i$. Finally, comparing~$\mathcal{A}_i$ and~$\mathcal{A}_{i-1}$ for every~$i$ gives the tree. Thus, the tree can be constructed in polynomial time.
 \end{proof}

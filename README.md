@@ -14,11 +14,11 @@ Corollary 3.11 gives polynomial-time algorithms for fixed-$k$ Coloring and 7 opt
 
 ## Proof status
 
-Lean checks the fringe construction and its 4-chain cover of each auxiliary cut, the binary refinement, the induced-matching and independence bounds for chain covers, the construction of a tree decomposition from the auxiliary tree and its bag bound, the word-RAM pass that writes the branch decomposition, and the color-permutation and padding lemmas. The proofs of the main statements still use the following open claims.
+Lean proves the structural bounds of Theorems 1.1 and 4.1 from the supplied contraction sequence. The proof constructs the hierarchy, covers each of its cuts by 4 chain graphs, and derives the mim-width and bag-independence bounds. The word-RAM pass that writes the binary branch decomposition and the color-permutation and padding lemmas also have proofs. The following algorithmic and complexity claims are open.
 
 | Where used | Claims requiring proofs |
 | --- | --- |
-| Theorems 1.1 and 4.1 | A polynomial-time RAM program constructs the hierarchy of auxiliary parts. [PartitionHierarchy](concepts/Lax528502/PartitionHierarchy.lean) |
+| Theorems 1.1 and 4.1 | A word RAM constructs the proved hierarchy in polynomial time. [PartitionHierarchy](concepts/Lax528502/PartitionHierarchy.lean) |
 | Theorem 4.1 | A RAM program computes the bags in the stated time. [TreeBags](concepts/Lax528502/TreeBags.lean) |
 | Theorem 5.2 | The ordered-clique construction gives a correct polynomial-time reduction, the target language is in NP, and the source disjoint paths problem is NP-complete. [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](concepts/Lax528502/DisjointPaths.lean) |
 | Corollary 3.11 | The cited algorithms for fixed-color decision and optimization run in polynomial time given a branch decomposition of bounded mim-width. [BoundedMimAlgorithms](concepts/Lax528502/BoundedMimAlgorithms.lean) |

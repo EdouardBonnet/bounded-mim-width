@@ -42,6 +42,9 @@ def FromPartitions {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
   | some h => h.refine.Valid Finset.univ ∧ h.All fun s =>
       ∃ i ≤ S.stepCount, s.support ∈ Fringes.auxiliary G S i
 
+/-- The structural hierarchy, with all of its nodes witnessed by auxiliary parts. -/
+axiom exists_tree (G : SimpleGraph V) (S : PartitionSequence G 2) : ∃ h, FromPartitions G S h
+
 axiom construct :
     ∃ build : List ℕ → List ℕ, RamPolytime build ∧
       ∀ {V : Type} [Fintype V] [DecidableEq V] {n : ℕ} (order : Fin n ≃ V)

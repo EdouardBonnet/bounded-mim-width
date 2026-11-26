@@ -13,6 +13,7 @@ import Lax528502Proofs.FringeLift
 import Lax528502Proofs.FringeLocal
 import Lax528502Proofs.FringeTrace
 import Lax528502Proofs.GraphAlgorithms
+import Lax528502Proofs.HierarchyTree
 import Lax528502Proofs.MinimumColoring
 import Lax528502Proofs.PartitionHierarchy
 import Lax528502Proofs.PartitionStages
