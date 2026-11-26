@@ -89,7 +89,7 @@ private theorem body_spec (ts : List Tag) (ρ : Val) (x y : Node (slots ts) (slo
   simp only [body,true_disj,edge,and_value,equal_value,site,stop,base,add_value,mul_value,numeral_value,variable_value,d_val,
     u,v,ix,jh,sg,SatQueries.correct ts ρ b sg]
   simp only [Shape,← num_eq,number_site,srcI,srcJ,snkI,snkJ,Fin.val_zero,Fin.val_castSucc,Fin.val_succ,
-    Fin.val_last,sites,relation,ix,jh,Nat.add_assoc,and_assoc]
+    Fin.val_last,sites,relation,Nat.add_assoc,and_assoc]
 
 theorem correct (ts : List Tag) (u v : Fin (size (slots ts) (slots ts))) (ρ : Val)
     (eu : ρ "u"=u.val) (ev : ρ "v"=v.val) :

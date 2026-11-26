@@ -51,6 +51,8 @@ theorem closed_cover (S : PartitionSequence G 2) {i : ℕ} (hi : i ≤ S.stepCou
   exact in_biclique (Finset.mem_inter.mpr ⟨uu,ux⟩) vx (fun x hx =>
     complete_column hom uu vd uv x (Finset.mem_inter.mp hx).1)
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure SideCover (S : PartitionSequence G 2) (i : ℕ) (B A : Finset V) where
   chain : ChainOn G (region S i B ∩ B) (A \ region S i B)
   extra : Piece G (region S i B)

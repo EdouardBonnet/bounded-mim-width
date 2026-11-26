@@ -85,9 +85,6 @@ def choose (test yes no : Term k) := positive test * yes + (1-positive test) * n
 conjunction without a separate machine instruction. -/
 def Holds (a : Term k) (xs : List ℕ) (N : ℕ) (η : Fin k → ℕ) := 0 < a.eval xs N η
 
-@[simp] theorem holds_lift (xs : List ℕ) (N i : ℕ) (a : Term k) (η : Fin k → ℕ) :
-    Holds (lift a) xs N (Fin.cases i η) ↔ Holds a xs N η := by simp [Holds]
-
 @[simp] theorem holds_and (xs : List ℕ) (N : ℕ) (a b : Term k) (η : Fin k → ℕ) :
     Holds (a*b) xs N η ↔ Holds a xs N η ∧ Holds b xs N η := by simp [Holds]
 

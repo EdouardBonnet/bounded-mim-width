@@ -5,6 +5,8 @@ namespace Lax528502Proofs.FiniteQueries
 
 open CountingTerms CountingLogic CountingOutput
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- Arithmetic expressions on the native word tape with named variables. -/
 inductive Expr where
   | num (n : ℕ)
@@ -20,6 +22,8 @@ instance : Sub Expr := ⟨.op .sub⟩
 instance : Mul Expr := ⟨.op .mul⟩
 instance : Div Expr := ⟨.op .div⟩
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 inductive Formula where
   | eq (a b : Expr)
   | lt (a b : Expr)
@@ -84,7 +88,8 @@ def compile : Formula → {k : ℕ} → Code k → Term k
 theorem expr_val (xs : List ℕ) (σ : Code k) (η : Fin k → ℕ) (ρ : Val)
     (e : ∀ s, (σ s).eval xs xs.length η = ρ s) (a : Expr) : (expr σ a).eval xs xs.length η = val xs ρ a := by
   induction a generalizing k ρ with
-  | num | var | len => simp_all [expr,Term.eval,val]
+  | num n => delta val; rw [Expr.brecOn.eq (motive := fun _ => Val → ℕ) (.num n) (val._f xs)]; rfl
+  | var | len => simp_all [expr,Term.eval,val]
   | read a ih => simp [expr,Term.eval,val,ih σ η ρ e]
   | op f a b ha hb => simp [expr,Term.eval,val,ha σ η ρ e,hb σ η ρ e]
   | sum s a ih =>
@@ -92,12 +97,16 @@ theorem expr_val (xs : List ℕ) (σ : Code k) (η : Fin k → ℕ) (ρ : Val)
     apply Finset.sum_congr rfl
     intro j _
     apply ih
-    intro x; by_cases hv : x=s <;> simp [assign,hv,Function.comp_def,e]
+    intro x; by_cases hv : x=s <;> simp [assign,hv,e]
 
 theorem compile_spec (p : Formula) (xs : List ℕ) (σ : Code k) (η : Fin k → ℕ) (ρ : Val)
     (e : ∀ s, (σ s).eval xs xs.length η = ρ s) : Holds (compile p σ) xs xs.length η ↔ holds xs ρ p := by
   induction p generalizing k ρ with
-  | eq a b => simp [compile,holds,expr_val _ _ _ _ e]
+  | eq a b =>
+    delta holds
+    rw [Formula.brecOn.eq (motive := fun _ => Val → Prop) (.eq a b) (holds._f xs)]
+    change Holds (equal (expr σ a) (expr σ b)) xs xs.length η ↔ val xs ρ a = val xs ρ b
+    rw [holds_equal,expr_val _ _ _ _ e,expr_val _ _ _ _ e]
   | lt a b => simp [compile,holds,expr_val _ _ _ _ e]
   | neg p ih => exact (holds_not ..).trans (not_congr (ih σ η ρ e))
   | and p q ih jh => exact (holds_and ..).trans (and_congr (ih σ η ρ e) (jh σ η ρ e))
@@ -107,7 +116,7 @@ theorem compile_spec (p : Formula) (xs : List ℕ) (σ : Code k) (η : Fin k →
     apply exists_congr
     intro j; apply and_congr_right; intro _
     apply ih
-    intro x; by_cases hv : x=s <;> simp [assign,hv,Function.comp_def,e]
+    intro x; by_cases hv : x=s <;> simp [assign,hv,e]
   | letValue s a p ih =>
     apply ih
     intro x; by_cases hv : x=s <;> simp [assign,hv,expr_val _ _ _ _ e,e]

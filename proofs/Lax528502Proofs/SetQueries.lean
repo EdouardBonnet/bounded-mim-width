@@ -37,7 +37,7 @@ theorem subset (m : Map C input data) (h : Query C data s) (g : Query C data t) 
   intro x; exact ⟨fun f _ hi => f _ hi,fun f _ hi => f hi⟩
 
 theorem equal (m : Map C input data) (h : Query C data s) (g : Query C data t) : Test C (fun x => s x=t x) :=
-  ((subset m h g).and (subset m g h)).congr (fun x => ⟨fun v => Finset.Subset.antisymm v.1 v.2,fun eq => eq ▸ ⟨Finset.Subset.rfl,Finset.Subset.rfl⟩⟩)
+  ((subset m h g).and (subset m g h)).congr (fun _ => ⟨fun v => Finset.Subset.antisymm v.1 v.2,fun eq => eq ▸ ⟨Finset.Subset.rfl,Finset.Subset.rfl⟩⟩)
 
 theorem apart (m : Map C input data) (h : Query C data s) (g : Query C data t) : Test C (fun x => Disjoint (s x) (t x)) := by
   let n := m.number dim

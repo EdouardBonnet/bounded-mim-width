@@ -56,10 +56,9 @@ def parse (xs : Word) : Option (List ℕ) :=
   let z := lex xs
   if valid (z.2,z.1.foldl next .start) then some (unwords z.1) else none
 
-theorem binary_def (ws : List ℕ) : binary ws = (encode ws).flatMap SymbolTransfer.bits := rfl
-
 theorem parse_binary (ws : List ℕ) : parse (binary ws) = some ws := by
-  simp only [parse,binary_def,lex_codes,valid,Bool.not_false,Bool.true_and,accepted_encode,if_true,unwords_encode]
+  change parse ((encode ws).flatMap SymbolTransfer.bits) = some ws
+  simp only [parse,lex_codes,valid,Bool.not_false,Bool.true_and,accepted_encode,if_true,unwords_encode]
 
 theorem parse_sound {x : Word} {ws : List ℕ} (h : parse x = some ws) : binary ws = x := by
   simp only [parse] at h

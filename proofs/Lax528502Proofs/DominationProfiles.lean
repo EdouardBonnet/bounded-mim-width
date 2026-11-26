@@ -37,12 +37,6 @@ private theorem internal {A S T : SetN n} {self : Bool} (out : T⊆Aᶜ) {v : Fi
   have h : v∉T := fun ht => Finset.mem_compl.mp (out ht) hin
   simp [locally,union_hits,h,or_assoc]
 
-private theorem local_union {A B : SetN n} {v : Fin n} {self : Bool} :
-    locally G self A v → locally G self (A∪B) v := by
-  rintro (⟨s,h⟩|h)
-  · exact Or.inl ⟨s,Finset.mem_union_left _ h⟩
-  · exact Or.inr (hits_mono G Finset.subset_union_left h)
-
 private theorem compatUnion (S T : SetN n) :
     compatible G (S∪T) (S∪T) ↔ compatible G S S ∧ compatible G S T ∧ compatible G T T := by
   constructor

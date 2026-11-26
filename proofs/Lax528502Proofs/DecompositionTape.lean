@@ -8,6 +8,8 @@ namespace Lax528502Proofs.DecompositionTape
 
 open Lax528502 Lax528502.MimWidth ContextNumbers ContextMaps ContextSums TableMachine IntervalColors
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Sample where
   n : ℕ
   G : SimpleGraph (Fin n)

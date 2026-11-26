@@ -64,7 +64,7 @@ private theorem linear {u v : V m ops} (lt : u<v) :
     simp only [eq,true_or,true_iff]; omega
   by_cases step : col v=col u+1
   · rw [step,Nat.mul_succ (m+1) (col u+1)] at hv
-    simp only [eq,false_or,step,true_and]; omega
+    simp only [step,true_and]; omega
   have apart : col u+1+1≤col v := by omega
   have gap := Nat.mul_le_mul_left (m+1) apart
   rw [Nat.mul_succ (m+1) (col u+1)] at gap

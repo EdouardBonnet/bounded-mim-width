@@ -26,8 +26,6 @@ structure Frame (s : ℕ) (σ τ : Env) : Prop where
   data : τ.arrs "words" = σ.arrs "words"
   out : τ.out = σ.out
 
-theorem Frame.refl (s : ℕ) (σ : Env) : Frame s σ σ := ⟨fun _ _ => rfl,rfl,rfl⟩
-
 theorem Frame.trans {s : ℕ} {σ τ ν : Env} (h : Frame s σ τ) (j : Frame s τ ν) : Frame s σ ν :=
   ⟨fun i hi => (j.lower i hi).trans (h.lower i hi),j.data.trans h.data,j.out.trans h.out⟩
 

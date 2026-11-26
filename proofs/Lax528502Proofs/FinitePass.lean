@@ -8,6 +8,8 @@ namespace Lax528502Proofs.FinitePass
 
 open Turing Lax434930Proofs.TM2Bounds
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- A finite-state pass emits at most 2 symbols per input letter and an
 optional final letter. The second stack pass restores the output order. -/
 structure Pass (A B Q : Type) where
@@ -41,6 +43,7 @@ theorem length_bound (xs : List A) (q : Q) : (emit p q xs).length ≤ 2*xs.lengt
     have := short (p.second q a)
     simp only [emit,letters,List.length_append,List.length_cons]; omega
 
+set_option genSizeOfSpec false in
 inductive Port | input | temp | output deriving DecidableEq, Fintype
 private def Alphabet (A B : Type) : Port → Type
   | .input => A
@@ -144,7 +147,7 @@ private theorem write_run (q : Q) (tmp out : List B) :
   | nil => simpa using write_nil p ok q out
   | cons b tmp ih =>
     rw [List.length_cons,Nat.add_assoc,Function.iterate_succ_apply,Option.bind_some,write_cons,ih]
-    cases h : ok q <;> simp [h]
+    cases h : ok q <;> simp
 
 theorem guarded_polytime : Nonempty (TM2ComputableInPolyTime id id (guarded p ok)) := by
   let T := machine p ok

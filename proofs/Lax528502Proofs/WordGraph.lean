@@ -55,7 +55,7 @@ theorem same (g : Graph src n G) {A S T : Family n} (side : Mask src A) (s : Mas
   let c := pass.neighbor (WordEnumeration.lift n t) u (index n)
   apply propCongr (allIndex n (fun x v => v∈A x ∨ (hits (G x) (S x) v ↔ hits (G x) (T x) v))
     g.vertices (WordLogic.or a (iffTest b c)))
-  intro x; apply forall_congr'; intro v; change _ ↔ v∉A x → _; tauto
+  intro x; apply forall_congr'; intro v; tauto
 
 end Graph
 

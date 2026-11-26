@@ -32,7 +32,7 @@ theorem sum {b : X → ℕ} (bound : Number C b) {f : Context.Index b → ℕ} (
     calc _ = ∑ j ∈ Finset.range N, z j := by
             apply Finset.sum_congr rfl
             intro j _
-            simp only [eval_choose,eval_sub,eval_here,eval_lift,eval_num,Nat.sub_pos_iff_lt]
+            simp only [eval_choose,eval_sub,eval_here,eval_lift,Nat.sub_pos_iff_lt]
             change (if j<C.eval size x N then _ else 0)=_
             rw [sz]; by_cases h : j<b x
             · simp only [if_pos h,z,dif_pos h]

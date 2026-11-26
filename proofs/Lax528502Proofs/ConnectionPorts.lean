@@ -12,15 +12,19 @@ vertices on the other side. -/
 def side (S Y : Finset V) : Edges V := fun u v =>
   G.Adj u v ∧ ((u∈S ∧ v∈S∪Y) ∨ (v∈S ∧ u∈S∪Y))
 
+omit [Fintype V] in
 theorem support (S Y : Finset V) : supported (side G S Y) (S∪Y) := by
   rintro u v ⟨_,⟨s,h⟩|⟨s,h⟩⟩
   · exact ⟨Finset.mem_union_left _ s,h⟩
   · exact ⟨h,Finset.mem_union_left _ s⟩
 
+omit [Fintype V] in
 theorem coversBoth {S Y : Finset V} {u v : V} (a : u∈S) (b : v∈S) (h : G.Adj u v) : side G S Y u v :=
   ⟨h,Or.inl ⟨a,Finset.mem_union_left _ b⟩⟩
+omit [Fintype V] in
 theorem intoPort {S Y : Finset V} {u v : V} (a : u∈S) (b : v∈Y) (h : G.Adj u v) : side G S Y u v :=
   ⟨h,Or.inl ⟨a,Finset.mem_union_right _ b⟩⟩
+omit [Fintype V] in
 theorem fromPort {S Y : Finset V} {u v : V} (a : u∈Y) (b : v∈S) (h : G.Adj u v) : side G S Y u v :=
   ⟨h,Or.inr ⟨b,Finset.mem_union_right _ a⟩⟩
 

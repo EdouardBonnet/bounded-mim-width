@@ -7,6 +7,8 @@ namespace Lax528502Proofs.OptimizationAlgorithms
 open Lax528502 Lax528502.GraphProblems Lax528502.MimWidth Lax759944.RamPolytime
 open WordPrograms WordEnumeration
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Request where
   n : ℕ
   raw : Tape

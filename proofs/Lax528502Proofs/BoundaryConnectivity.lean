@@ -30,7 +30,7 @@ theorem invariant {E : Edges V} (p : V → Prop) (edge : ∀ u v, E u v → (p u
   | trans _ _ _ _ _ h k => exact h.trans k
 
 theorem equivReach (G : SimpleGraph V) {u v : V} : EqvGen G.Adj u v ↔ G.Reachable u v := by
-  letI : Std.Symm G.Adj := G.symm
+  let : Std.Symm G.Adj := G.symm
   rw [SimpleGraph.reachable_iff_reflTransGen,Relation.EqvGen.eqvGen_eq_reflTransGen]
 
 theorem insideReach (G : SimpleGraph V) (S : Finset V) (u v : S) :

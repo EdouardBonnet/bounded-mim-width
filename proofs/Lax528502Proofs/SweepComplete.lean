@@ -27,8 +27,8 @@ private def trace (O : D.Ordered) (a : Picks D) : D.Trace (Equiv.refl _) (before
   middle := middle D a
   initial := rfl
   final := rfl
-  enter_step i hi := move_star _ _ _ _ (fun q hq => (O.position_lt _ hi).trans_le (((O.incoming _ hi _).mp hq).1.1)) (a.incoming _ hi)
-  leave_step i hi := move_star _ _ _ _ (fun q hq => (O.position_lt _ hi).trans_le (((O.outgoing _ hi _).mp hq).1.1)) (a.outgoing _ hi)
+  enter_step _ hi := move_star _ _ _ _ (fun _ hq => (O.position_lt _ hi).trans_le (((O.incoming _ hi _).mp hq).1.1)) (a.incoming _ hi)
+  leave_step _ hi := move_star _ _ _ _ (fun _ hq => (O.position_lt _ hi).trans_le (((O.outgoing _ hi _).mp hq).1.1)) (a.outgoing _ hi)
 
 theorem delivered_of_routes (O : D.Ordered) (routed : Routes D s t) : Delivered D s t := by
   obtain ⟨ps,unique⟩ := paths_of_routes O routed

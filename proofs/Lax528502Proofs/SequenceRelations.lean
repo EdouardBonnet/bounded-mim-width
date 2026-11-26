@@ -21,10 +21,12 @@ def degreeOK (E : Rel V) (R : Rel V) := ∀ a x y z,
 noncomputable def row (R : Rel V) (u : V) : Finset V := by classical exact Finset.univ.filter fun v => R v u
 noncomputable def classes (R : Rel V) : Family V := Finset.univ.image (row R)
 
+omit [Fintype V] [DecidableEq V] in
 theorem within_mem {P : Family V} (hp : Parts P) {A : Finset V} (ha : A ∈ P) {x : V} (hx : x ∈ A) (u : V) :
     within P u x ↔ u ∈ A := by
   refine ⟨fun ⟨B,hb,bu,bx⟩ => hp.unique hb ha bx hx ▸ bu,fun hu => ⟨A,ha,hu,hx⟩⟩
 
+omit [Fintype V] [DecidableEq V] in
 theorem within_eq {P : Family V} (hp : Parts P) {A B : Finset V} (ha : A ∈ P) (hb : B ∈ P)
     {x y : V} (hx : x ∈ A) (hy : y ∈ B) : within P x y ↔ A = B :=
   (within_mem hp hb hy x).trans ⟨fun h => hp.unique ha hb hx h,fun h => h ▸ hx⟩
@@ -43,6 +45,7 @@ theorem classes_eq {P : Family V} (hp : Parts P) {R : Rel V} (h : same R (within
     obtain ⟨u,hu⟩ := hp.nonempty _ ha
     exact Finset.mem_image.mpr ⟨u,Finset.mem_univ _,lab u ha hu⟩
 
+omit [Fintype V] in
 theorem merge_relation {P : Family V} (hp : Parts P) {A B : Finset V} (ha : A ∈ P) (hb : B ∈ P)
     {a b : V} (ax : a ∈ A) (by' : b ∈ B) : same (within (merge P A B)) (joined (within P) a b) := by
   intro x y
@@ -62,6 +65,7 @@ theorem initial_iff (x y : V) : within (singletonPartition V) x y ↔ x=y := by
   simpa only [Finset.mem_singleton] using within_mem H (A := {y})
     (by simp [singletonPartition]) (x := y) (by simp) x
 
+omit [Fintype V] [DecidableEq V] in
 theorem end_iff {P : Family V} (hp : Parts P) : P.card ≤ 1 ↔ ∀ x y, within P x y := by
   constructor
   · intro one x y
@@ -74,6 +78,7 @@ theorem end_iff {P : Family V} (hp : Parts P) : P.card ≤ 1 ↔ ∀ x y, within
     obtain ⟨y,hy⟩ := hp.nonempty _ hb
     exact (within_eq hp ha hb hx hy).mp (all x y)
 
+omit [Fintype V] [DecidableEq V] in
 theorem mixed_iff {G : SimpleGraph V} {P : Family V} (hp : Parts P) {A B : Finset V}
     (ha : A ∈ P) (hb : B ∈ P) {x y : V} (hx : x ∈ A) (hy : y ∈ B) :
     mixed G.Adj (within P) x y ↔ Red G P A B := by
@@ -82,6 +87,7 @@ theorem mixed_iff {G : SimpleGraph V} {P : Family V} (hp : Parts P) {A B : Finse
     Red,ha,hb,true_and,Homogeneous,not_or,not_forall,not_not]
   grind
 
+omit [Fintype V] in
 theorem degree_iff {G : SimpleGraph V} {P : Family V} (hp : Parts P) :
     degreeOK G.Adj (within P) ↔ ∀ A ∈ P, redDegree G P A ≤ 2 := by
   classical
@@ -118,6 +124,7 @@ structure Checks (G : SimpleGraph V) (R : ℕ → Rel V) (m : ℕ) : Prop where
   steps : ∀ i < m, merges (R i) (R (i+1))
   degrees : ∀ i ≤ m, degreeOK G.Adj (R i)
 
+omit [Fintype V] [DecidableEq V] in
 private theorem rel_eq {R U : Rel V} (h : same R U) : R = U := funext fun x => funext fun y => propext (h x y)
 
 theorem checks_of (G : SimpleGraph V) (S : PartitionSequence G 2) :

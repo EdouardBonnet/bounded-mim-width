@@ -4,6 +4,8 @@ namespace Lax528502Proofs.RouteSelection
 
 open RoutingSweep RoutingSweep.Network SweepSound CliqueSwitches FreePositions
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Path (D : Network) (s t : Fin D.vertices) where
   hops : ℕ
   node : Fin (hops+1) → Fin D.vertices
@@ -30,7 +32,7 @@ theorem from_list {D : Network} {s t : Fin D.vertices} {xs : List (Fin D.vertice
   | cons a xs =>
     let nodes := (a::xs).get
     have edge (i : Fin xs.length) : Arc D (nodes i.castSucc) (nodes i.succ) :=
-      List.isChain_iff_getElem.mp chain i.val (by simpa using i.isLt)
+      List.isChain_iff_getElem.mp chain i.val (by simp)
     choose port hp src dst using edge
     have endp : nodes (Fin.last xs.length)=t := by
       rw [List.getLast?_eq_some_getLast (by simp),List.getLast_eq_getElem] at last
@@ -59,6 +61,8 @@ theorem paths_of_routes (O : D.Ordered) (h : Routes D s t) :
   subst j
   exact congrArg (Sigma.mk i) ((paths i).injective O node)
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Picks (D : Network) where
   enter : ℕ → Option ℕ
   leave : ℕ → Option ℕ

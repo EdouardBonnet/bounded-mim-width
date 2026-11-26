@@ -9,6 +9,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 def hits (S : Finset V) (y : V) := ∃ x∈S, G.Adj x y
 def Same (A R S : Finset V) := ∀ y∉A, hits G R y ↔ hits G S y
 
+omit [Fintype V] [DecidableEq V] in
 theorem hits_mono {S T : Finset V} (sub : S⊆T) {y : V} : hits G S y → hits G T y :=
   fun ⟨x,mem,adj⟩ => ⟨x,sub mem,adj⟩
 
@@ -52,14 +53,19 @@ theorem small (A S : Finset V) (side : S⊆A) :
   refine ⟨R,sub,?_,same⟩
   simpa [M] using CutMatching.matching_le h
 
+omit [Fintype V] in
 theorem union_hits (S T : Finset V) (v : V) : hits G (S∪T) v ↔ hits G S v ∨ hits G T v := by
   unfold hits; simp only [Finset.mem_union]; aesop
 
+omit [Fintype V] [DecidableEq V] in
 theorem same_refl (A S : Finset V) : Same G A S S := fun _ _ => Iff.rfl
+omit [Fintype V] [DecidableEq V] in
 theorem same_symm {A S T : Finset V} (h : Same G A S T) : Same G A T S := fun y outside => (h y outside).symm
+omit [Fintype V] [DecidableEq V] in
 theorem same_trans {A S T U : Finset V} (h : Same G A S T) (g : Same G A T U) : Same G A S U :=
   fun y outside => (h y outside).trans (g y outside)
 
+omit [Fintype V] in
 theorem join {A B P Q R S : Finset V} (a : Same G A P Q) (b : Same G B R S) :
     Same G (A∪B) (P∪R) (Q∪S) := by
   intro y outside
@@ -68,10 +74,12 @@ theorem join {A B P Q R S : Finset V} (a : Same G A P Q) (b : Same G B R S) :
 
 def compatible (S T : Finset V) := ∀ u∈S, ¬hits G T u
 
+omit [Fintype V] [DecidableEq V] in
 theorem compatible_symm {S T : Finset V} (h : compatible G S T) : compatible G T S := by
   rintro v hv ⟨u,hu,edge⟩
   exact h u hu ⟨v,hv,edge.symm⟩
 
+omit [Fintype V] [DecidableEq V] in
 theorem compatible_replace {A B P Q R S : Finset V} (apart : Disjoint A B)
     (qA : Q⊆A) (rB : R⊆B) (a : Same G A P Q) (b : Same G B R S) :
     compatible G P R ↔ compatible G Q S := by

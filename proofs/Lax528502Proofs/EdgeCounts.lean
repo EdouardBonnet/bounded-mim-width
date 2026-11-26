@@ -33,14 +33,17 @@ theorem bound (E : Edges V) (S T : Finset V) : rectangle E S T≤Fintype.card V*
       apply Finset.sum_le_sum; intro u _; apply Finset.sum_le_sum; intro v _; split_ifs <;> omega
     _ = _ := by simp
 
+omit [Fintype V] in
 theorem leftUnion (E : Edges V) {S R : Finset V} (apart : Disjoint S R) (T : Finset V) :
     rectangle E (S∪R) T=rectangle E S T+rectangle E R T := Finset.sum_union apart
 
+omit [Fintype V] in
 theorem rightUnion (E : Edges V) (S : Finset V) {R T : Finset V} (apart : Disjoint R T) :
     rectangle E S (R∪T)=rectangle E S R+rectangle E S T := by
   classical
   simp only [rectangle,Finset.sum_union apart,Finset.sum_add_distrib]
 
+omit [Fintype V] [DecidableEq V] in
 theorem swap {E : Edges V} (sym : ∀ u v, E u v ↔ E v u) (S T : Finset V) : rectangle E S T=rectangle E T S := by
   classical
   unfold rectangle; rw [Finset.sum_comm]
@@ -74,6 +77,7 @@ theorem union (G : SimpleGraph V) (M : Finset V) {S T : Finset V} (apart : Disjo
   rw [swap (E := marked G M) (fun a b => and_congr (G.adj_comm a b) or_comm) T S,sdiff G M S T]
   omega
 
+omit [Fintype V] [DecidableEq V] in
 theorem zero {G : SimpleGraph V} {S T : Finset V} (none : ∀ u∈S, ∀ v∈T, ¬G.Adj u v) : rectangle G.Adj S T=0 := by
   classical
   unfold rectangle; apply Finset.sum_eq_zero; intro u hu

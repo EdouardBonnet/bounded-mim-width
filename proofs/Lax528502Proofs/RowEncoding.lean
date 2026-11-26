@@ -97,7 +97,7 @@ theorem atIndex (N : Number src n) (t : Table src sets) (v : (x : X) → Fin (se
   change (table rows).getD y 0=(incidence rows[j]).getD z 0 at get
   rw [List.getD_eq_getElem _ _ hy,List.getD_eq_getElem _ _ (by simp [incidence]; exact hk)] at get
   simp only [List.getElem_take,List.getElem_drop]
-  convert get using 2 <;> dsimp [y,j,k,rows] <;> omega
+  convert get using 2 <;> dsimp [y,j,k,rows]; omega
 
 theorem tabulate {A : X → Type} (xs : (x : X) → List (A x)) (f : (x : X) → A x → Tape)
     (N : Number src (fun x => (xs x).length))

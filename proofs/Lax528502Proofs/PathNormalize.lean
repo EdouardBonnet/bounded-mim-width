@@ -60,7 +60,7 @@ private theorem lookup {k : ℕ} (ws : List ℕ) (idx : Term k) (xs : List ℕ) 
     simp only [literal,eval_choose,equal_pos,eval_num,ih,eval_sub]
     cases eq : idx.eval xs xs.length η with
     | zero => simp [Term.eval]
-    | succ j => simp [eq,List.getD_cons_succ]
+    | succ j => simp
 
 private noncomputable def len : Term 0 :=
   choose (compile good (fun _ => 0)) .length (.lit (PathWords.words noInstance).length)

@@ -42,7 +42,7 @@ theorem star_fixed {p : ℕ} {xs : List ℕ} (gt : ∀ q∈xs,p<q) {P Q : State}
 
 private theorem reorder_cons (p : ℕ) (xs : List ℕ) (before : ∀ q∈xs,p<q) :
     reorder (p::xs) = star p xs ++ reorder xs := by
-  simp only [reorder,List.flatMap_cons,List.filter_cons,Nat.lt_irrefl,decide_false,if_false]
+  simp only [reorder,List.flatMap_cons,List.filter_cons,Nat.lt_irrefl,decide_false]
   rw [List.filter_eq_self.mpr (fun a ha => decide_eq_true (before a ha))]
   congr 1
   apply List.flatMap_congr

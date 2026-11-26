@@ -69,9 +69,6 @@ theorem liftNumber (n : X → ℕ) (h : Number src a) : Number (indexed src n) (
   refine ⟨lift n h.scalar,p,fun t => (hp t.1).trans (PolynomialComposition.eval_mono _ ?_)⟩
   simp [indexed,bit_cons]
 
-theorem indexNumber (h : Number src a) : Number (indexed src a) (fun t => t.2.val) :=
-  (liftNumber a h).bound (index a) (fun t => t.2.isLt.le)
-
 def pack (xs ys : Tape) : Tape := xs.length::(xs++ys)
 
 theorem packed {raw rest : X → Tape} (r : Realizes src raw) (s : Realizes src rest) :

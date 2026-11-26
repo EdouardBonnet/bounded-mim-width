@@ -58,10 +58,6 @@ theorem read_word (j : ℕ) (hj : j < (words o G S).length) :
   rw [get_left _ _ _ _ (by simp; omega),Nat.add_comm 1]
   rfl
 
-@[simp] theorem order_value (ρ : Fin k → ℕ) : ev o S t orderSize ρ = n := rfl
-@[simp] theorem parameter_value (ρ : Fin k → ℕ) : ev o S t parameter ρ = t := rfl
-@[simp] theorem tuple_value (ρ : Fin k → ℕ) : ev o S t tupleSize ρ = tupleLength t := rfl
-
 theorem length_value (ρ : Fin k → ℕ) : ev o S t tapeLength ρ = (words o G S).length := by
   have count : (data o S t).getD (2+n*n) 0 = S.stepCount := by
     rw [show 2+n*n = 1+(1+n*n) by omega,read_word o S t _ (by rw [words,input_length]; omega),words,read_count]

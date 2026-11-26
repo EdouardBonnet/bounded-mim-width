@@ -48,7 +48,7 @@ theorem routes_of_delivered {m : ℕ} (D : Network) (O : D.Ordered) (s t : Fin m
     by_cases done : u=t i
     · exact Or.inl done
     right
-    have newLoc := star_contains (leave_gt O T _ u.isLt) (T.leave_step _ u.isLt) (D.position u) List.mem_cons_self
+    have newLoc := star_contains (leave_gt O _ u.isLt) (T.leave_step _ u.isLt) (D.position u) List.mem_cons_self
     obtain ⟨p,location,moved⟩ := newLoc
     have token : T.before (u.val+1) p=D.position (s i) := moved.trans ours
     rcases List.mem_cons.mp location with eq|port
@@ -59,7 +59,7 @@ theorem routes_of_delivered {m : ℕ} (D : Network) (O : D.Ordered) (s t : Fin m
     let v : Fin D.vertices := ⟨D.head p,O.head_lt p hp⟩
     have carry : T.before v p=D.position (s i) := (port_transit O T p hp).trans (by simpa [src] using token)
     have pin : p∈D.enter v := (O.incoming _ v.isLt p).mpr ⟨hp,rfl⟩
-    obtain ⟨z,zIn,after⟩ := star_contains (enter_gt O T _ v.isLt) (T.enter_step _ v.isLt) p (List.mem_cons_of_mem _ pin)
+    obtain ⟨z,zIn,after⟩ := star_contains (enter_gt O _ v.isLt) (T.enter_step _ v.isLt) p (List.mem_cons_of_mem _ pin)
     have tagged := after.trans carry
     rcases List.mem_cons.mp zIn with atVertex|other
     · exact ⟨v,⟨p,hp,src,rfl⟩,by change T.middle v (D.position v)=_; rwa [atVertex] at tagged⟩

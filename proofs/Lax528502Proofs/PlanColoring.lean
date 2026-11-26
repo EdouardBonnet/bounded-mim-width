@@ -12,7 +12,7 @@ private def transfers (nv : ℕ) (es : List Pair) (v : ℕ) (side : Pair → ℕ
 
 private theorem star_ports (nv : ℕ) (es : List Pair) (v : ℕ) (side : Pair → ℕ) :
     star v (ports nv es side v)=transfers nv es v side := by
-  simp only [ports,FreePositions.star,List.flatMap_map,transfers,Function.comp_def]
+  simp only [ports,FreePositions.star,List.flatMap_map,transfers]
 
 theorem step_list (n : ℕ) (aa pp : List Pair) :
     let D := network n aa pp
@@ -39,7 +39,7 @@ noncomputable abbrev active (I : Instance) := (net I).vertices+(net I).edges
 theorem color_count (I : Instance) : (construction I).colors=active I+1 := by
   change (labels I.n (pairs I)).length+(augmented (pairs I).length (arcs I) (pairs I)).length+1=_
   rw [labels_length]
-  simp only [active,net,network,edges,pair_count]
+  simp only [active,net,network,pair_count]
 
 theorem terminal_bound (I : Instance) : 2*I.terminals.length≤(net I).vertices := by
   rw [vertices]; unfold count total; omega

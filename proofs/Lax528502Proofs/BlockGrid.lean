@@ -2,6 +2,8 @@ import Lax528502Proofs.BlockGeometry
 
 namespace Lax528502Proofs.BlockGrid
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Grid (n : ℕ) where
   m : ℕ
   M : ℕ

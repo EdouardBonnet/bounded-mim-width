@@ -1,6 +1,6 @@
 import Lax528502.ColoringReduction
 import Lax528502.MinimumColoring
-import Lax434930Proofs.PolynomialComposition
+import Lax218471.Combinators
 
 namespace Lax528502Proofs.MinimumColoring
 
@@ -17,9 +17,9 @@ The latter supplies a 2-sequence on every output.
 theorem hardness_with_sequence (A : Language) (hA : A ∈ NP) :
     ∃ f : Word → Word, Nonempty (Turing.TM2ComputableInPolyTime id id f) ∧
       ∀ x, f x ∈ wellFormed ∧ (x ∈ A ↔ f x ∈ minimumColoring) := by
-  obtain ⟨g, ⟨hg⟩, hgcorrect⟩ := DisjointPaths.np_complete.2 A hA
-  obtain ⟨_, f, _, ⟨hf⟩, _, hcorrect⟩ := ColoringReduction.reduce
-  refine ⟨f ∘ g, Lax434930Proofs.PolynomialComposition.comp hg hf, ?_⟩
+  obtain ⟨g, hg, hgcorrect⟩ := DisjointPaths.np_complete.2 A hA
+  obtain ⟨_, f, _, hf, _, hcorrect⟩ := ColoringReduction.reduce
+  refine ⟨f ∘ g, Lax218471.Combinators.comp hg hf, ?_⟩
   intro x
   obtain ⟨⟨I, _, hi⟩, h⟩ := hcorrect (g x)
   exact ⟨⟨I, hi.symm⟩, (hgcorrect x).trans h⟩

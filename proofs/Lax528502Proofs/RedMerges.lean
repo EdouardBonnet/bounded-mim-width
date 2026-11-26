@@ -6,6 +6,8 @@ open Lax528502.Fringes Lax228581.TwinWidth Lax528502Proofs.PartitionStages
 
 variable {V : Type} [DecidableEq V] {G : SimpleGraph V} {P Q : Finset (Finset V)}
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Step (G : SimpleGraph V) (P Q : Finset (Finset V)) where
   l : Finset V
   r : Finset V

@@ -8,6 +8,8 @@ open Lax528502 Lax528502.GraphProblems Lax528502.MimWidth Lax759944.RamPolytime
 open WordPrograms WordEnumeration WordGraph RowEncoding WordLogic OptimizationTables
 open scoped Classical
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 inductive Extra (n : ℕ) where
   | weighted (cost : Fin n → ℕ)
   | subset (marked : Finset (Fin n))
@@ -41,6 +43,8 @@ theorem Extra.optimal {n : ℕ} (e : Extra n) {S R : Finset (Fin n)} (h : Rᶜ.s
   | weighted c => exact lower
   | subset m => simpa [Extra.problem,Problem.AtLeastAsGood,Extra.cost] using lower
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Sample where
   base : DecompositionTape.Sample
   extra : Extra base.n

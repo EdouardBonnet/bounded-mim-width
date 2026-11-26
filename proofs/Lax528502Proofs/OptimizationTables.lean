@@ -8,6 +8,8 @@ open Lax528502.GraphProblems Lax528502.MimWidth WordPrograms WordEnumeration Row
 
 variable {X : Type} {w : ℕ}
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- The graph and objective attached to a single input. Programs for
 testing a cut profile see the original instance, the cut, and the candidate. -/
 structure Instance (w : ℕ) where
@@ -78,7 +80,7 @@ theorem pairs {n : X → ℕ} (N : Number src n)
   have all := tabulate xs (fun x S => (ys x).flatMap fun T => mark (S∪T)) (RowEncoding.count N left) row
   apply all.congr
   intro x
-  simp [table,System.pairs,List.flatMap_assoc,List.flatMap_map,Function.comp_def]
+  simp [table,System.pairs,List.flatMap_assoc,List.flatMap_map]
 
 /-- A node message begins with the incidence vector of its whole side,
 followed by its explicit list of retained witnesses. -/

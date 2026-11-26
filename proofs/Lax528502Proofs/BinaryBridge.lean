@@ -75,8 +75,4 @@ theorem decision_from {read : Word → List ℕ} (front : FP id encode read)
     change emit readDecision false (encode (f (read x))) = _
     rw [correct,decision_one])
 
-theorem decision_poly {f : List ℕ → List ℕ} (h : RamPolytime f) (v : Word → Bool)
-    (correct : ∀ x, f (x.map Bool.toNat) = [(v x).toNat]) :
-    FP id Computability.encodeBool v := decision_from input_poly h v correct
-
 end Lax528502Proofs.BinaryBridge

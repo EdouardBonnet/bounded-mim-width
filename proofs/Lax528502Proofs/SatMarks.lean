@@ -8,7 +8,9 @@ namespace Lax528502Proofs.SatMarks
 
 open Lax429075.CNF Lax429075.Encoding Lax434930.PolynomialTime FinitePass BinaryBridge
 
+set_option genSizeOfSpec false in
 inductive Tag | blank | clause | literal (sign : Bool) deriving DecidableEq, Inhabited
+set_option genSizeOfSpec false in
 inductive Stage | clause | literal | unary | sign | done | junk deriving DecidableEq, Fintype
 
 def code : Tag → Word

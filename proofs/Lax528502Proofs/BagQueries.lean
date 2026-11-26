@@ -22,9 +22,6 @@ def isChild (p q : Term k) := someBelow (stagesCount-1) (someBelow vertexCount
 variable [Fintype V] [DecidableEq V] {n : ℕ} (o : Fin n ≃ V) {G : SimpleGraph V} (S : PartitionSequence G 2)
 variable (ρ : Fin k → ℕ)
 
-theorem slots_value : GraphQueries.read o G S slots ρ = 2*n-1 := by
-  simp only [GraphQueries.read,slots,eval_sub,eval_mul,eval_num,read_vertices]
-
 theorem slots_fit : 2*n-1 ≤ (words o G S).length := by
   rw [words,MatrixRead.input_length]
   have h : 2*n ≤ 2+n*n := by cases n <;> nlinarith

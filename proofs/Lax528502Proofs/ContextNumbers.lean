@@ -4,6 +4,8 @@ namespace Lax528502Proofs.ContextNumbers
 
 open CountingTerms CountingLogic
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- A fixed number of numerical variables accompanies the input tape.
 The summation domain may be any sufficiently large polynomial in its length. -/
 structure Context (X : Type) (k : ℕ) where
@@ -71,9 +73,9 @@ theorem bin (op : Op) (hf : Number C f) (hg : Number C g) (small : Small C (fun 
     (ht x N ((C.power x (le_max_right ..)).trans enough))
 
 theorem add (hf : Number C f) (hg : Number C g) : Number C (fun x => f x+g x) := bin .add hf hg (hf.small.add hg.small)
-theorem sub (hf : Number C f) (hg : Number C g) : Number C (fun x => f x-g x) := bin .sub hf hg (hf.small.mono fun x => Nat.sub_le ..)
+theorem sub (hf : Number C f) (hg : Number C g) : Number C (fun x => f x-g x) := bin .sub hf hg (hf.small.mono fun _ => Nat.sub_le ..)
 theorem mul (hf : Number C f) (hg : Number C g) : Number C (fun x => f x*g x) := bin .mul hf hg (hf.small.mul hg.small)
-theorem div (hf : Number C f) (hg : Number C g) : Number C (fun x => f x/g x) := bin .div hf hg (hf.small.mono fun x => Nat.div_le_self ..)
+theorem div (hf : Number C f) (hg : Number C g) : Number C (fun x => f x/g x) := bin .div hf hg (hf.small.mono fun _ => Nat.div_le_self ..)
 theorem mod (hf : Number C f) (hg : Number C g) : Number C (fun x => f x%g x) :=
   (hf.sub ((hf.div hg).mul hg)).congr fun x => by have := Nat.mod_add_div (f x) (g x); rw [Nat.mul_comm] at this; omega
 
@@ -121,8 +123,6 @@ theorem and (hp : Test C p) (hq : Test C q) : Test C (fun x => p x ∧ q x) := b
     (he x N ((C.power x (le_max_left ..)).trans fit)) (ht x N ((C.power x (le_max_right ..)).trans fit)))⟩
 theorem or (hp : Test C p) (hq : Test C q) : Test C (fun x => p x ∨ q x) :=
   (hp.neg.and hq.neg).neg.congr fun x => by tauto
-theorem pull (hp : Test C p) (φ : Y → X) : Test (C.pull φ) (fun y => p (φ y)) := by
-  obtain ⟨e,d,h⟩ := hp; exact ⟨e,d,fun y => h (φ y)⟩
 end Test
 
 theorem chooseNumber {C : Context X k} {p : X → Prop} [DecidablePred p] {f g : X → ℕ} (test : Test C p)

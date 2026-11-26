@@ -28,9 +28,9 @@ theorem connectedEvaluator (g : Graph src n G) (w : ℕ) :
     Evaluator src (fun x => ⟨n x,G x,ConnectivityProfiles.system (G x) w⟩) where
   vertices := g.vertices
   profiles := ((g.vertices.add (Number.const src 1)).pow (ConnectionPorts.capacity w)).pow (ConnectionPorts.capacity w+2)
-  quality φ r S m := sub (g.vertices.recode φ r).scalar (card m)
-  eligible φ r A _ q hq S hs := eligible (A := A) (g.recode φ r) w hq hs
-  feasible φ r S m :=
+  quality φ r _ m := sub (g.vertices.recode φ r).scalar (card m)
+  eligible φ r A _ _ hq _ hs := eligible (A := A) (g.recode φ r) w hq hs
+  feasible φ r _ m :=
     let graph := g.recode φ r
     RelationPrograms.spans graph.vertices m (Query.within graph m)
 

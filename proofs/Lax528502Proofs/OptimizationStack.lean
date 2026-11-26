@@ -38,7 +38,8 @@ noncomputable def stack (i : Instance w) : List (Tree i.n) → Tape
   | [] => []
   | a::xs => pack (trail i a) (stack i xs)
 
-@[simp] theorem stack_nil (i : Instance w) : stack i []=[] := rfl
+attribute [simp] stack.eq_1
+
 @[simp] theorem stack_cons (i : Instance w) (a : Tree i.n) (xs : List (Tree i.n)) :
     stack i (a::xs)=pack (trail i a) (stack i xs) := rfl
 
@@ -117,8 +118,8 @@ private theorem below_stack (i : Instance w) (st : List (Tree i.n)) :
 private theorem two (i : Instance w) (st : List (Tree i.n)) :
     0<(below (stack i st)).length ↔ 2≤st.length := by
   rw [below_stack]; cases st with
-  | nil => simp
-  | cons a xs => cases xs <;> simp [pack]
+  | nil => simp [stack]
+  | cons a xs => cases xs <;> simp [stack,pack]
 
 include E orig in
 theorem fork (st : (y : Y) → List (Tree (I (φ y)).n)) (s : Realizes tape (fun y => stack (I (φ y)) (st y))) :

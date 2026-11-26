@@ -9,9 +9,11 @@ variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 
 noncomputable def count (S : Finset V) (v : V) := (S.filter (fun u => G.Adj u v)).card
 
+omit [Fintype V] [DecidableEq V] in
 theorem positive (S : Finset V) (v : V) : 0<count G S v ↔ hits G S v := by
   classical simp [count,Finset.card_pos,Finset.Nonempty,hits]
 
+omit [Fintype V] in
 theorem add {S T : Finset V} (v : V) (apart : Disjoint S T) :
     count G (S∪T) v=count G S v+count G T v := by
   classical unfold count; rw [Finset.filter_union]

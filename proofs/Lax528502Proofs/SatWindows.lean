@@ -29,8 +29,6 @@ def Accepts (f : Stream) (ρ : Assignment) :=
   ∀ h, f h = .clause → ∃ i, Has (shift f (h+1)) i (ρ i)
 
 @[simp] theorem shift_zero (f : Stream) : shift f 0 = f := by funext i; simp [shift]
-theorem shift_add (f : Stream) (a b : ℕ) : shift f (a+b) = shift (shift f a) b := by
-  funext i; simp [shift,Nat.add_assoc]
 @[simp] theorem shift_prepend (tag : Tag) (f : Stream) (j : ℕ) :
     shift (prepend tag f) (j+1) = shift f j := by funext i; simp [shift,Nat.succ_add,prepend]
 @[simp] theorem shift_chunk (d : ℕ) (s : Bool) (f : Stream) (j : ℕ) :

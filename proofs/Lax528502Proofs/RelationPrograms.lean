@@ -19,10 +19,6 @@ variable {X Y : Type} {src : X → Tape} {n : X → ℕ} {r s : Relations n}
 
 namespace Query
 
-theorem recode {t : Y → Tape} (Q : Query src n r) (φ : Y → X) (input : Realizes t (src ∘ φ)) :
-    Query t (n ∘ φ) (fun y => r (φ y)) :=
-  ⟨fun ψ data a b i j => Q.atPair (φ ∘ ψ) (data.comp (input.pull ψ)) a b i j⟩
-
 theorem either (a : Query src n r) (b : Query src n s) : Query src n (fun x => BoundaryConnectivity.either (r x) (s x)) :=
   ⟨fun φ inp u v i j => WordLogic.or (a.atPair φ inp u v i j) (b.atPair φ inp u v i j)⟩
 

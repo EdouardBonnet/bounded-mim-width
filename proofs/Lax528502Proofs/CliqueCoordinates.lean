@@ -54,15 +54,6 @@ theorem raw_place (hk : 0<k) (u : Vertex k ops) : raw (column hk u) (position hk
   change k*((u.val+1)/k)+(k-1-(k-1-(u.val+1)%k))=u.val+1
   omega
 
-theorem present_place (hk : 0<k) (u : Vertex k ops) : Present (column hk u) (position hk u) := by
-  unfold Present; rw [raw_place]; omega
-
-@[simp] theorem vertex_place (hk : 0<k) (u : Vertex k ops) :
-    vertex (column hk u) (position hk u) (present_place hk u)=u := by
-  apply Fin.ext
-  change raw _ _-1=u.val
-  rw [raw_place]; omega
-
 theorem place_inj (hk : 0<k) {u v : Vertex k ops} (col : column hk u=column hk v)
     (pos : position hk u=position hk v) : u=v := by
   have ru := raw_place hk u

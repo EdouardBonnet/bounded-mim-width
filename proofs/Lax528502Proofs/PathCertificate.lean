@@ -97,7 +97,7 @@ theorem complete (I : Instance) (owner : Fin I.n → ℕ) (ok : PathOwners.Valid
   have dim := Nat.le_mul_self I.n
   have fits : 2≤xs.length ∧ I.n ≤ xs.length ∧ I.terminals.length ≤ xs.length := by omega
   have labelEq (u : Fin I.n) : label xs u=owner u := by
-    rw [label_pack ws cs _ (by simpa [cs] using u.isLt)]
+    rw [label_pack ws cs _ (by simp [cs])]
     simp [cs,List.getD_eq_getElem?_getD,u.isLt]
   refine ⟨fits.1,frontEq ▸ fits.2.1,?_,?_,?_,frontEq ▸ of_instance I,?_⟩
   · change count (front xs) ≤ xs.length; simpa [frontEq] using fits.2.2

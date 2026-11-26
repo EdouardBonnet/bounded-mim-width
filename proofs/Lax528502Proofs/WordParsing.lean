@@ -71,7 +71,11 @@ theorem unwords_encode (xs : List ℕ) : unwords (encode xs) = xs := by
     rw [digit_fold]; change (0,value a.bits :: xs) = _
     rw [value_bits]
 
-inductive Mode | start | ready | zero | bad deriving DecidableEq, Fintype, Inhabited
+set_option genSizeOfSpec false in
+inductive Mode | start | ready | zero | bad deriving DecidableEq, Inhabited
+
+instance : Fintype Mode := Fintype.ofSurjective (fun i : Fin 4 => Mode.ofNat i) fun m =>
+  ⟨⟨m.ctorIdx, by cases m <;> decide⟩, m.ofNat_ctorIdx⟩
 
 def next : Mode → Symbol → Mode
   | .bad,_ => .bad

@@ -54,6 +54,7 @@ theorem numerical (G : SimpleGraph V) (M U : Finset V) :
 def avoids (G : SimpleGraph V) (M U : Finset V) := ∀ v (p : G.Walk v v), p.IsCycle →
   (∀ x∈p.support, x∈U) → ∀ x∈p.support, x∉M
 
+omit [Fintype V] [LinearOrder V] in
 theorem bridges (G : SimpleGraph V) (M U : Finset V) : safe G M U ↔ avoids G M U := by
   classical
   let H := mask G U
@@ -124,6 +125,7 @@ theorem weighted {n : ℕ} (G : SimpleGraph (Fin n)) (w : Fin n → ℕ) (U : Fi
 def fourFree (G : SimpleGraph V) (S T : Finset V) :=
   ∀ r∈S, ∀ x∈S, ∀ t∈T, ∀ b∈T, G.Adj r b → G.Adj b x → G.Adj x t → G.Adj r t → r=x ∨ b=t
 
+omit [Fintype V] in
 theorem free {G : SimpleGraph V} {M U S T : Finset V} (good : safe G M U) (ins : S⊆U) (out : T⊆U)
     (apart : Disjoint S T) (marked : S⊆M ∨ T⊆M) : fourFree G S T := by
   intro r hr x hx t ht b hb rb bx xt rt

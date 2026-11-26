@@ -90,7 +90,7 @@ theorem decision (T : Option (Tree n)) (labels : D.word=encode (Equiv.refl _) T)
   cases T with
   | none =>
     have empty : IsEmpty (Fin n) := valid
-    letI := empty
+    let := empty
     have group : D.group (goal D)=∅ := Finset.eq_empty_of_forall_notMem (fun v => isEmptyElim v)
     refine ⟨fun _ => ⟨SimpleGraph.Coloring.mk isEmptyElim (fun {u} => isEmptyElim u)⟩,fun _ => ?_⟩
     apply D.later G (Nat.zero_le _)

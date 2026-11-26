@@ -45,10 +45,13 @@ private theorem round (step : FunctionOnTape) (B : ℕ) (q : Bool) (x y : List �
 
 private theorem run {step : FunctionOnTape} {B n : ℕ} {x y : List ℕ} (h : Trace step B x y n) :
     Executes (rel step) B (.loop id tick) (store true (encode x)) (store false (encode y)) (5*n+1) := by
-  induction h with
+  apply Trace.brecOn (motive := fun x y n _ =>
+    Executes (rel step) B (.loop id tick) (store true (encode x)) (store false (encode y)) (5*n+1)) h
+  intro x y n history previous
+  cases previous with
   | @stop x y eq small out =>
     exact Executes.loop_true (b := id) (a := 4) (c := 1) rfl (round step B false x y eq small out) (Executes.loop_false rfl)
-  | @next x z y j eq small out h ih =>
+  | @next x z y j eq small out _ _ ih =>
     convert Executes.loop_true (b := id) rfl (round step B true x z eq small out) ih using 1; omega
 
 /-- Adaptive calls to a RAM algorithm are polynomial when the number of

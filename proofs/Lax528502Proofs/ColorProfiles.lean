@@ -25,6 +25,7 @@ def SingletonState (a : V) (R : Family V k) :=
   ∃ colors : Finset (Fin k), colors.Nonempty ∧
     ∀ c, Same G {a} (R c) (if c∈colors then {a} else ∅)
 
+omit [Fintype V] in
 theorem leaf (a : V) (R : Family V k) : Feasible G {a} R ↔ SingletonState G a R := by
   classical
   constructor
@@ -45,6 +46,7 @@ theorem leaf (a : V) (R : Family V k) : Feasible G {a} R ↔ SingletonState G a 
     · intro c; by_cases hit : c∈colors <;> simp [hit,compatible,hits]
     · intro v hv; obtain rfl := Finset.mem_singleton.mp hv; exact ⟨j,by simp [hj]⟩
 
+omit [Fintype V] in
 private theorem splitCover {A B : Finset V} (S : Family V k) (sub : B⊆A) (h : Cover G A S) :
     Cover G B (fun c => S c ∩ B) := by
   constructor
@@ -53,6 +55,7 @@ private theorem splitCover {A B : Finset V} (S : Family V k) (sub : B⊆A) (h : 
     exact (h.1 c).2 u (Finset.mem_inter.mp hu).1 ⟨v,(Finset.mem_inter.mp hv).1,adj⟩
   · intro u hu; obtain ⟨c,mem⟩ := h.2 u (sub hu); exact ⟨c,Finset.mem_inter.mpr ⟨mem,hu⟩⟩
 
+omit [Fintype V] in
 private theorem joinCover {A B : Finset V} {P Q : Family V k} (p : Cover G A P) (q : Cover G B Q)
     (cross : ∀ c, compatible G (P c) (Q c)) : Cover G (A∪B) (fun c => P c ∪ Q c) := by
   constructor
@@ -67,6 +70,7 @@ private theorem joinCover {A B : Finset V} {P Q : Family V k} (p : Cover G A P) 
     · obtain ⟨c,hc⟩ := p.2 _ a; exact ⟨c,Finset.mem_union_left _ hc⟩
     · obtain ⟨c,hc⟩ := q.2 _ b; exact ⟨c,Finset.mem_union_right _ hc⟩
 
+omit [Fintype V] in
 theorem combine {A B : Finset V} {w : ℕ} {P Q R : Family V k} (apart : Disjoint A B)
     (fq : Fits w B Q) (pf : Feasible G A P) (qf : Feasible G B Q) (j : Joins G (A∪B) P Q R) :
     Feasible G (A∪B) R := by
@@ -100,6 +104,7 @@ theorem merge {A B : Finset V} {w : ℕ} (apart : Disjoint A B) (wa : cutMim G A
       exact same_trans G (desc c) (eq ▸ same_symm G (join G (pdesc c) (qdesc c)))
   · rintro ⟨P,Q,_,fq,a,b,j⟩; exact combine G apart fq a b j
 
+omit [DecidableEq V] in
 theorem root : (∃ R : Family V k, Feasible G Finset.univ R) ↔ G.Colorable k := by
   classical
   constructor

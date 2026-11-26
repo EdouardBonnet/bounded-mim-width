@@ -8,6 +8,7 @@ namespace Lax528502Proofs.PlanTables
 open Lax528502.ColoringGadgets Lax528502.CliqueConstruction PlanLayout
 open ContextNumbers ContextMaps ListTables TableMachine TableOps
 
+set_option genSizeOfSpec false in
 inductive Field | kind | left | right
 def value : Field → Step → ℕ
   | .kind,.copy => 0

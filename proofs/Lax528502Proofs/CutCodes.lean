@@ -4,6 +4,8 @@ namespace Lax528502Proofs.CutCodes
 
 open WordPrograms WordEnumeration RowEncoding WordGraph WordLogic
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Code (V : Type) where
   size : ℕ
   accepts : Finset V → ℕ → Finset V → Prop
@@ -23,6 +25,7 @@ theorem pairIndex {i I j J : ℕ} (hi : i<I) (hj : j<J) :
 def both (a b : Code V) : Code V :=
   ⟨a.size*b.size,fun A q S => a.accepts A (q/b.size) S ∧ b.accepts A (q%b.size) S⟩
 
+omit [DecidableEq V] in
 theorem Carries.both {a b : Code V} {P Q : Finset V → Prop} (p : Carries a A S P) (h : Carries b A S Q) :
     Carries (CutCodes.both a b) A S (fun R => P R ∧ Q R) := by
   obtain ⟨i,hi,ok,left⟩ := p
@@ -34,6 +37,7 @@ theorem Carries.both {a b : Code V} {P Q : Finset V → Prop} (p : Carries a A S
 def restrict (c : Code V) (F : Finset V → Finset V) : Code V :=
   ⟨c.size,fun A q S => c.accepts A q (F S)⟩
 
+omit [DecidableEq V] in
 theorem Carries.restrict {c : Code V} {F : Finset V → Finset V} (sub : ∀ R, F R⊆R) {P : Finset V → Prop}
     (h : Carries c A (F S) P) : Carries (CutCodes.restrict c F) A S (fun R => P (F R)) := by
   obtain ⟨q,hq,ok,all⟩ := h

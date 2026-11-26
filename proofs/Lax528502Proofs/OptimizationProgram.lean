@@ -104,7 +104,7 @@ theorem full (i : Instance w) (t : Option (Tree i.n)) (valid : Decomposes i.grap
     i.problem.covers Finset.univ (rootRows i t) := by
   cases t with
   | none =>
-    letI : IsEmpty (Fin i.n) := valid
+    let : IsEmpty (Fin i.n) := valid
     intro S _ T _ can
     have h : S=∅ := Finset.eq_empty_of_forall_notMem (fun v => isEmptyElim v)
     exact ⟨S,by simp [rootRows,h],can,le_rfl⟩
@@ -124,7 +124,7 @@ theorem answer (i : Instance w) (t : Option (Tree i.n)) (valid : Decomposes i.gr
     rintro ⟨S,feas⟩
     obtain ⟨R,hr,fR,_⟩ := rows S feas
     obtain ⟨W,hW,_⟩ := i.problem.best_ge hr fR
-    simpa [eq] using hW
+    simp [eq] at hW
   | some S =>
     refine Or.inr ⟨S,by simp [solution,eq],(i.problem.best_mem eq).2,?_⟩
     intro T h

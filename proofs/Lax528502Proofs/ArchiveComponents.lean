@@ -12,6 +12,8 @@ open Lax759944.BinaryWordEncoding Lax759944.RamPolytime Lax759944.RamToTuringGen
 open Lax808846.Ram Lax808846Proofs.Imp Lax808846Proofs.Compile Lax808846Proofs.Reasoning
 open Lax808846Proofs.Simulation Lax808846Proofs.Transfer CountingOutput Lax218471.PolynomialTime
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- A compressed sparse row presentation accepted by the archive's
 linear-time connected-components program. -/
 structure CSR where

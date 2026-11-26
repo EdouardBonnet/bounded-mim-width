@@ -1,7 +1,7 @@
 import Lax528502Proofs.PathFormatQuery
 import Lax528502Proofs.CertificateLength
 import Lax528502Proofs.RailMachine
-import Lax434930Proofs.PolynomialComposition
+import Lax218471.Combinators
 
 namespace Lax528502Proofs.DisjointPaths
 
@@ -24,14 +24,14 @@ private theorem cut_val (xs : List ℕ) (ρ : Val) : val xs ρ cut=split xs := b
 
 private theorem data_val (xs : List ℕ) : Reads xs data (front xs) := by
   intro ρ a
-  simp only [data,mul_value,sub_value,numeral_value,cut_val,div_value,read_value,front,ColoringFields.field]
+  simp (config := {implicitDefEqProofs := false}) only [data,mul_value,sub_value,numeral_value,cut_val,div_value,read_value,front,ColoringFields.field]
   split_ifs with small
   · rw [show 1-(1-(split xs-val xs ρ a))=1 by omega,one_mul]
   · rw [show split xs-val xs ρ a=0 by omega]; simp
 
 private theorem owner_val (xs : List ℕ) : Reads xs owner (label xs) := by
   intro ρ a
-  simp only [owner,div_value,read_value,add_value,cut_val,numeral_value,label,ColoringFields.field]
+  simp (config := {implicitDefEqProofs := false}) only [owner,div_value,read_value,add_value,cut_val,numeral_value,label,ColoringFields.field]
 
 private theorem test_spec (xs : List ℕ) (ρ : Val) : holds xs ρ test ↔ PathCertificate.Valid xs := by
   let f := front xs
@@ -109,8 +109,8 @@ successors against the directed adjacency matrix and the topological order.
 theorem np_complete : NPComplete language := by
   refine ⟨membership,?_⟩
   intro A hA
-  obtain ⟨f,⟨hf⟩,corr⟩ := Lax429075.CookLevin.np_complete.2 A hA
-  obtain ⟨g,⟨hg⟩,corr'⟩ := RailMachine.manyOne
-  exact ⟨g ∘ f,Lax434930Proofs.PolynomialComposition.comp hf hg,fun x => (corr x).trans (corr' (f x))⟩
+  obtain ⟨f,hf,corr⟩ := Lax429075.CookLevin.np_complete.2 A hA
+  obtain ⟨g,hg,corr'⟩ := RailMachine.manyOne
+  exact ⟨g ∘ f,Lax218471.Combinators.comp hf hg,fun x => (corr x).trans (corr' (f x))⟩
 
 end Lax528502Proofs.DisjointPaths

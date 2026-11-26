@@ -80,14 +80,4 @@ theorem correct (ρ : Val) (b : Bool) (sg : ρ "sign" = b.toNat) :
 def term {k : ℕ} (h i s : Term k) : Term k :=
   compile query (fun a => if a="head" then h else if a="index" then i else s)
 
-theorem term_spec {k : ℕ} (h i s : Term k) (η : Fin k → ℕ) (b : Bool)
-    (sg : s.eval (native ts) (native ts).length η = b.toNat) :
-    Holds (term h i s) (native ts) (native ts).length η ↔
-      occurs ts (h.eval (native ts) (native ts).length η) (i.eval (native ts) (native ts).length η) b := by
-  let σ : Code k := fun a => if a="head" then h else if a="index" then i else s
-  let ρ : Val := fun a => (σ a).eval (native ts) (native ts).length η
-  have e := (compile_spec query (native ts) σ η ρ (fun _ => rfl)).trans
-    (correct ts ρ b (by simpa [ρ,σ] using sg))
-  simpa [term,σ,ρ] using e
-
 end Lax528502Proofs.SatQueries

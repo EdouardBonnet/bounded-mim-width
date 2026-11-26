@@ -132,7 +132,7 @@ theorem prepare_run (rest : List ℕ) (n t B : ℕ) (σ : Env)
     · rw [split,get_right]
       have hv := full.digits j (last ▸ lt)
       simp only [ξ,Env.setArr,ite_true,List.getElem?_set_ne (by omega : xs.length+rounds t ≠ xs.length+j),hv,
-        powers,List.getD_eq_getElem?_getD,List.getElem?_map,List.getElem?_range,List.length_range,lt,dif_pos,
+        powers,List.getD_eq_getElem?_getD,List.getElem?_map,List.getElem?_range,lt,
         Option.map_some,Option.getD_some]
     · rw [split,eq,get_right]
       simp [ξ,Env.setArr,List.getElem?_set_self room,List.getD_eq_getElem?_getD,List.getElem?_eq_none plen.le]

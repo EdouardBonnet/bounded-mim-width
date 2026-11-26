@@ -43,20 +43,6 @@ theorem time_position {l n j : ℕ} (hj : j<total l n) : time l n (position l n 
   · obtain ⟨x,rfl⟩ := Nat.exists_eq_add_of_le last
     rw [pos_sink,time_sink (by omega)]
 
-theorem position_time {l n p : ℕ} (hp : p<total l n) : position l n (time l n p)=p := by
-  unfold total at hp
-  by_cases first : p<2*l
-  · by_cases even : p%2=0
-    · have e : p=2*(p/2) := by omega
-      conv_lhs => rw [time,if_pos first,if_pos even,pos_source (by omega)]
-      omega
-    · have e : p=2*(p/2)+1 := by omega
-      rw [time,if_pos first,if_neg even,pos_sink]; omega
-  · rw [time,if_neg first,pos_old (by omega),old]; omega
-
-theorem time_lt {l n p : ℕ} (hp : p<total l n) : time l n p<total l n := by
-  unfold total time at *; split_ifs <;> omega
-
 def indexed (xs : List Pair) (f : Pair → ℕ → Pair) := xs.zipIdx.map fun e => f e.1 e.2
 def augmented (l : ℕ) (arcs pairs : List Pair) :=
   indexed pairs (fun x i => (2*i,old l x.1)) ++ arcs.map (fun e => (old l e.1,old l e.2)) ++

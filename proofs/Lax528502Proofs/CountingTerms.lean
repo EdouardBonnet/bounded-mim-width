@@ -4,10 +4,13 @@ namespace Lax528502Proofs.CountingTerms
 
 open Lax808846Proofs.Imp
 
+set_option genSizeOfSpec false in
 /-- Counting terms for the vertex and stage scans of the decomposition
 algorithm. A sum ranges over the domain of the query and binds one index. -/
 inductive Op where | add | sub | mul | div
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 inductive Term : ℕ → Type where
   | lit {k} (n : ℕ) : Term k
   | var {k} (j : Fin k) : Term k
@@ -50,7 +53,10 @@ def Term.exponent : {k : ℕ} → Term k → ℕ
   | _, .bin _ a b => a.exponent + b.exponent + 1
   | _, .sum a => a.exponent + 1
 
-theorem Term.exponent_pos (e : Term k) : 0 < e.exponent := by cases e <;> simp [exponent]
+theorem Term.exponent_pos (e : Term k) : 0 < e.exponent := by
+  delta exponent
+  rw [Term.brecOn.eq]
+  cases e <;> exact Nat.zero_lt_succ _
 
 noncomputable def Term.cost : {k : ℕ} → Term k → Polynomial ℕ
   | _, .lit _ | _, .var _ | _, .length | _, .domain => 2

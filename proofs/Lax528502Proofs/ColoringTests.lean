@@ -80,7 +80,7 @@ private theorem exists_vertex (s : String) (p : Formula) (ρ : Val) (hn : order 
 private theorem all_frames (p : Formula) (ρ : Val) (hm : steps xs+1 ≤ xs.length) :
     holds xs ρ (frames p) ↔ ∀ i ≤ steps xs, holds xs (assign ρ "i" i) p := by
   rw [frames,true_all,plus_val,m_val,num_val,min_eq_left hm]
-  simp [Nat.lt_succ_iff]
+  simp
 
 private theorem and_val (a b : Formula) (ρ : Val) : holds xs ρ (a.and b) ↔ holds xs ρ a ∧ holds xs ρ b := Iff.rfl
 private theorem neg_val (a : Formula) (ρ : Val) : holds xs ρ a.neg ↔ ¬holds xs ρ a := Iff.rfl
@@ -98,14 +98,14 @@ private theorem degrees_spec (ρ : Val) (hn : order xs ≤ xs.length) (hm : step
     holds xs ρ distinctTest ↔ ∀ i ≤ steps xs, degreeOK (E xs) (R xs i) := by
   simp (config := {decide := true}) only [distinctTest,all_frames xs _ _ hm,verts,forall_vertices xs _ _ _ hn,true_imp,true_disj,
     red,and_val,neg_val,crossing,direction,exists_vertex xs _ _ _ hn,
-    Bool.false_eq_true,if_false,if_true,adj,rel,eq_val,edge_val,part_val,variable_val,num_val,assign,
+    adj,rel,eq_val,edge_val,part_val,variable_val,num_val,assign,
     ↓reduceIte,degreeOK,mixed,E,R,and_imp]
 
 theorem correct (ρ : Val) : holds xs ρ test ↔ Valid xs := by
-  simp only [test,and_val,le_val,n_val,len_val,plus_val,m_val,num_val]
+  simp (config := {implicitDefEqProofs := false}) only [test,and_val,le_val,n_val,len_val,plus_val,m_val,num_val]
   by_cases hn : order xs ≤ xs.length
   · by_cases hm : steps xs+1 ≤ xs.length
-    · simp (config := {decide := true}) only [hn,hm,true_and,eq_val,lt_val,len_val,plus_val,w_val,n_val,num_val,read_val,k_val,
+    · simp (config := {decide := true, implicitDefEqProofs := false}) only [hn,hm,true_and,eq_val,lt_val,len_val,plus_val,w_val,n_val,num_val,read_val,k_val,
         verts,all_frames xs _ _ hm,forall_vertices xs _ _ _ hn,le_val,edge_val,part_val,shade_val,
         true_imp,FiniteQueries.true_iff,neg_val,adj,rel,variable_val,m_val,assign,↓reduceIte,merges_spec xs _ hn hm,
         degrees_spec xs _ hn hm,Fin.val_inj]

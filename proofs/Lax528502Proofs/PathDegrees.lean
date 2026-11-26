@@ -144,7 +144,7 @@ theorem backward {S : Finset (Fin n)} (deg : degrees G S) (conn : spans (within 
     have newSub : (p++[b]).toFinset⊆S := by simpa using Finset.union_subset sub (Finset.singleton_subset_iff.mpr bS)
     have le := Finset.card_le_card newSub
     rw [List.toFinset_card_of_nodup newNd] at le
-    have longer : P (p++[b]).length := ⟨_,rfl,by simpa [List.head?_append,head],newNd,newSub,appendLine G lineP adjLast⟩
+    have longer : P (p++[b]).length := ⟨_,rfl,by simp [List.head?_append,head],newNd,newSub,appendLine G lineP adjLast⟩
     have best := Nat.le_findGreatest le longer
     simp at best; omega
   have contained (b : Fin n) (bS : b∈S) : b∈p := by
@@ -154,8 +154,5 @@ theorem backward {S : Finset (Fin n)} (deg : degrees G S) (conn : spans (within 
       · intro cP; by_contra out; exact noCross c a cP e.1 out e.2.2.symm
     exact (invariant (·∈p) edge (conn.2 v hv b bS)).mp vo
   exact ⟨p,nonempty,nd,Finset.Subset.antisymm sub (fun b h => List.mem_toFinset.mpr (contained b h)),lineP⟩
-
-theorem characterization (S : Finset (Fin n)) : InducesPath G S ↔ degrees G S ∧ spans (within G S) S :=
-  ⟨forward G,fun h => backward G h.1 h.2⟩
 
 end Lax528502Proofs.PathDegrees

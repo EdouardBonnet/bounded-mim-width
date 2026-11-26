@@ -6,7 +6,6 @@ namespace Lax528502Proofs.FlatRows
 variable {A : Type}
 def start (rows : List (List A)) (j : ℕ) := (rows.take j).flatten.length
 
-@[simp] theorem start_zero (rows : List (List A)) : start rows 0=0 := rfl
 @[simp] theorem start_cons (r : List A) (rows : List (List A)) (j : ℕ) : start (r::rows) (j+1)=r.length+start rows j := by
   simp [start]
 theorem start_step (rows : List (List A)) (j : Fin rows.length) :
@@ -24,7 +23,7 @@ theorem start_sum (rows : List (List A)) (j : ℕ) :
   | nil => simp [start]
   | cons r rows ih =>
     cases j with
-    | zero => simp
+    | zero => simp [start]
     | succ j =>
       change (∑ i : Fin (rows.length+1), if i.val<j+1 then ((r::rows).get i).length else 0)=_
       rw [Fin.sum_univ_succ,start_cons]
@@ -38,7 +37,7 @@ theorem locate (rows : List (List A)) (i : ℕ) (hi : i<rows.flatten.length) :
   | nil => simp at hi
   | cons r rows ih =>
     by_cases small : i<r.length
-    · exact ⟨0,⟨i,small⟩,by simp,List.getElem_append_left small⟩
+    · exact ⟨0,⟨i,small⟩,by simp [start],List.getElem_append_left small⟩
     · have size := hi; simp only [List.flatten_cons,List.length_append] at size
       obtain ⟨j,q,eq,val⟩ := ih (i-r.length) (by omega)
       refine ⟨j.succ,q,?_,?_⟩

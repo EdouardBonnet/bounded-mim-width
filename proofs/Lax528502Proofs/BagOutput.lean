@@ -48,7 +48,7 @@ theorem bag_at (h : Option (AuxiliaryTree.Tree V)) (i : Position h) (j : Fin n) 
   classical
   simp only [word,Nat.add_comm 1,List.cons_append,List.getD_cons_succ]
   rw [← matrix_length _ _ (fun a b => TreeBags.adjacent ((nodes h).get a) ((nodes h).get b)),get_right,matrix_get]
-  by_cases hit : o j ∈ bag G t ((nodes h).get i) <;> simp [PartitionTables.bit,hit]
+  by_cases hit : o j ∈ bag G t ((nodes h).get i) <;> simp [PartitionTables.bit]
 
 private theorem truth_bit (a : Term k) (ρ : Fin k → ℕ) (P : Prop)
     (h : HeavyQuery.Yes o S t a ρ ↔ P) : ev o S t (positive a) ρ = PartitionTables.bit P := by

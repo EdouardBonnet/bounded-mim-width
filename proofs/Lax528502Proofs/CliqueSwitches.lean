@@ -46,7 +46,7 @@ private theorem moves_step (p n : ℕ) : moves p (n+1) = .swap p (p+1) :: moves 
   simp only [Nat.add_zero,moves]
   congr 1
   apply List.map_congr_left
-  intro i _; simp [Function.comp_def]; omega
+  intro i _; simp; omega
 
 private theorem exchange_base (p : ℕ) : exchange p (p+1)=[.choice p (p+1)] := by simp [exchange]
 private theorem exchange_step (p n : ℕ) :
@@ -87,23 +87,5 @@ private theorem exchange_dist (n p : ℕ) (P Q : State) :
 theorem exchange_iff (p q : ℕ) (h : p<q) (P Q : State) : Walk (exchange p q) P Q ↔ Q=P ∨ Q=twist P p q := by
   obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le h
   exact exchange_dist n p P Q
-
-theorem preserves {ops : List Step} {P Q : State} (h : Walk ops P Q) (x : ℕ)
-    (fixed : ∀ op ∈ ops, match op with | .copy => True | .swap a b | .choice a b => x≠a ∧ x≠b) : Q x=P x := by
-  induction ops generalizing P with
-  | nil => obtain rfl : Q=P := h; rfl
-  | cons op ops ih =>
-    obtain ⟨T,step,tail⟩ := h
-    rw [ih tail (fun s hs => fixed s (List.mem_cons_of_mem _ hs))]
-    have free := fixed op (List.mem_cons_self)
-    cases op with
-    | copy => exact congrArg (fun S : State => S x) step
-    | swap a b =>
-      obtain rfl : T=twist P a b := step
-      simp [twist,Equiv.swap_apply_of_ne_of_ne free.1 free.2]
-    | choice a b =>
-      rcases step with rfl|rfl
-      · rfl
-      · simp [twist,Equiv.swap_apply_of_ne_of_ne free.1 free.2]
 
 end Lax528502Proofs.CliqueSwitches

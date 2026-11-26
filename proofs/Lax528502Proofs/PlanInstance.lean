@@ -51,7 +51,7 @@ theorem indexed_pairs (f : Pair → ℕ → Pair) (x : Pair) :
     exact ⟨i,by simp [pairs,i,source,target,List.get_eq_getElem]⟩
   · rintro ⟨i,rfl⟩
     apply List.mem_map.mpr
-    refine ⟨(_,i.val),(in_index ..).mpr ⟨by simpa using i.isLt,rfl⟩,?_⟩
+    refine ⟨(_,i.val),(in_index ..).mpr ⟨by simp,rfl⟩,?_⟩
     simp [pairs,source,target,List.get_eq_getElem]
 
 def EdgeForm (u v : V I) :=

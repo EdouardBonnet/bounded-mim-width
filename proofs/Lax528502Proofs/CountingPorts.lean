@@ -32,6 +32,7 @@ theorem names {w : ℕ} {A S T : Finset V} (width : cutMim G A≤w) (inside : S�
   obtain ⟨b,hb,br⟩ := (neigh x r (by simpa using rA hr)).mpr ⟨t,Finset.mem_filter.mpr ⟨ht,xt⟩,rt.symm⟩
   exact ⟨x,hx,b,Finset.mem_biUnion.mpr ⟨x,hx,hb⟩,br.symm,(Finset.mem_filter.mp (sub x hb)).2.symm,xt⟩
 
+omit [Fintype V] in
 /-- Removing unnamed crossing edges preserves every component. -/
 theorem reach {R T X Y : Finset V} (xR : X⊆R) (yT : Y⊆T)
     (ports : ∀ r∈R, ∀ t∈T, G.Adj r t → ∃ x∈X, ∃ b∈Y, G.Adj r b ∧ G.Adj b x ∧ G.Adj x t) (a b : V) :

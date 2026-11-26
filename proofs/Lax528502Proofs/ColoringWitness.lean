@@ -105,13 +105,13 @@ theorem complete (I : Instance) (colors : Fin I.n → ℕ) (fits : ∀ a, colors
     (by rw [spanEq]; exact (boundary ws cs _ (by change ws.length < xs.length; omega)).mpr rfl) I.positive
   · intro a b
     have loc : a.val*n+b.val<n*n := cell_index a b
-    rw [edge,dim,read _ (by change 2+(a.val*n+b.val)<ws.length; omega)]
+    rw [edge,dim,read _ (by omega)]
     exact ColoringMatrices.edge_at I.graph I.sequence I.colors a b
   · intro i hi a b
     rw [part,dim,read _ (rawLen ▸ stage_index hi a b)]
     exact ColoringMatrices.part_at I.graph I.sequence I.colors i hi a b
   · intro a
-    rw [color,spanEq,certificate_entry _ _ _ (by simpa [cs] using a.isLt)]
+    rw [color,spanEq,certificate_entry _ _ _ (by simp [cs])]
     simp [cs,List.getD_eq_getElem?_getD,a.isLt]
   · exact fits
   · exact proper

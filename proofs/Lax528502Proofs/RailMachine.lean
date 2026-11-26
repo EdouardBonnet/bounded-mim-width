@@ -87,7 +87,7 @@ theorem exact_words (ts : List Tag) : run (native ts) = PathWords.words (dag ts)
   have get (j : ℕ) (lt : j < (run (native ts)).length) :
       (run (native ts)).getD j 0 = atIndex entry (native ts) (native ts).length j := by
     have bound : j < count outputLength (native ts) (native ts).length := by simpa [run,entries] using lt
-    simp [run,entries,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem,bound]
+    simp [run,entries,List.getD_eq_getElem?_getD,bound]
   apply PathWords.assemble (I := I)
   · rw [PathWords.length,pairsEq]; exact sizeEq
   · rw [get 0 (by rw [sizeEq]; omega),emit_value]; simp; rfl
@@ -107,10 +107,10 @@ theorem exact_words (ts : List Tag) : run (native ts) = PathWords.words (dag ts)
     dsimp only
     rw [if_neg x,if_pos y]
     apply row_value ts _ _ _ a b
-    · simp only [eval_div,eval_sub,eval_num,order_value,Term.eval]
+    · simp only [eval_div,eval_sub,order_value,Term.eval]
       change (1+(a.val*n+b.val)-1)/n=a.val
       rw [Nat.add_sub_cancel_left,Nat.mul_comm a.val n,Nat.mul_add_div nz,Nat.div_eq_of_lt bl,Nat.add_zero]
-    · simp only [eval_remainder,CountingLogic.eval_sub,eval_num,order_value,Term.eval]
+    · simp only [eval_remainder,CountingLogic.eval_sub,order_value,Term.eval]
       change (1+(a.val*n+b.val)-1)%n=b.val
       rw [Nat.add_sub_cancel_left,Nat.mul_comm a.val n,Nat.mul_add_mod,Nat.mod_eq_of_lt bl]
   · intro h side

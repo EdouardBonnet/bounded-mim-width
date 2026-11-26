@@ -6,6 +6,8 @@ open Lax528502.ChainCuts
 
 variable {V : Type} [DecidableEq V] {G : SimpleGraph V} {X : Finset V}
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Piece (G : SimpleGraph V) (X : Finset V) where
   neighbors : V → Finset V
   sound : ∀ {u v}, u ∈ neighbors v → u ∈ X ∧ v ∉ X ∧ G.Adj u v

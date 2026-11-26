@@ -19,11 +19,6 @@ theorem only_neighbor {P : Finset (Finset V)} {F D E : Finset V}
   have card : (redNeighbors G P F).card ≤ 1 := by rw [red_count d.1,one]
   exact Finset.card_le_one.mp card _ (mem_redNeighbors.mpr d) _ (mem_redNeighbors.mpr e)
 
-theorem Witness.nonempty {S : PartitionSequence G 2} {i : ℕ} {F B C : Finset V}
-    (h : Witness S i F B C) (hi : i ≤ S.stepCount) : F.Nonempty := by
-  obtain ⟨_,k,hk,E,r,_,_⟩ := h
-  exact (stages S (hk.le.trans hi)).nonempty _ r.1
-
 /-- Away from the fringe and its opposite block, every vertex is complete
 or anticomplete to the entire fringe, including inside its own final block. -/
 theorem Witness.uniform {S : PartitionSequence G 2} {i : ℕ} {F B C : Finset V}

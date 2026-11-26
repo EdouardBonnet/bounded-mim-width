@@ -45,8 +45,8 @@ private theorem remove (G : SimpleGraph V) (u v : V) (adj : G.Adj u v) :
         by_cases hb : b∈D
         · simpa [f,hb,same.mpr hb] using link
         · simp only [f,if_neg hb,if_neg (fun h => hb (same.mp h))]; exact .refl _
-      · rw [ha,hb]; simp [f,D,uF,show v∉F from Finset.mem_compl.mp vD,EqvGen.refl]
-      · rw [ha,hb]; simp [f,D,uF,show v∉F from Finset.mem_compl.mp vD,EqvGen.refl]
+      · rw [ha,hb]; simp [f,D,uF,EqvGen.refl]
+      · rw [ha,hb]; simp [f,D,uF,EqvGen.refl]
     have onD : count G.Adj D=count H.Adj D := by
       apply ComponentCounts.congr; intro a ha b hb
       exact ⟨fun h => by simpa [f,ha,hb] using BoundaryConnectivity.map f proj h,mono⟩

@@ -8,6 +8,8 @@ noncomputable section
 open Lax528502.ContractionInput Lax228581.TwinWidth
 open Lax528502Proofs.CountingTerms Lax528502Proofs.CountingLogic Lax528502Proofs.MatrixRead
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- The two sorts of variables in a contraction sequence are stage indices and vertices. -/
 inductive Query : Type → Type → Type 1 where
   | adj {α β} (a b : β) : Query α β
@@ -98,7 +100,12 @@ theorem correct (p : Query α β) (t : α → Stage S) (v : β → V) (t' : α �
     simp only [eval_add,eval_num,eval_mul,read_vertices,ht,hv,words,
       read_same o G S _ (Nat.le_of_lt_succ (t i).isLt),Equiv.apply_symm_apply]
     split_ifs <;> simp_all
-  | earlier i j => simp only [compiled,meaning,holds_lt,ht]; rfl
+  | earlier i j =>
+    delta meaning
+    rw [Query.brecOn.eq (motive := fun α β _ => (α → Stage S) → (β → V) → Prop)
+      (.earlier i j) (meaning._f o G S)]
+    simp only [compiled,holds_lt,ht]
+    rfl
   | before a b => simp only [compiled,meaning,holds_lt,hv]; rfl
   | neg p ih => exact (holds_not ..).trans (not_congr (ih t v t' v' ρ ht hv))
   | both p q ih jh => exact (holds_and ..).trans (and_congr (ih t v t' v' ρ ht hv) (jh t v t' v' ρ ht hv))

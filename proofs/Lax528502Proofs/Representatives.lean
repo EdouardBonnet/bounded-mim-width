@@ -9,6 +9,8 @@ open scoped Classical
 variable {V : Type} [Fintype V] [DecidableEq V]
 abbrev Row (V : Type) := Finset V
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 /-- A cut label for a solution certifies which partial solutions can
 replace its restriction while retaining the same outside completion. -/
 structure System (G : SimpleGraph V) (w : ℕ) where
@@ -68,6 +70,7 @@ theorem thin_covers {A : Row V} {xs : List (Row V)} (lim : cutMim G A≤w)
 
 def pairs (xs ys : List (Row V)) := xs.flatMap fun S => ys.map (fun T => S∪T)
 
+omit [Fintype V] in
 theorem pairs_contained {A B : Row V} {xs ys : List (Row V)} (x : contained A xs) (y : contained B ys) :
     contained (A∪B) (pairs xs ys) := by
   intro U h; obtain ⟨S,hS,k⟩ := List.mem_flatMap.mp h

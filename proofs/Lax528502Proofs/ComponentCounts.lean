@@ -12,6 +12,7 @@ noncomputable def classes (E : Edges V) (S : Finset V) := S.image (block E)
 noncomputable def count (E : Edges V) (S : Finset V) := (classes E S).card
 noncomputable def minima (E : Edges V) (S : Finset V) := S.filter fun v => ∀ u∈S, u<v → ¬EqvGen E u v
 
+omit [LinearOrder V] in
 theorem block_eq (E : Edges V) (u v : V) : block E u=block E v ↔ EqvGen E u v := by
   classical
   constructor

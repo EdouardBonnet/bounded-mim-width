@@ -52,9 +52,9 @@ theorem evaluator (g : Graph src n G) (w : ℕ) (self ind : Bool) :
     Evaluator src (fun x => instanceFor w self ind (G x)) where
   vertices := g.vertices
   profiles := ((g.vertices.add (Number.const src 1)).pow w).pow 2
-  quality φ r S m := sub (g.vertices.recode φ r).scalar (card m)
-  eligible φ r A ha q hq S hs := eligible (g.recode φ r) w self ind ha hq hs
-  feasible φ r S m := feasible (g.recode φ r) self ind m
+  quality φ r _ m := sub (g.vertices.recode φ r).scalar (card m)
+  eligible φ r _ ha _ hq _ hs := eligible (g.recode φ r) w self ind ha hq hs
+  feasible φ r _ m := feasible (g.recode φ r) self ind m
 
 abbrev Sample := DecompositionTape.Sample
 abbrev data := DecompositionTape.tape
@@ -71,7 +71,7 @@ theorem inputGraph : Graph data DecompositionTape.Sample.n DecompositionTape.Sam
     intro s; obtain ⟨tail,h⟩ := graphPrefix s
     change [(data s).getD 1 0]=_; rw [h]; rfl
   have N : Number data DecompositionTape.Sample.n := (Number.length (identity data)).bound header fun s => by
-    obtain ⟨tail,h⟩ := graphPrefix s; change s.n≤(data s).length
+    obtain ⟨tail,h⟩ := graphPrefix s
     rw [h]; simp only [List.length_cons,List.length_append,MatrixRead.matrix_length]
     have := Nat.le_mul_self s.n; omega
   refine ⟨N,?_⟩
@@ -87,6 +87,7 @@ theorem readTree : Realizes data DecompositionTape.labels := by
   have len : (TableMachine.padded 0 s.raw).length=s.raw.length+2 := by simp; omega
   rw [← len,List.drop_left]
 
+set_option genSizeOfSpec false in
 inductive Variant | ordinary | total | independent
 
 def Variant.self : Variant → Bool | .total => false | _ => true

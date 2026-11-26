@@ -32,9 +32,6 @@ theorem fixedExists [Fintype A] (f : X → A → Prop) (h : ∀ a, Test C (fun x
 theorem fixedAll [Fintype A] (f : X → A → Prop) (h : ∀ a, Test C (fun x => f x a)) : Test C (fun x => ∀ a, f x a) :=
   (fixedExists (fun x a => ¬f x a) (fun a => (h a).neg)).neg.congr (fun x => by simp)
 
-theorem mapTest {φ : Y → X} (map : Map D C φ) (h : Test C p) : Test D (fun y => p (φ y)) := by
-  classical exact ((Number.const D 0).lt (map.number (bit h))).congr (fun x => by by_cases v : p (φ x) <;> simp [v])
-
 theorem pow {f : X → ℕ} (h : Number C f) (e : ℕ) : Number C (fun x => f x^e) := by
   induction e with
   | zero => exact (Number.const _ 1).congr (fun x => (pow_zero _).symm)

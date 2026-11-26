@@ -4,6 +4,7 @@ namespace Lax528502Proofs.RailPaths
 
 variable {v c : ℕ}
 
+set_option genSizeOfSpec false in
 /-- One path chooses a rail for each variable. A clause path can use a
 literal vertex on the other rail at that clause's own position. -/
 inductive Node (v c : ℕ) where
@@ -65,7 +66,7 @@ private theorem rail_chain (F : Occurs v c) (i : Fin v) (b : Bool) : (rail i b).
 private theorem rail_mem (i : Fin v) (b : Bool) (x : Node v c) :
     x ∈ rail i b ↔ x = .variableSource i ∨ x = .variableSink i ∨ ∃ j, .site i b j = x := by
   change x ∈ ((Node.variableSource i :: List.ofFn (Node.site i b)) ++ [Node.variableSink i]) ↔ _
-  simp only [List.mem_append,List.mem_cons,List.mem_ofFn,List.mem_singleton]
+  simp only [List.mem_append,List.mem_cons,List.mem_ofFn]
   tauto
 
 theorem routes_of (F : Occurs v c) (s : Satisfied F) : Routes F := by
@@ -80,8 +81,8 @@ theorem routes_of (F : Occurs v c) (s : Satisfied F) : Routes F := by
       rw [List.getLast?_append]; rfl
     · exact ⟨rfl,rfl,(List.isChain_cons_cons.mpr ⟨Arc.choose (lit j),List.isChain_cons_cons.mpr ⟨Arc.close ..,by simp⟩⟩)⟩
   · rintro (i|j) (l|r) ne <;> apply Finset.disjoint_left.mpr <;> intro x hx hy <;>
-      simp only [p,Sum.elim_inl,Sum.elim_inr,List.mem_toFinset,rail_mem,clauseRoute,List.mem_cons,List.mem_singleton] at hx hy <;>
-      cases x <;> simp_all <;> grind
+      simp only [p,Sum.elim_inl,Sum.elim_inr,List.mem_toFinset,rail_mem,clauseRoute,List.mem_cons] at hx hy <;>
+      cases x <;> simp_all; grind
 
 private theorem first_edge {F : Occurs v c} {p : List (Node v c)} {s t : Node v c}
     (start : p.head? = some s) (endp : p.getLast? = some t) (ne : s ≠ t) (chain : p.IsChain (Arc F)) :

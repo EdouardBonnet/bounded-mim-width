@@ -19,7 +19,7 @@ def extra (z : Option Symbol) : Option Symbol :=
 private theorem map_digits (ds : List Bool) : (ds.map digit).flatMap tagSymbol = ds.map digit := by
   induction ds with
   | nil => rfl
-  | cons b ds ih => cases b <;> simp [digit,tagSymbol,ih] at ih ⊢ <;> assumption
+  | cons b ds ih => cases b <;> simp [digit,tagSymbol,ih] at ih ⊢
 
 theorem tag_words (xs : List ℕ) : (encode xs).flatMap tagSymbol = encode (xs.map tag) := by
   induction xs with
@@ -35,6 +35,8 @@ theorem append_words (xs ys : List ℕ) : encode (pack xs ys) =
     (encode xs).flatMap tagSymbol ++ .separator :: (encode ys).flatMap tagSymbol := by
   rw [tag_words,tag_words]; simp [pack,encode,encodeNat]
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 inductive Phase | mark (s : BitParsing.State) | payload (s : BitParsing.State) | right (leftOK : Bool) (s : BitParsing.State)
   deriving DecidableEq, Fintype, Inhabited
 

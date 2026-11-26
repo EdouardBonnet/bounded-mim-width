@@ -18,7 +18,7 @@ theorem scan_value (xs : List ℕ) (N : ℕ) (ρ : Fin k → ℕ) (n : Term k) (
     (scan n f).eval xs N ρ = ∑ j, g j := by
   let a (j : ℕ) := f.eval xs N (Fin.cases j ρ)
   have h (j : ℕ) : (positive (lift n-here)*f).eval xs N (Fin.cases j ρ) = if j < m then a j else 0 := by
-    simp only [eval_mul,eval_positive,eval_sub,eval_lift,eval_here,eq,Nat.sub_pos_iff_lt]
+    simp (config := {implicitDefEqProofs := false}) only [eval_mul,eval_positive,eval_sub,eval_lift,eval_here,eq,Nat.sub_pos_iff_lt]
     split_ifs <;> simp [a]
   change (∑ j ∈ Finset.range N, (positive (lift n-here)*f).eval xs N (Fin.cases j ρ)) = _
   simp only [h,← Finset.sum_filter]

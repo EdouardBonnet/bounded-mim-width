@@ -46,6 +46,8 @@ theorem polyValue {src : X → Tape} {v : X → ℕ} (h : Scalar src v) (p : Pol
 theorem empty (src : X → Tape) : Realizes src (fun _ => []) :=
   (sliced (identity src) (literal src 0) (literal src 0)).congr (fun _ => by simp)
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 private structure State where
   index : ℕ
   number : ℕ

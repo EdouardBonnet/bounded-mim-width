@@ -91,14 +91,14 @@ theorem score (N : Number src dim) (cost : Realizes src (fun x => List.ofFn (wei
     apply (read (lift dim cost) (index dim)).congr
     intro z; apply congrArg List.singleton
     change (List.ofFn (weights z.1)).getD z.2.val 0=_
-    rw [List.getD_eq_getElem _ _ (by simpa using z.2.isLt),List.getElem_ofFn]
+    rw [List.getD_eq_getElem _ _ (by simp),List.getElem_ofFn]
   let term := select (member (lift dim s) v (index dim)) get (literal _ 0)
   let f (x : X) (u : Fin (dim x)) := if u∈S x then weights x u else 0
   have body : Scalar (indexed src dim) (fun z => f z.1 z.2) := term.congr (fun z => by
     by_cases h : z.2∈S z.1 <;> simp [f,v,h])
   apply (EdgeCountProgram.sumFin N f body).congr
   intro x; apply congrArg List.singleton
-  simpa [f] using (Finset.sum_filter (s := Finset.univ) (p := (·∈S x)) (f := weights x)).symm
+  simp [f]
 
 theorem evaluator (g : Graph src dim graphs) (m : Mask src M) (cost : Realizes src (fun x => List.ofFn (weights x))) (w : ℕ) :
     Evaluator src (fun x => ⟨dim x,graphs x,system (graphs x) (M x) (weights x) w⟩) where

@@ -9,6 +9,7 @@ open scoped Classical
 variable {V : Type} [Fintype V] [DecidableEq V] {k : ℕ}
 def together (blocks : Fin k → Finset V) : Edges V := fun u v => ∃ j, u∈blocks j ∧ v∈blocks j
 
+omit [Fintype V] [DecidableEq V] in
 theorem describe (B : Finset V) (lim : B.card≤k) (K : Edges V) :
     ∃ blocks : Fin k → Finset V, (∀ j, (blocks j).card≤k) ∧ ∀ u v, together blocks u v ↔ virtual K B u v := by
   classical

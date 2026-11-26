@@ -44,6 +44,8 @@ theorem ground_interval (a b : List ℕ) (t : Tree n) :
     change (a++preorder t++b).getD (a.length+i) 0=v.val+1
     rw [List.append_assoc,MatrixRead.get_right,MatrixRead.get_left _ _ _ _ lim,List.getD_eq_getElem _ _ lim,eq]
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Layout (n : ℕ) where
   word : List ℕ
   width : ℕ

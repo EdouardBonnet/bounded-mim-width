@@ -4,6 +4,8 @@ namespace Lax528502Proofs.RoutingSweep
 
 open Lax528502.CliqueConstruction CliqueSwitches FreePositions
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Network where
   vertices : ℕ
   edges : ℕ
@@ -30,6 +32,8 @@ structure Ordered : Prop where
 def event (j : ℕ) := star (D.position j) (D.enter j) ++ star (D.position j) (D.leave j)
 def route := (List.range D.vertices).flatMap D.event
 
+set_option genInjectivity false in
+set_option genSizeOfSpec false in
 structure Trace (P Q : State) where
   before : ℕ → State
   middle : ℕ → State
@@ -80,7 +84,7 @@ theorem trace_iff (P Q : State) : Nonempty (D.Trace P Q) ↔ Walk D.route P Q :=
     exact ⟨⟨s,mid,base,finish,fun i hi => (parts i hi).1,fun i hi => (parts i hi).2⟩⟩
 
 variable {D} (O : D.Ordered) {P Q : State} (t : D.Trace P Q)
-include O t
+include O
 
 theorem enter_gt (i : ℕ) (hi : i<D.vertices) (p : ℕ) (hp : p∈D.enter i) : D.position i<p :=
   (O.position_lt i hi).trans_le (((O.incoming i hi p).mp hp).1.1)
@@ -89,10 +93,10 @@ theorem leave_gt (i : ℕ) (hi : i<D.vertices) (p : ℕ) (hp : p∈D.leave i) : 
   (O.position_lt i hi).trans_le (((O.outgoing i hi p).mp hp).1.1)
 
 theorem enter_fixed (i : ℕ) (hi : i<D.vertices) (p : ℕ) (ne : p≠D.position i) (outside : p∉D.enter i) :
-    t.middle i p=t.before i p := star_fixed (fun q hq => enter_gt O t i hi q hq) (t.enter_step i hi) p ne outside
+    t.middle i p=t.before i p := star_fixed (fun q hq => enter_gt O i hi q hq) (t.enter_step i hi) p ne outside
 
 theorem leave_fixed (i : ℕ) (hi : i<D.vertices) (p : ℕ) (ne : p≠D.position i) (outside : p∉D.leave i) :
-    t.before (i+1) p=t.middle i p := star_fixed (fun q hq => leave_gt O t i hi q hq) (t.leave_step i hi) p ne outside
+    t.before (i+1) p=t.middle i p := star_fixed (fun q hq => leave_gt O i hi q hq) (t.leave_step i hi) p ne outside
 
 theorem stable (a b : ℕ) (ab : a≤b) (last : b≤D.vertices) (p : ℕ)
     (quiet : ∀ j, a≤j → j<b → p≠D.position j ∧ p∉D.enter j ∧ p∉D.leave j) :
@@ -116,10 +120,10 @@ private theorem vertex_quiet (i j : ℕ) (hi : i<D.vertices) (hj : j<D.vertices)
     fun h => (Nat.not_le_of_lt small) (((O.outgoing j hj _).mp h).1.1)⟩
 
 theorem vertex_initial (i : ℕ) (hi : i<D.vertices) : t.before i (D.position i)=P (D.position i) := by
-  rw [stable O t 0 i (by omega) hi.le (D.position i) (fun j _ hj => vertex_quiet O t i j hi (by omega) (by omega)),t.initial]
+  rw [stable O t 0 i (by omega) hi.le (D.position i) (fun j _ hj => vertex_quiet O i j hi (by omega) (by omega)),t.initial]
 
 theorem vertex_final (i : ℕ) (hi : i<D.vertices) : t.before (i+1) (D.position i)=Q (D.position i) := by
-  exact (stable O t (i+1) D.vertices hi le_rfl (D.position i) (fun j ij hj => vertex_quiet O t i j hi hj (by omega))).symm.trans
+  exact (stable O t (i+1) D.vertices hi le_rfl (D.position i) (fun j ij hj => vertex_quiet O i j hi hj (by omega))).symm.trans
     (DFunLike.congr_fun t.final _)
 
 private theorem port_ne (p : ℕ) (hp : D.Port p) (j : ℕ) (hj : j<D.vertices) : p≠D.position j :=
@@ -127,26 +131,19 @@ private theorem port_ne (p : ℕ) (hp : D.Port p) (j : ℕ) (hj : j<D.vertices) 
 
 private theorem port_quiet (p : ℕ) (hp : D.Port p) (j : ℕ) (hj : j<D.vertices) (src : D.tail p≠j) (dst : D.head p≠j) :
     p≠D.position j ∧ p∉D.enter j ∧ p∉D.leave j :=
-  ⟨port_ne O t p hp j hj,fun h => dst ((O.incoming j hj _).mp h).2,fun h => src ((O.outgoing j hj _).mp h).2⟩
-
-theorem port_initial (p : ℕ) (hp : D.Port p) : t.middle (D.tail p) p=P p := by
-  have lt := O.forward p hp
-  have size := O.head_lt p hp
-  have small := lt.trans size
-  rw [enter_fixed O t _ small _ (port_ne O t _ hp _ small) (fun h => lt.ne' ((O.incoming _ small p).mp h).2),
-    stable O t 0 (D.tail p) (by omega) small.le p (fun j _ hj => port_quiet O t p hp j (by omega) (by omega) (by omega)),t.initial]
+  ⟨port_ne O p hp j hj,fun h => dst ((O.incoming j hj _).mp h).2,fun h => src ((O.outgoing j hj _).mp h).2⟩
 
 theorem port_transit (p : ℕ) (hp : D.Port p) : t.before (D.head p) p=t.before (D.tail p+1) p := by
   have lt := O.forward p hp
   have size := O.head_lt p hp
-  exact stable O t _ _ lt size.le p (fun j lj hj => port_quiet O t _ hp j (by omega) (by omega) (by omega))
+  exact stable O t _ _ lt size.le p (fun j lj hj => port_quiet O _ hp j (by omega) (by omega) (by omega))
 
 theorem port_final (p : ℕ) (hp : D.Port p) : t.middle (D.head p) p=Q p := by
   have lt := O.forward p hp
   have size := O.head_lt p hp
   have toEnd := stable O t (D.head p+1) D.vertices size le_rfl p
-    (fun j hj jn => port_quiet O t _ hp j jn (by omega) (by omega))
-  have tail := leave_fixed O t _ size p (port_ne O t _ hp _ size) (fun h => lt.ne ((O.outgoing _ size _).mp h).2)
+    (fun j hj jn => port_quiet O _ hp j jn (by omega) (by omega))
+  have tail := leave_fixed O t _ size p (port_ne O _ hp _ size) (fun h => lt.ne ((O.outgoing _ size _).mp h).2)
   exact tail.symm.trans (toEnd.symm.trans (DFunLike.congr_fun t.final _))
 
 end Network

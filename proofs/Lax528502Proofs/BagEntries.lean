@@ -69,7 +69,7 @@ theorem incidence_spec (hn : 0 < n) {r : AuxiliaryTree.Tree V} (hr : tree S (ver
   exact bag_spec (k := k+1) o S t hn hr here (lift b) η sp (o j) (by simpa [ev,η] using hb)
 
 theorem has_tree (hn : 0 < n) : ∃ r, tree S (vertices o) = some r := by
-  letI : Nonempty V := ⟨o ⟨0,hn⟩⟩
+  let : Nonempty V := ⟨o ⟨0,hn⟩⟩
   obtain ⟨r,hr,_,_⟩ := stage_correct S (all_vertices o) le_rfl (ends S)
   have non : vertices o ≠ [] := fun h => by have := congrArg List.length h; simp [vertices] at this; omega
   exact ⟨r,by simpa only [tree,if_neg non] using hr⟩

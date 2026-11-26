@@ -35,7 +35,7 @@ theorem evaluator
   vertices := left.vertices
   profiles := left.profiles.mul right.profiles
   quality := left.quality
-  eligible φ input A a q code S s :=
+  eligible φ input A a _ code S s :=
     WordLogic.and (left.eligible φ input A a _ (div code (right.profiles.recode φ input).scalar) S s)
       (right.eligible φ input A a _ (WordGraph.rem code (right.profiles.recode φ input).scalar) S s)
   feasible φ input S s := WordLogic.and (left.feasible φ input S s) (right.feasible φ input S s)

@@ -13,11 +13,11 @@ def changeLabel (r : Label V) (a b : ℕ) : Label V := fun x => if r x=b then a 
 def run (r : Label V) (ops : MergeList) : Label V := fun x => representative ops (r x)
 def stage (r : Label V) (ops : MergeList) (i : ℕ) : Label V := run r (ops.take i)
 
-@[simp] theorem run_nil (r : Label V) : run r []=r := rfl
-@[simp] theorem run_one (r : Label V) (a b : ℕ) : run r [(a,b)]=changeLabel r a b := rfl
+omit [Fintype V] [DecidableEq V] in
 theorem run_append (r : Label V) (xs ys : MergeList) : run r (xs++ys)=run (run r xs) ys := by
   funext u; simp [run,representative,List.foldl_append]
 
+omit [Fintype V] [DecidableEq V] in
 theorem joined_change (r : Label V) (x y : V) (a b : ℕ) (hx : r x=a) (hy : r y=b) (ne : a≠b) :
     SequenceRelations.merges (relation r) (relation (changeLabel r a b)) := by
   refine ⟨x,y,by simp only [relation,hx,hy,ne,not_false_eq_true],?_⟩
@@ -34,9 +34,11 @@ namespace Certified
 
 variable {G : SimpleGraph V} {r s t : Label V} {xs ys : MergeList}
 
+omit [Fintype V] [DecidableEq V] in
 theorem nil (h : degreeOK G.Adj (relation r)) : Certified G r [] r :=
-  ⟨rfl,by simp,fun i _ => by simpa only [stage,List.take_nil,run_nil] using h⟩
+  ⟨rfl,by simp,fun i _ => by rw [stage,List.take_nil]; exact h⟩
 
+omit [Fintype V] [DecidableEq V] in
 theorem one (a b : ℕ) (x y : V) (hx : r x=a) (hy : r y=b) (ne : a≠b) (eq : changeLabel r a b=t)
     (before : degreeOK G.Adj (relation r)) (after : degreeOK G.Adj (relation t)) : Certified G r [(a,b)] t where
   result := eq
@@ -48,8 +50,11 @@ theorem one (a b : ℕ) (x y : V) (hx : r x=a) (hy : r y=b) (ne : a≠b) (eq : c
     | zero => exact before
     | succ i =>
       have all : [(a,b)].length ≤ i+1 := by simp
-      simpa only [stage,List.take_of_length_le all,run_one,eq] using after
+      rw [stage,List.take_of_length_le all]
+      change degreeOK G.Adj (relation (changeLabel r a b))
+      exact eq ▸ after
 
+omit [Fintype V] [DecidableEq V] in
 theorem append (A : Certified G r xs s) (B : Certified G s ys t) : Certified G r (xs++ys) t := by
   have left (i : ℕ) (hi : i≤xs.length) : stage r (xs++ys) i=stage r xs i := by
     simp only [stage,List.take_append_of_le_length hi]

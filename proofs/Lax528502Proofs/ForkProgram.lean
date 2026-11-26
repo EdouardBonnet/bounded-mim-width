@@ -8,6 +8,7 @@ namespace Lax528502Proofs.ForkProgram
 open Lax218471 Lax218471.Programs Lax218471.Subroutine Lax218471.PolynomialTime
 open Lax759944.BinaryWordEncoding Lax759944.RamPolytime Lax759944.TuringRamPolytimeEquivalence
 
+set_option genSizeOfSpec false in
 inductive Port | a | b | c deriving DecidableEq, Fintype
 open Port
 abbrev Control := Option Symbol
