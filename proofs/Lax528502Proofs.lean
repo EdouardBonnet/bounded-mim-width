@@ -16,7 +16,12 @@ import Lax528502Proofs.CertificateTape
 import Lax528502Proofs.ChainHistory
 import Lax528502Proofs.ChainIndependence
 import Lax528502Proofs.ChainPieces
+import Lax528502Proofs.CliqueColoring
 import Lax528502Proofs.CliqueConstruction
+import Lax528502Proofs.CliqueCoordinates
+import Lax528502Proofs.CliquePalette
+import Lax528502Proofs.CliqueSwitches
+import Lax528502Proofs.CliqueTrace
 import Lax528502Proofs.ColoringFields
 import Lax528502Proofs.ColoringGadgets
 import Lax528502Proofs.ColoringMatrices
@@ -33,6 +38,7 @@ import Lax528502Proofs.CutMatching
 import Lax528502Proofs.DisjointPaths
 import Lax528502Proofs.FinitePass
 import Lax528502Proofs.FiniteQueries
+import Lax528502Proofs.FreePositions
 import Lax528502Proofs.FringeCover
 import Lax528502Proofs.FringeLift
 import Lax528502Proofs.FringeLocal
@@ -57,6 +63,11 @@ import Lax528502Proofs.PathFormatQuery
 import Lax528502Proofs.PathOwners
 import Lax528502Proofs.PathSchema
 import Lax528502Proofs.PathWords
+import Lax528502Proofs.PlanClosing
+import Lax528502Proofs.PlanColoring
+import Lax528502Proofs.PlanInstance
+import Lax528502Proofs.PlanLayout
+import Lax528502Proofs.PlanRoutes
 import Lax528502Proofs.PowerBuffer
 import Lax528502Proofs.PrefixLayout
 import Lax528502Proofs.QueryArithmetic
@@ -69,6 +80,8 @@ import Lax528502Proofs.Receivers
 import Lax528502Proofs.RedComponents
 import Lax528502Proofs.RedMerges
 import Lax528502Proofs.RedQueries
+import Lax528502Proofs.RouteSelection
+import Lax528502Proofs.RoutingSweep
 import Lax528502Proofs.SatMarks
 import Lax528502Proofs.SatOccurrences
 import Lax528502Proofs.SatQueries
@@ -77,6 +90,8 @@ import Lax528502Proofs.SequenceRelations
 import Lax528502Proofs.ShiftProgram
 import Lax528502Proofs.StageMarks
 import Lax528502Proofs.StageWords
+import Lax528502Proofs.SweepComplete
+import Lax528502Proofs.SweepSound
 import Lax528502Proofs.SymbolComposition
 import Lax528502Proofs.SymbolTransfer
 import Lax528502Proofs.TapeWindow

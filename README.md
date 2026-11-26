@@ -18,5 +18,5 @@ Lean proves Theorems 1.1 and 4.1, including both word-RAM constructions. The fir
 
 | Where used | Claims requiring proofs |
 | --- | --- |
-| Theorem 5.2 | The polynomial-time ordered-clique reduction, including the output 2-sequence, remains open. Lean verifies NP membership for Minimum Coloring and proves the NP-completeness of disjoint paths on a DAG from the archive’s Cook–Levin theorem. The disjoint-paths verifier uses one path label per vertex. [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](proofs/Lax528502Proofs/DisjointPaths.lean) |
+| Theorem 5.2 | Lean verifies NP membership for Minimum Coloring, derives NP-completeness of disjoint paths on a DAG from Cook–Levin, and proves that the padded graph is colorable exactly when the paths exist. The width of the output contraction sequence and the polynomial-time word-RAM implementation of the reduction remain open. [PlanColoring](proofs/Lax528502Proofs/PlanColoring.lean) · [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](proofs/Lax528502Proofs/DisjointPaths.lean) |
 | Corollary 3.11 | The cited algorithms for fixed-color decision and optimization run in polynomial time given a branch decomposition of bounded mim-width. [BoundedMimAlgorithms](concepts/Lax528502/BoundedMimAlgorithms.lean) |
