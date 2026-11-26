@@ -69,13 +69,26 @@ theorem owner_eq {P H : Finset (Finset V)} (parts : Parts P) (sub : H ⊆ P) {v 
   simp only [owner,dif_pos ex,Option.some.injEq]
   exact parts.unique (sub ex.choose_spec.1) (sub hu) ex.choose_spec.2 vu
 
+def firstIndex (vs : List V) (U : Finset V) : ℕ := vs.findIdx (fun x => decide (x ∈ U))
+
 noncomputable def ordered (vs : List V) (H : Finset (Finset V)) : List (Finset V) :=
-  (vs.filterMap (owner H)).dedup
+  (vs.filterMap (owner H)).dedup.mergeSort fun U W => decide (firstIndex vs U ≤ firstIndex vs W)
+
+omit [Fintype V] in
+theorem ordered_nodup (vs : List V) (H : Finset (Finset V)) : (ordered vs H).Nodup :=
+  (List.mergeSort_perm _ _).nodup_iff.mpr (List.nodup_dedup _)
+
+omit [Fintype V] in
+theorem ordered_indices (vs : List V) (H : Finset (Finset V)) :
+    (ordered vs H).Pairwise (fun U W => firstIndex vs U ≤ firstIndex vs W) := by
+  simpa only [ordered,decide_eq_true_eq] using
+    List.pairwise_mergeSort (le := fun U W => decide (firstIndex vs U ≤ firstIndex vs W))
+      (by simp; exact fun _ _ _ => Nat.le_trans) (by simp; exact fun _ _ => Nat.le_total ..) ((vs.filterMap (owner H)).dedup)
 
 omit [Fintype V] in
 theorem mem_ordered {P H : Finset (Finset V)} (parts : Parts P) (sub : H ⊆ P)
     {vs : List V} (all : ∀ v, v ∈ vs) {U : Finset V} : U ∈ ordered vs H ↔ U ∈ H := by
-  simp only [ordered,List.mem_dedup,List.mem_filterMap]
+  simp only [ordered,List.mem_mergeSort,List.mem_dedup,List.mem_filterMap]
   constructor
   · rintro ⟨v,_,h⟩
     exact (owner_spec h).1
@@ -150,7 +163,7 @@ theorem stage_correct (S : PartitionSequence G 2) {vs : List V} (all : ∀ v, v 
     have give {U} (h : U ∈ blocks) := ih (by omega) (sub (mem.mp h))
     have mapEq : ts.map Tree.support = blocks :=
       supports_filterMap (fun _ h => by obtain ⟨t,e,v,_⟩ := give h; exact ⟨t,e,v.2⟩)
-    have nodup : blocks.Nodup := List.nodup_dedup _
+    have nodup : blocks.Nodup := ordered_nodup _ _
     have setEq : blocks.toFinset = H := Finset.ext (fun _ => List.mem_toFinset.trans mem)
     have len : ts.length = H.card := by
       have same := congrArg List.length mapEq
