@@ -25,7 +25,7 @@ theorem leaf_word (v : V) : wordAt o S 0 (part S 0 v) = [(o.symm v).val+2] := by
     | some u => simpa using List.find?_some e
   simp only [wordAt,stageTree,find,Option.map_some,Option.elim_some,Tree.word]
 
-private theorem all_words {α β : Type} {f : α → Option β} (w : β → List ℕ) (xs : List α)
+theorem all_words {α β γ : Type} {f : α → Option β} (w : β → List γ) (xs : List α)
     (total : ∀ x ∈ xs, ∃ t, f x = some t) :
     (xs.filterMap f).length = xs.length ∧ (xs.filterMap f).map w = xs.map fun x => (f x).elim [] w := by
   induction xs with
@@ -53,7 +53,7 @@ theorem joined {i : ℕ} (hi : i < S.stepCount) (v : V) :
   rw [ht]
   exact h
 
-private theorem lengths_sum {α : Type} [DecidableEq α] {xs : List α} (w : α → List ℕ) (f : α → ℕ)
+theorem lengths_sum {α γ : Type} [DecidableEq α] {xs : List α} (w : α → List γ) (f : α → ℕ)
     (nd : xs.Nodup) (eq : ∀ x ∈ xs, (w x).length = f x) :
     (xs.map w).flatten.length = xs.toFinset.sum f := by
   induction xs with

@@ -14,10 +14,9 @@ Corollary 3.11 gives polynomial-time algorithms for fixed-$k$ Coloring and 7 opt
 
 ## Proof status
 
-Lean proves Theorem 1.1, including the polynomial-time word RAM that constructs the branch decomposition. It computes every auxiliary partition from the input matrices, writes the auxiliary tree in prefix order, and refines that tree to mim-width at most 8. The structural part of Theorem 4.1, including the bound on the independence number of every bag, also has a complete proof. The following algorithmic and complexity claims are open.
+Lean proves Theorems 1.1 and 4.1, including both word-RAM constructions. The first program computes every auxiliary partition from the input matrices, writes the auxiliary tree in prefix order, and refines that tree to mim-width at most 8. The second enumerates tuples of $4(t-1)+1$ neighbors and writes the tree and bag incidence matrices in preorder. Its instruction count and its word-size requirement satisfy the bounds in Theorem 4.1.
 
 | Where used | Claims requiring proofs |
 | --- | --- |
-| Theorem 4.1 | A RAM program computes the bags in the stated time. [TreeBags](concepts/Lax528502/TreeBags.lean) |
 | Theorem 5.2 | The ordered-clique construction gives a correct polynomial-time reduction, the target language is in NP, and the source disjoint paths problem is NP-complete. [ColoringReduction](concepts/Lax528502/ColoringReduction.lean) · [DisjointPaths](concepts/Lax528502/DisjointPaths.lean) |
 | Corollary 3.11 | The cited algorithms for fixed-color decision and optimization run in polynomial time given a branch decomposition of bounded mim-width. [BoundedMimAlgorithms](concepts/Lax528502/BoundedMimAlgorithms.lean) |

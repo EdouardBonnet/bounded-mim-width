@@ -64,17 +64,17 @@ def displacement (k : ℕ) (earlier : List (List ℕ)) :=
   earlier.flatten.length + tagCount k (earlier.length+1)
 
 /-- A contiguous interval starting at position `i`. -/
-def Interval (xs : List ℕ) (i : ℕ) (ys : List ℕ) := ∃ a b, a.length = i ∧ xs = a++ys++b
+def Interval {α : Type} (xs : List α) (i : ℕ) (ys : List α) := ∃ a b, a.length = i ∧ xs = a++ys++b
 
-theorem Interval.start (xs : List ℕ) : Interval xs 0 xs := ⟨[],[],rfl,by simp⟩
+theorem Interval.start {α : Type} (xs : List α) : Interval xs 0 xs := ⟨[],[],rfl,by simp⟩
 
-theorem Interval.trans {xs ys zs : List ℕ} {i j : ℕ} (a : Interval xs i ys) (b : Interval ys j zs) :
+theorem Interval.trans {α : Type} {xs ys zs : List α} {i j : ℕ} (a : Interval xs i ys) (b : Interval ys j zs) :
     Interval xs (i+j) zs := by
   obtain ⟨p,q,rfl,rfl⟩ := a
   obtain ⟨l,r,rfl,rfl⟩ := b
   exact ⟨p++l,r++q,by simp,by simp [List.append_assoc]⟩
 
-theorem Interval.get {xs ys : List ℕ} {i j v : ℕ} (h : Interval xs i ys) (atJ : ys[j]? = some v) :
+theorem Interval.get {α : Type} {xs ys : List α} {i j : ℕ} {v : α} (h : Interval xs i ys) (atJ : ys[j]? = some v) :
     xs[i+j]? = some v := by
   obtain ⟨a,b,rfl,rfl⟩ := h
   have lt := (List.getElem?_eq_some_iff.mp atJ).choose

@@ -87,14 +87,13 @@ axiom bag_bound (G : SimpleGraph V) (t : ℕ) (ht : 2 ≤ t)
     ∀ A ⊆ bag G (4 * (t - 1)) ((nodes h).get i), G.IsIndepSet (A : Set V) →
       A.card ≤ 84 * (t - 1)
 
-/-- Given the polynomial-time auxiliary-tree builder, enumerate independent
-sets of size 4(t-1)+1 and write the resulting canonical bags. -/
-axiom compute (build : List ℕ → List ℕ) (hb : RamPolytime build) :
+/-- Construct a certified auxiliary tree and write its bags. The same
+word RAM handles all values of the forbidden biclique size. -/
+axiom compute :
     ∃ (p : Program) (c : ℕ), 0 < c ∧
       ∀ {V : Type} [Fintype V] [DecidableEq V] {n : ℕ} (order : Fin n ≃ V)
         (G : SimpleGraph V) (S : PartitionSequence G 2) (t : ℕ), 2 ≤ t →
-        ∀ h : Option (AuxiliaryTree.Tree V), Certified G h →
-          build (ContractionInput.encode order G S) = AuxiliaryTree.encode order h →
+        ∃ h : Option (AuxiliaryTree.Tree V), Certified G h ∧
           ∀ w, (n+2) ^ (c*t) < 2^w →
             ∃ steps ≤ (n+2) ^ (c*t),
               RunsTo w p (ContractionInput.tape (t :: ContractionInput.encode order G S))

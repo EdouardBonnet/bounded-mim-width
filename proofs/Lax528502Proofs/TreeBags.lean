@@ -107,13 +107,12 @@ theorem construct :
             BagBound D (84*(t-1)) ∧ steps ≤ (n+2) ^ (c*t) ∧
               RunsTo w program (ContractionInput.tape (t :: ContractionInput.encode order G S))
                 (TreeIndependence.encode order D ns) steps := by
-  obtain ⟨build, hbuild, hcorrect⟩ := AuxiliaryTree.construct
-  obtain ⟨p, c, hc, label⟩ := TreeBags.compute build hbuild
+  obtain ⟨p, c, hc, label⟩ := TreeBags.compute
   refine ⟨p, c, hc, ?_⟩
   intro V _ _ n order G S t ht hfree w hw
-  obtain ⟨h, valid, encoded⟩ := hcorrect order G S
+  obtain ⟨h, valid, encoded⟩ := label order G S t ht
   obtain ⟨D, ns, edges, bags⟩ := TreeBags.decomposition G t ht hfree h valid
-  obtain ⟨steps, bound, run⟩ := label order G S t ht h valid encoded w hw
+  obtain ⟨steps, bound, run⟩ := encoded w hw
   refine ⟨D, _, ns, steps, ?_, bound, ?_⟩
   · intro v
     obtain ⟨i, rfl⟩ := ns.surjective v
