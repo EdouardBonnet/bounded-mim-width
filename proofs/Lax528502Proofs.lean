@@ -101,9 +101,12 @@ import Lax528502Proofs.PartitionHierarchy
 import Lax528502Proofs.PartitionStages
 import Lax528502Proofs.PartitionTables
 import Lax528502Proofs.PathCertificate
+import Lax528502Proofs.PathDegrees
 import Lax528502Proofs.PathFormatQuery
 import Lax528502Proofs.PathNormalize
 import Lax528502Proofs.PathOwners
+import Lax528502Proofs.PathProfiles
+import Lax528502Proofs.PathProgram
 import Lax528502Proofs.PathSchema
 import Lax528502Proofs.PathWords
 import Lax528502Proofs.PlanClosing

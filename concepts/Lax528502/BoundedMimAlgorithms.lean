@@ -49,6 +49,14 @@ axiom connectedDominating (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPo
         branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
         Problem.connectedDominating.Answer G (solve x)
 
+/-- A polynomial-time branch-decomposition routine suffices to find a longest induced path. -/
+axiom longestInducedPath (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
+    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
+      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
+        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
+        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
+        Problem.longestInducedPath.Answer G (solve x)
+
 /-- A common solver for every optimization problem in the corollary. -/
 axiom optimization (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
     ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
