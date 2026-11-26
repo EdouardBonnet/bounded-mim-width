@@ -61,5 +61,17 @@ git = "https://github.com/szymtor/compositional-polytime"
 rev = "7fadbfd005b359a66ccc1165b2d1becddb2906b8"
 subDir = "concepts"
 
+[[require]]
+name = "Lax808846Proofs"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "9394e531cc51cb67a0214bca3f9264dfe97ba5c7"
+subDir = "word-ram/proofs"
+
+[[require]]
+name = "Lax109476Proofs"
+git = "https://github.com/EdouardBonnet/lax-109476"
+rev = "0a042604c7ae1ef4cd9a4c7d82eb902f313d4864"
+subDir = "proofs"
+
 [[lean_lib]]
 name = "Lax528502Proofs"
