@@ -14,7 +14,9 @@ import Lax528502Proofs.FringeLocal
 import Lax528502Proofs.FringeTrace
 import Lax528502Proofs.GraphAlgorithms
 import Lax528502Proofs.MinimumColoring
+import Lax528502Proofs.PartitionHierarchy
 import Lax528502Proofs.PartitionStages
+import Lax528502Proofs.ReceiverTransport
 import Lax528502Proofs.Receivers
 import Lax528502Proofs.RedComponents
 import Lax528502Proofs.RedMerges

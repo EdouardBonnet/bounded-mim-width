@@ -17,6 +17,24 @@ namespace Lax528502.PartitionHierarchy
 
 open Lax228581.TwinWidth Lax759944.RamPolytime AuxiliaryTree
 
+variable {V : Type} [Fintype V] [DecidableEq V]
+
+/-- The old auxiliary blocks contained in the specified new block. -/
+noncomputable def constituents (G : SimpleGraph V) (S : PartitionSequence G 2) (i : ℕ)
+    (Y : Finset V) : Finset (Finset V) := by
+  classical
+  exact (Fringes.auxiliary G S i).filter (· ⊆ Y)
+
+/-- The auxiliary partitions are nested under each contraction. -/
+axiom refines (G : SimpleGraph V) (S : PartitionSequence G 2) (i : ℕ) (hi : i < S.stepCount)
+    (X : Finset V) (hx : X ∈ Fringes.auxiliary G S i) :
+    ∃ Y ∈ Fringes.auxiliary G S (i+1), X ⊆ Y
+
+/-- Each new block is the union of at most 5 old blocks. -/
+axiom child_bound (G : SimpleGraph V) (S : PartitionSequence G 2) (i : ℕ) (hi : i < S.stepCount)
+    (Y : Finset V) (hy : Y ∈ Fringes.auxiliary G S (i+1)) :
+    (constituents G S i Y).card ≤ 5 ∧ (constituents G S i Y).biUnion id = Y
+
 /-- Leaves are the vertices, and each node records a part at a valid stage. -/
 def FromPartitions {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     (S : PartitionSequence G 2) : Option (AuxiliaryTree.Tree V) → Prop

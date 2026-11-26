@@ -143,7 +143,8 @@ A crossing induced matching of size 2 cannot be contracted from singletons
 to one part on each side. At the first merger uniting its two rows or its
 two columns the resulting part would have two different red neighbors.
 -/
-theorem one_sequence (G : SimpleGraph V) (S : PartitionSequence G 1) (i : ℕ) (hi : i ≤ S.stepCount)
+theorem one_sequence {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (S : PartitionSequence G 1) (i : ℕ) (hi : i ≤ S.stepCount)
     (X Y : Finset V) (hx : X ∈ S.partition i) (hy : Y ∈ S.partition i) (ne : X ≠ Y) :
     ChainCuts.ChainOn G X Y := by
   apply chain_of_thin S hi hx hy ne (by rfl) (by rfl)
