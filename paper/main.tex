@@ -99,7 +99,8 @@
 \maketitle
 
 \begin{abstract}
-We show that every graph of twin-width at most~$2$ has mim-width at most~$8$.
+  We show that every graph of twin-width at most~$2$ has mim-width at most~$8$.
+  This subsumes the facts that weakly sparse graphs of twin-width at~most~$2$ have bounded treewidth [Bergougnoux et al., ISAAC '23], and edge-stable graphs of twin-width at~most~$2$ have bounded rank-width [Heinrich et al., WG '26].  
 Given a~\mbox{$2$-sequence}, we construct a~branch decomposition of mim-width~$8$ in polynomial time.
 This gives polynomial-time algorithms for \textsc{Dominating Set}, \textsc{Feedback Vertex Set}, and \textsc{$k$-Coloring} for every fixed~$k$ when a~2-sequence is given.
 
@@ -115,10 +116,13 @@ At each step, two parts are joined by a~red edge whenever there is both an edge 
 A~contraction sequence in which every part has red degree at most~$d$ at every step is called a~\emph{$d$-sequence}.
 The \emph{twin-width} of~$G$, introduced by Bonnet, Kim, Thomass\'{e}, and Watrigant~\cite{BKTW22-TwwI}, is the least~$d$ for which~$G$ admits a~$d$-sequence.
 
-Graphs of twin-width at most~$1$ have bounded clique-width~\cite{AJKPRW25-TwwOne,BKRT22-TwwVI}.
+Graphs of twin-width at most~$1$ have bounded clique-width~\cite{BKRT22-TwwVI}.
 Thus many problems, including \textsc{Dominating Set}, \textsc{Feedback Vertex Set}, and \textsc{$k$-Coloring} for every fixed~$k$, can be solved in polynomial time on this class~\cite{CourcelleMR00}.
-Clique-width is already unbounded on graphs of twin-width at most~$2$~\cite{BGKTW24-TwwIII,GR00}.
+On the other hand, it was observed that most NP-hard graph problems remain intractable on graphs of twin-width at~most~4 (see for instance~\cite{B26-Coloring}).
+This is because grid graphs (i.e., all finite induced subgraphs of the infinite 2-dimensional grid) and long subdivisions (where every edge of an $n$-vertex graph is subdivided at least $2 \log n$ times) have twin-width at~most~4.
 
+
+Clique-width is already unbounded on graphs of twin-width at most~$2$~\cite{BGKTW24-TwwIII,GR00}.
 Given a~$2$-sequence, \textsc{Max Independent Set} can still be solved in polynomial time~\cite{BGKTW24-TwwIII}.
 On graphs of twin-width at most~$3$, \textsc{Dominating Set}, \textsc{Feedback Vertex Set}, and~\textsc{$3$-Coloring} are NP-complete, even when a~$3$-sequence is given~\cite{BC26-MIS}.
 For these last three problems, the case of twin-width~$2$ remained open even with a~$2$-sequence.
@@ -234,10 +238,10 @@ An asterisk indicates that the polynomial-time algorithm takes a~$d$-sequence as
 Table~\ref{tab:twin-width-two-widths} summarizes the width bounds for classes of twin-width at most~$2$.
 A~graph class is \emph{weakly sparse} if it excludes~$K_{t,t}$ as a~subgraph for some fixed~$t\ge2$.
 A~class is \emph{$K_{t,t}$-free} if it excludes~$K_{t,t}$ as an induced subgraph.
-A~class is \emph{stable} if there is an integer~$s\ge1$ such that no graph in the class contains~$2s$ distinct vertices~$a_1,\ldots,a_s,b_1,\ldots,b_s$ with~$a_i$ adjacent to~$b_j$ precisely when~$i\le j$.
+A~class is \emph{edge-stable} if there is an integer~$s\ge1$ such that no graph in the class contains~$2s$ distinct vertices~$a_1,\ldots,a_s,b_1,\ldots,b_s$ with~$a_i$ adjacent to~$b_j$ precisely when~$i\le j$.
 Adjacencies among the~$a_i$ and among the~$b_j$ are unrestricted.
 
-Heinrich et al.~\cite[Theorem~5.7]{HLPR26} showed that every stable class of twin-width at most~$2$ has bounded rank-width and hence bounded clique-width.
+Heinrich et al.~\cite[Theorem~5.7]{HLPR26} showed that every edge-stable class of twin-width at most~$2$ has bounded rank-width and hence bounded clique-width.
 Bergougnoux et al.~\cite[Theorem~1.2]{BGGHPS23} showed that every weakly sparse class of twin-width at most~$2$ has bounded treewidth.
 
 The \emph{tree-independence number} of~$G$, denoted by $\mathrm{tree}\text{-}\alpha(G)$, is the least~$k$ such that~$G$ has a~tree decomposition in which every bag has independence number at most~$k$.
@@ -281,6 +285,9 @@ We denote by $G[X]$ the subgraph induced by~$X$.
 
 For two disjoint sets~$X,Y\subseteq V(G)$, we denote by $G[X,Y]$ the bipartite graph with vertex set~$X\cup Y$ whose edge set consists of all edges of~$G$ with one endpoint in~$X$ and the other in~$Y$. We say that~$X$ is \emph{complete} to~$Y$ if every vertex of~$X$ is adjacent to every vertex of~$Y$, and \emph{anti-complete} to~$Y$ if there is no edge between~$X$ and~$Y$. We say that~$X$ and~$Y$ are \emph{homogeneous} if they are either complete or anti-complete to each other.
 
+Given a~graph~$G$ and a~positive integer~$k$, the decision version of \textsc{Minimum Coloring} asks whether~$G$ admits a~proper coloring with at most~$k$ colors, that is, whether~$\chi(G)\le k$.
+
+% lax begin Lax528502.MimWidth
 \subsection{Induced matchings and mim-width}
 
 A~set~$M$ of edges of a~graph~$G$ is an \emph{induced matching} if the subgraph induced by the endpoints of the edges in~$M$ consists exactly of the edges in~$M$.
@@ -293,7 +300,9 @@ In particular, if $G[X,Y]$ is a~chain graph, then $\mim_G(X,Y)\le 1$.
 A~\emph{branch decomposition} of a~graph~$G$ is a~pair $(T,\eta)$, where~$T$ is a~tree of maximum degree at most~$3$ and~$\eta:V(G)\to L(T)$ is a~bijection from $V(G)$ to the set of leaves of~$T$. For each~$e\in E(T)$, let $(A_e,B_e)$ be the bipartition of $V(G)$ corresponding to the two sets of leaves of the components of~$T-e$.
 
 The \emph{mim-width} of a~branch decomposition $(T,\eta)$ is the maximum size of an induced matching in $G[A_e,B_e]$ over all~$e\in E(T)$. The \emph{mim-width} of~$G$, denoted by $\mim(G)$, is the minimum mim-width over all branch decompositions of~$G$. We set $\mim(G)=0$ when~$G$ is an edgeless graph.
+% lax end
 
+% lax begin Lax228581.TwinWidth
 \subsection{Contraction sequence}
 A~\emph{trigraph} has two disjoint sets of edges, called \emph{black edges} and \emph{red edges}. For a~trigraph~$H$, let $\mathcal{R}(H)$ be the graph with vertex set $V(H)$ and the red edges of~$H$. A~\emph{red component} is a~connected component of $\mathcal{R}(H)$, and the \emph{red degree} of a~vertex is its degree in $\mathcal{R}(H)$. A~\emph{red path} or a~\emph{red cycle} in~$H$ is a~path or a~cycle in $\mathcal{R}(H)$, respectively.
 
@@ -307,6 +316,7 @@ For a~non-negative integer~$d$, a~\emph{$d$-sequence} of an~$n$-vertex graph~$G$
     has red degree at most~$d$.
 \end{itemize}
 The \emph{twin-width} of~$G$, denoted by $\tww(G)$, is the minimum integer~$d$ such that~$G$ admits a~$d$-sequence.
+% lax end
 
 
 \section{Graphs of twin-width at most~2 have bounded mim-width}
@@ -331,6 +341,7 @@ We first recall the following result from Heinrich et al.~\cite{HLPR26}.
     We proceed by induction along the sequence. For~$\mathcal{P}_n$, every pair of parts induces a~chain graph. Suppose that~$P_1$ and~$P_2$ are contracted into~$P^*$, and let~$Q$ be another part. Since~$Q$ has red degree at most~$1$ before the contraction, at least one of~$P_1$ and~$P_2$ is homogeneous to~$Q$. By induction, the graph between~$Q$ and the other part is a~chain graph. Adding vertices that are complete or anti-complete to~$Q$ preserves the inclusion order of the neighborhoods of the vertices in~$Q$. Hence, $G[P^*, Q]$ is a~chain graph. All other pairs remain unchanged, which completes the proof.
 \end{proof}
 
+% lax begin Lax528502.Fringes
 For each~$i$, let~$\mathcal{E}_i \subseteq E(\mathcal{R}(G/ \mathcal{P}_i))$ consist of the following edges:
 \begin{enumerate}[(1)]
     \item every red edge whose endpoints both have red degree~$2$ and whose red component is a~path;
@@ -343,6 +354,7 @@ Fix $BC\in \mathcal{E}_i$. Let~$\ell>i$ be the smallest index such that the red 
 We first show that there is at most~$1$ red edge $B'C'$ with~$B'\subseteq B$ and~$C'\subseteq C$ at~$\mathcal{P}_\ell$. Consider the split from~$\mathcal{P}_{\ell-1}$ to~$\mathcal{P}_\ell$. If the split does not involve either endpoint of the unique red edge, no new red edge between~$B$ and~$C$ appears, since homogeneous pairs remain homogeneous. If an endpoint of the unique red edge is split, the other endpoint still has another red neighbor. Since its red degree is at most~$2$, it cannot have red edges to both parts obtained from the split.
 
 We define $\beta_i(BC)$ as follows. If there is no red edge $B'C'$ in~$G/\mathcal{P}_\ell$ with~$B'\subseteq B$ and~$C'\subseteq C$, let $\beta_i(BC)=\emptyset$. Otherwise, let $B'C'$ be the unique such red edge. Exactly one of~$B'$ and~$C'$ has red degree~$1$, and we define $\beta_i(BC)$ to be this part. We call $\beta_i(BC)$ the \emph{fringe} of $BC$.
+% lax end
 
 \begin{figure}[tbp]
 \centering
@@ -471,9 +483,11 @@ We now show that every part of~$\mathcal{P}_i$ meets at most~$3$ parts of~$\math
 \label{fig:mim-seven}
 \end{figure}
 
+% lax begin Lax528502.ChainCuts
 \begin{lemma}\label{lem:Aimimwidthbound}
 For every~$i\in[n]$ and~$X\in\mathcal{A}_i$, we have $\mim_G(X,\overline X)\le4$.
 \end{lemma}
+% lax end
 \begin{proof}
 The proof of Lemma~\ref{lem:separateLR} shows that the edges of $H_i[L,R]$ for each local cut $(L,R)$ are covered by a~chain graph and at most~$1$ complete bipartite graph involving the fringe.
 Every complete bipartite graph is a~chain graph.
@@ -535,9 +549,11 @@ It remains to consider the case where an endpoint of the unique red lift has red
 At~$\mathcal{P}_i$, the unique red lift is $PQ$, where~$P$ has red degree~$1$ and~$Q$ has red degree~$2$. Thus, by the definition of $\beta_{i-1}(e)$, we have $\beta_{i-1}(e)=P$. By the definition of~$\lambda_{i-1}$, we have $\lambda_{i-1}(v) = f(Q)$ for every~$v \in \beta_{i-1}(e)$. Hence, (3) holds.
 \end{proof}
 
+% lax begin Lax528502.PartitionHierarchy
 \begin{lemma}\label{lem:refines}
 For every~$X\in\mathcal{A}_i$, there exists~$X'\in\mathcal{A}_{i-1}$ such that~$X\subseteq X'$.
 \end{lemma}
+% lax end
 \begin{proof}
 We compare~$\lambda_i$ and~$\lambda_{i-1}$. For each part~$Q\in\mathcal{P}_i$, let
 \[B_i(Q)=\{v\in V(G):\lambda_i(v)=Q\}.\]
@@ -599,9 +615,11 @@ Every part of~$\mathcal A_{i-1}$ is therefore the union of at most~$5$ parts of~
 
 We first construct the rooted tree used in the proof of Theorem~\ref{thm:main}.
 
+% lax begin Lax528502.AuxiliaryTree
 \begin{lemma}\label{lem:tree}
 Given a~graph~$G$ and a~$2$-sequence of~$G$, we can construct in polynomial time a~rooted tree~$T$ whose leaves are the vertices of~$G$ such that every internal node has at most~$5$ children and $\mim_G(X_t,\overline{X_t})\le 4$ for every node~$t$ of~$T$, where~$X_t$ is the set of leaves in the subtree rooted at~$t$.
 \end{lemma}
+% lax end
 
 \begin{proof}
 By construction,~$\mathcal{A}_n$ consists of singletons and~$\mathcal{A}_1=\{V(G)\}$. We start with one leaf for each part of~$\mathcal{A}_n$. For each~$i=n,n-1,\ldots,2$ and each~$X\in\mathcal{A}_{i-1}$, if~$X\in\mathcal{A}_i$, we keep the node for~$X$. Otherwise, we create a~node for~$X$ and make the nodes corresponding to the parts of~$\mathcal{A}_i$ contained in~$X$ its children.
@@ -625,6 +643,7 @@ Each such set~$X$ satisfies $\mim_G(X,\overline X)\le 4$ by Lemma~\ref{lem:tree}
 Indeed, it is either the set of leaves below a~child of~$t$, or the complement of the set of leaves below~$t$.
 The two sides of a~cut have the same induced matching bound.
 
+% lax begin Lax528502Proofs.BinaryRefinement.width_le_eight
 For each internal node~$t$ of degree at least~$4$, partition its incident edges into three groups, each of size at most~$2$.
 Replace~$t$ by a~central node.
 For each group of two edges, introduce one node adjacent to the central node and attach the two edges of the group to this new node.
@@ -647,6 +666,7 @@ Therefore,
 |M|=\sum_{j=1}^s |M_j|\le 4s\le 8.
 \]
 Thus, every edge cut of~$T'$ has mim-width at most~$8$.
+% lax end
 
 Let~$\eta$ be the bijection between $V(G)$ and the leaves of~$T'$ inherited from~$T$.
 Since~$T'$ has maximum degree at most~$3$, $(T',\eta)$ is a~branch decomposition of~$G$ with mim-width at most~$8$.
@@ -677,9 +697,11 @@ Let~$G$ be a~graph of twin-width at most~$2$, and suppose that a~witnessing cont
 
 In this section, we consider~$K_{t,t}$-free graphs for a~fixed integer~$t\ge 2$, where~$K_{t,t}$ is excluded as an induced subgraph.
 For~$S\subseteq V(G)$, let $\alpha(S)$ denote the maximum size of an independent set in $G[S]$, and let $N_G(S)$ be the set of vertices with a~neighbor in~$S$.
+% lax begin Lax528502.TreeIndependence
 A~\emph{tree decomposition} of~$G$ is a~tree~$T$ together with bags~$B_x\subseteq V(G)$ for~$x\in V(T)$ such that every vertex belongs to a~bag, every edge has both endpoints in a~bag, and the nodes whose bags contain a~fixed vertex induce a~connected subtree of~$T$.
 The independence number of this decomposition is $\max_{x\in V(T)}\alpha(B_x)$.
 The \emph{tree-independence number} of~$G$, denoted by $\mathrm{tree}\text{-}\alpha(G)$, is the minimum of these numbers over all tree decompositions of~$G$.
+% lax end
 
 % lax begin Lax528502.TreeIndependenceBound
 \begin{theorem}\label{thm:tree-independence}
@@ -693,6 +715,7 @@ Given a~$2$-sequence of~$G$, we can construct a~tree decomposition of~$G$ with i
 
 We use the rooted tree constructed in Section~\ref{sec:decomposition}, before replacing its internal nodes by trees of maximum degree~$3$.
 
+% lax begin Lax528502.TreeBags
 \begin{lemma}\label{lem:chain-cuts-tree-independence}
 Let~$t\ge 2$ and let~$r,d\ge 1$ be integers.
 Let~$G$ be a~nonempty~$K_{t,t}$-free graph, and let~$T$ be a~rooted tree whose leaves are the vertices of~$G$ and whose internal nodes have at most~$d$ children.
@@ -700,6 +723,7 @@ For a~node~$x$, let~$X_x$ be the set of leaves in its subtree.
 Suppose that every cut $G[X_x,\overline{X_x}]$ is covered by at most~$r$ chain subgraphs with sides in~$X_x$ and $\overline{X_x}$.
 Then there is a~tree decomposition of~$G$ whose underlying tree is~$T$ and whose independence number is at most $r(1+dr)(t-1)$.
 \end{lemma}
+% lax end
 
 \begin{proof}
 Let~$K=r(t-1)$.
@@ -713,6 +737,7 @@ Here,~$H_X$ contains the outside vertices whose neighborhoods in~$X$ have large 
 The set~$C_X=H_X\cup I_X$ covers every edge of $G[X,\overline X]$.
 Indeed, if $uv$ is such an edge with~$u\in X$ and~$v\in\overline X$, then either~$v\in H_X$ or~$u\in I_X$.
 
+% lax begin Lax528502Proofs.ChainIndependence.independence_bounds
 We first show that
 \begin{equation}\label{eq:chain-cut-independence-bounds}
 \alpha(H_X)\le K
@@ -734,6 +759,7 @@ For each~$j$, the neighborhoods in~$X$ of vertices of~$L$ in~$F_j$ are nested.
 Their union is therefore the neighborhood of one vertex of~$L$, unless~$L$ is empty.
 The union has independence number at most~$K$, by the definition of~$L$.
 These at most~$r$ sets cover~$I_X$, so $\alpha(I_X)\le rK$.
+% lax end
 
 We now show three relations between these sets.
 If~$Y\subseteq X$ are sets corresponding to nodes of~$T$, then
@@ -917,14 +943,16 @@ Finally, for $1\le i<j\le k$, we define
 \[\cc^*_{(i,j)}(A)=\cs_i\circ\cdots\circ\cs_{j-2}\circ\cc_{j-1}\circ\cs_{j-2}\circ\cdots\circ\cs_i(A),\]
 where each operation is applied to the clique introduced by the preceding operation. 
 
+% lax begin Lax528502.ColoringGadgets
 \begin{lemma}\label{lemma:coloringedgegadget}
     Let~$A=\{u_1,\ldots,u_k\}$ be an ordered clique, and let~$f\in\{\ce\}\cup\{\cs_i,\cc_i: i\in[k-1]\}$. Let~$G$ be the graph obtained by applying~$f$ to~$A$, and write~$B=f(A)=\{v_1,\ldots,v_k\}$. Let~$\sigma: V(G) \to [k]$ be a~proper~$k$-coloring of~$G$. Then the following hold.
     \begin{itemize}
-        \item If~$f = \ce$, then $\sigma(u_j) = \sigma(v_j)$ for each~$j \in [k]$.
-        \item If~$f = \cs_i$, then $\sigma(u_i) = \sigma(v_{i+1})$, $\sigma(u_{i+1}) = \sigma(v_i)$, and $\sigma(u_j) = \sigma(v_j)$ for each~$j \in [k]\setminus \{i, i+1\}$.
+        \item If~$f = \ce$, then $\sigma(u_j) = \sigma(v_j)$ for all~$j \in [k]$.
+        \item If~$f = \cs_i$, then $\sigma(u_i) = \sigma(v_{i+1})$, $\sigma(u_{i+1}) = \sigma(v_i)$, and $\sigma(u_j) = \sigma(v_j)$ for all~$j \in [k]\setminus \{i, i+1\}$.
         \item If~$f = \cc_i$, then either $\sigma(u_j) = \sigma(v_j)$ for each~$j \in [k]$ or $\sigma(u_i) = \sigma(v_{i+1})$, $\sigma(u_{i+1}) = \sigma(v_i)$, and $\sigma(u_j) = \sigma(v_j)$ for each~$j \in [k]\setminus \{i, i+1\}$.
     \end{itemize}
 \end{lemma}
+% lax end
 \begin{proof}
     Without loss of generality, we may assume that $\sigma(u_j) = j$ for each~$j \in [k]$.
     
@@ -937,14 +965,6 @@ where each operation is applied to the clique introduced by the preceding operat
 
 \subsection{NP-completeness}
 
-\noindent
-\fbox{\parbox{0.97\textwidth}{
-	\textsc{Minimum Coloring}\\
-	\textbf{Input:} A~graph~$G$ and a~positive integer~$k$.
-	\\
-	\textbf{Task:} $\chi(G) \le k$?}}
-\medskip
-
 % lax begin Lax528502.MinimumColoring
 \begin{theorem}
     \textsc{Minimum Coloring} is NP-complete on graphs of twin-width at most~$2$, even when a~witnessing contraction sequence is given.
@@ -952,10 +972,13 @@ where each operation is applied to the clique introduced by the preceding operat
 % lax end
 
 \begin{proof}
+% lax begin Lax528502.DisjointPaths
     We reduce from \textsc{Disjoint Paths on Directed Acyclic Graphs}, which is known to be NP-complete~\cite[Theorem~4.8(b)]{GHKLOR14-DigraphWidth}. Let~$\mathcal{D} = (V, E)$ be a~directed acyclic graph and let $(s_1, t_1), \ldots, (s_\ell, t_\ell)$ be pairs of vertices of~$\mathcal{D}$, where~$\ell\ge1$ and all $2\ell$ terminals are distinct. The problem asks whether there exist pairwise vertex-disjoint directed paths~$P_1, \ldots, P_\ell$ in~$\mathcal{D}$ such that~$P_i$ is a~path from~$s_i$ to~$t_i$ for every~$i \in [\ell]$.
+% lax end
 
     We may assume that each~$s_i$ has no incoming edges and each~$t_i$ has no outgoing edges. Indeed, for each~$i\in[\ell]$, we introduce two new vertices~$s_i'$ and~$t_i'$, add the edges $s_i's_i$ and $t_it_i'$, and replace $(s_i,t_i)$ with $(s_i',t_i')$. This adds $2\ell$ vertices and $2\ell$ edges and preserves both acyclicity and the existence of the required disjoint paths. We use the same notation~$\mathcal{D}=(V,E)$ and $(s_1,t_1),\ldots,(s_\ell,t_\ell)$ for the new instance.
 
+% lax begin Lax528502.CliqueConstruction
     We now construct a~graph~$G_{\mathcal{D}}$ as follows.
     Let~$V = \{v_1,\ldots,v_n\}$ and~$E = \{e_1,\ldots,e_m\}$, where $v_iv_j\in E$ implies~$i<j$, and let~$k=n+m+1$. We choose a~bijection~$\lambda: V\cup E\to[k-1]$ such that
     \begin{itemize}
@@ -986,6 +1009,7 @@ where each operation is applied to the clique introduced by the preceding operat
     $E(A_{\text{last}},A_0)=\{y_px_q:1\le p<q\le k\}$.
     
     Let~$G_\mathcal{D}$ be the graph consisting of all cliques and edges introduced in this construction, including all intermediate cliques introduced by $\cc^*$. Thus, the ordered cliques of size~$k$ are arranged in a~cyclic order, with edges between consecutive cliques determined by the operations above.
+% lax end
     
     Let~$H$ be the graph obtained after~(\ref{item:DAGconstruction}). Let~$A_j = \{x^j_1, \ldots, x^j_k\}$ for each~$j \in \{0\} \cup [n]$, where~$x^0_r =\nobreak x_r$ for each~$r \in [k]$.
 
@@ -1114,6 +1138,7 @@ We omit some vertices and all edges within each clique.}
     
     Conversely, suppose that~$G_\mathcal{D}$ has a~proper~$k$-coloring~$\sigma$, and write~$A_{\mathrm{last}}=\{y_1,\ldots,y_k\}$. By Lemma~\ref{lemma:coloringedgegadget}, the edges between~$A_{\mathrm{last}}$ and~$A_0$ give $\sigma(y_r)=\sigma(x_r)$ for each~$r\in[k]$. Since (2) keeps the colors in the sink positions unchanged and (3) exchanges positions $2i-1$ and $2i$, we obtain $\sigma(x^n_{2i})=\sigma(y_{2i-1})=\sigma(x_{2i-1})$ for each~$i\in[\ell]$. By Claim~\ref{claim:DAGpathpropagate}, there exist pairwise vertex-disjoint directed paths from~$s_i$ to~$t_i$ for each~$i\in[\ell]$.
     
+% lax begin Lax528502Proofs.CliqueConstruction.padding_aligns
     We next construct a~graph~$G_\mathcal{D}^*$ from~$G_\mathcal{D}$ such that~$G_\mathcal{D}^*$ is~$k$-colorable if and only if~$G_\mathcal{D}$ is~$k$-colorable. We construct~$G_\mathcal{D}^*$ from~$G_\mathcal{D}$ by inserting columns using operation $\ce$ and deleting the dummy vertex. Let~$B_0,\ldots,B_{N-1}$ be the columns of~$G_\mathcal{D}^*$ in cyclic order, where~$B_0=A_0\setminus \{x_k\}$. We choose the inserted columns as follows.
     \begin{enumerate}[(i)]
         \item For each original step~$B=f(A)$, where~$f\in \{\ce\}\cup \{\cc_j,\cs_j : j\in[k-1]\}$, we insert~$t \ge 1$ new columns~$C_1, \ldots, C_t$ between~$A$ and~$B$. Starting with~$C_0 = A$, we replace this step by successively obtaining~$C_r=\ce(C_{r-1})$ for each~$r\in[t]$, followed by~$B=f(C_t)$.
@@ -1128,6 +1153,7 @@ We omit some vertices and all edges within each clique.}
 
         \item Finally, we delete the dummy vertex~$x_k$ in~$A_0$.
     \end{enumerate}
+% lax end
 
     Let~$B_0 = \{x_{0,1}, \ldots, x_{0, k-1}\}$ and let~$B_i = \{x_{i, 1}, \ldots, x_{i, k}\}$ for each~$i \in [N-1]$, where the vertices in each column are indexed according to their order in the construction.
     
@@ -1326,9 +1352,11 @@ We omit edges within each column.}
         Finally, the parts~$Z_{0,k-1},\ldots,Z_{M-1,k-1}$ form a~red cycle. We successively contract adjacent parts of this cycle until only one part remains, keeping the red degree at most~$2$.
     \end{clproof}
 
+% lax begin Lax528502.ColoringReduction
     Each $\cc^*_{(p,q)}$ introduces $O(k)$ columns, and we use $O(k^2)$ such operations. Hence,~$G_\mathcal{D}$ has $O(k^3)$ columns. We insert at most~$k-1$ columns before each original operation and at most~$k-1$ columns between~$A_{\text{last}}$ and~$A_0$, so~$N=O(k^4)$ and $|V(G_\mathcal{D}^*)|=O(k^5)$.
 
     As shown above, the required pairwise vertex-disjoint directed paths exist in~$\mathcal{D} = (V, E)$ if and only if~$G_\mathcal{D}^*$ is $(|V| + |E| + 1)$-colorable. Moreover, the above contraction sequence witnesses that $\tww(G_\mathcal{D}^*)\le 2$, and both~$G_\mathcal{D}^*$ and the contraction sequence can be constructed in polynomial time. Thus, this gives a~polynomial-time reduction from \textsc{Disjoint Paths on Directed Acyclic Graphs} to \textsc{Minimum Coloring} on graphs of twin-width at most~$2$, even when a~witnessing contraction sequence is given. Since a~proper~$k$-coloring can be verified in polynomial time, \textsc{Minimum Coloring} is NP-complete on this class.
+% lax end
 \end{proof}
 
 
@@ -1339,7 +1367,7 @@ They also used GPT-6.1 Sol to improve their linear bound on the tree-independenc
 The structural idea for the \textsc{Minimum Coloring} reduction is due to the authors.
 GPT-6.1 Sol assisted with the construction ensuring that the resulting graphs have twin-width at most~$2$.
 
-GPT-6.1 Sol also helped correct minor typos, check the content, review the manuscript, adjust the page layout, and add figures.
+GPT-6.1 Sol also helped review the manuscript, correct typos, adjust the page layout, and add figures.
 
 \bibliographystyle{plain}
 \bibliography{mim}

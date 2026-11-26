@@ -1,0 +1,43 @@
+import Lax528502.ContractionInput
+import Lax528502.MimWidth
+import Lax528502.GraphProblems
+import Lax759944.RamPolytime
+
+/-!
+---
+title: Algorithms supplied with a bounded-mim-width decomposition
+type: theorem
+---
+For fixed width $w$, the domination and fixed-color algorithms of Bergougnoux,
+Dreier, and Jaffke, the induced-path and weighted feedback vertex set
+algorithms of Jaffke, Kwon, and Telle, and the subset feedback vertex set
+algorithm of Bergougnoux, Papadopoulos, and Telle take polynomial time given
+a branch decomposition of width at most $w$.
+
+The graph is the initial adjacency matrix on the input. A polynomial-time
+subroutine supplies the encoded decomposition. The assertions apply wherever
+the returned tree is valid. Framing the auxiliary data separately lets the
+same subroutine handle all 7 optimization problems.
+-/
+
+namespace Lax528502.BoundedMimAlgorithms
+
+open Lax759944.RamPolytime Lax183560 GraphProblems
+
+/-- A polynomial-time branch-decomposition routine suffices for fixed-color decision. -/
+axiom fixedColoring (w k : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
+    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
+      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
+        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
+        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
+        ∃ b : Bool, solve x = [b.toNat] ∧ (b = true ↔ G.Colorable k)
+
+/-- A polynomial-time branch-decomposition routine suffices for optimization. -/
+axiom optimization (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
+    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
+      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
+        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
+        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
+        ∀ P : Problem n, P.Answer G (solve (input x P))
+
+end Lax528502.BoundedMimAlgorithms
