@@ -1,3 +1,4 @@
+import Lax528502Proofs.ArchiveComponents
 import Lax528502Proofs.AuxiliaryParts
 import Lax528502Proofs.AuxiliaryTree
 import Lax528502Proofs.BagCells
@@ -15,6 +16,7 @@ import Lax528502Proofs.BlockGeometry
 import Lax528502Proofs.BlockGrid
 import Lax528502Proofs.BlockGrowth
 import Lax528502Proofs.BlockPrefixes
+import Lax528502Proofs.BoundaryConnectivity
 import Lax528502Proofs.BoundedIteration
 import Lax528502Proofs.BranchProgram
 import Lax528502Proofs.BudgetIteration
@@ -39,7 +41,12 @@ import Lax528502Proofs.ColoringMatrices
 import Lax528502Proofs.ColoringMembership
 import Lax528502Proofs.ColoringTests
 import Lax528502Proofs.ColoringWitness
+import Lax528502Proofs.ComponentProgram
 import Lax528502Proofs.ComponentQueries
+import Lax528502Proofs.ComponentRows
+import Lax528502Proofs.ConnectedDomination
+import Lax528502Proofs.ConnectionPorts
+import Lax528502Proofs.ConnectivityProfiles
 import Lax528502Proofs.ContextMaps
 import Lax528502Proofs.ContextNumbers
 import Lax528502Proofs.ContextSums
@@ -76,6 +83,7 @@ import Lax528502Proofs.HierarchyGeometry
 import Lax528502Proofs.HierarchyProgram
 import Lax528502Proofs.HierarchyTree
 import Lax528502Proofs.IntervalColors
+import Lax528502Proofs.JointProfiles
 import Lax528502Proofs.ListTables
 import Lax528502Proofs.MarkerEdges
 import Lax528502Proofs.MarkerIndices
@@ -120,6 +128,7 @@ import Lax528502Proofs.RedMerges
 import Lax528502Proofs.RedQueries
 import Lax528502Proofs.ReductionBoundary
 import Lax528502Proofs.ReductionProgram
+import Lax528502Proofs.RelationPrograms
 import Lax528502Proofs.Representatives
 import Lax528502Proofs.RouteSelection
 import Lax528502Proofs.RoutingSweep
