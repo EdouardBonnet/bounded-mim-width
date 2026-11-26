@@ -1,0 +1,21 @@
+specVersion: "1"
+id: lax-528502
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Graphs of twin-width at most 2 have bounded mim-width"
+authors:
+  - name: Édouard Bonnet
+    github: EdouardBonnet
+  - name: Yeonsu Chang
+bibEntries:
+  - |
+    @unpublished{BonnetChang2026,
+      author = {Édouard Bonnet and Yeonsu Chang},
+      title = {Graphs of twin-width at most 2 have bounded mim-width},
+      year = {2026},
+      note = {Manuscript}
+    }
+paper:
+  folder: paper
+  main: main.tex
+  engine: pdflatex
