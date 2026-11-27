@@ -1,5 +1,4 @@
-import Lax528502.TreeIndependence
-import Lax808846.Ram
+import Lax528502.DecompositionAlgorithms
 
 /-!
 ---
@@ -18,24 +17,20 @@ addition of $2$ includes the cases $n=0$ and $n=1$.
 
 namespace Lax528502.TreeIndependenceBound
 
-open Lax228581.TwinWidth Lax228581.Treewidth Lax808846.Ram TreeIndependence
+open DecompositionAlgorithms Lax228581.TwinWidth Lax228581.Treewidth Lax808846.Ram TreeIndependence
 
-/-- A single program constructs a tree and its bags in time n to an exponent
-linear in t. The word-width threshold is fixed by the input parameters. -/
+variable {V : Type} [Fintype V] [DecidableEq V]
+
+/-- For t ≥ 2, excluding an induced K_{t,t} bounds the tree-independence number. -/
+axiom treeIndependence_le (G : SimpleGraph V) (t : ℕ) (ht : 2 ≤ t)
+    (hfree : InducedBicliqueFree G t) (h : HasTwinWidthAtMost G 2) :
+    treeIndependenceNumber G ≤ 84 * (t - 1)
+
+/-- Given a 2-sequence, find a tree decomposition with the stated bag bound in time n^{O(t)}. -/
 axiom construct :
     ∃ (program : Program) (c : ℕ), 0 < c ∧
-      ∀ {V : Type} [Fintype V] [DecidableEq V] {n : ℕ} (order : Fin n ≃ V)
-        (G : SimpleGraph V) (S : PartitionSequence G 2) (t : ℕ),
-        2 ≤ t → InducedBicliqueFree G t →
-        ∀ w : ℕ, (n + 2) ^ (c * t) < 2 ^ w →
-          ∃ (D : TreeDecomposition G) (m : ℕ) (nodes : Fin m ≃ D.Node)
-            (steps : ℕ), BagBound D (84 * (t - 1)) ∧ steps ≤ (n + 2) ^ (c * t) ∧
-              RunsTo w program (ContractionInput.tape (t :: ContractionInput.encode order G S))
-                (TreeIndependence.encode order D nodes) steps
-
-/-- Excluding an induced biclique bounds the independence number of the bags. -/
-axiom treeIndependence_le {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-    (t : ℕ) (ht : 2 ≤ t) (hfree : InducedBicliqueFree G t) (h : HasTwinWidthAtMost G 2) :
-    treeIndependenceNumber G ≤ 84 * (t - 1)
+      ∀ (I : GraphWithTwoSequence) (t : ℕ), 2 ≤ t → InducedBicliqueFree I.graph t →
+        ∃ D : TreeDecomposition I.graph, bagIndependenceNumber D ≤ 84 * (t - 1) ∧
+          OutputsTreeDecompositionWithin program I t D ((I.n + 2) ^ (c * t))
 
 end Lax528502.TreeIndependenceBound

@@ -4,7 +4,7 @@ import Lax528502Proofs.OptimizationStack
 
 namespace Lax528502Proofs.OptimizationAlgorithms
 
-open Lax528502 Lax528502.GraphProblems Lax528502.MimWidth Lax759944.RamPolytime
+open Lax528502 Lax528502.DecompositionAlgorithms Lax528502.GraphProblems Lax528502.MimWidth Lax759944.RamPolytime
 open WordPrograms WordEnumeration
 
 set_option genInjectivity false in
@@ -31,14 +31,14 @@ The program reads the problem tag and invokes the corresponding
 polynomial-time word RAM with the graph, its computed decomposition,
 and any weights or marked vertices supplied on the tape.
 -/
-theorem optimization (w : ℕ) (branch : Tape → Tape) (hb : RamPolytime branch) :
-    ∃ f : Tape → Tape, RamPolytime f ∧ ∀ x n (G : SimpleGraph (Fin n)) (T : Option (OptimizationStack.Tree n)),
-      (ContractionInput.graph (Equiv.refl _) G).IsPrefix x → branch x=MimWidth.encode (Equiv.refl _) T →
-      Decomposes G w T → ∀ P : Problem n, P.Answer G (f (input x P)) := by
-  obtain ⟨dom,hd,d⟩ := BoundedMimAlgorithms.domination w branch hb
-  obtain ⟨con,hc,c⟩ := BoundedMimAlgorithms.connectedDominating w branch hb
-  obtain ⟨path,hp,p⟩ := BoundedMimAlgorithms.longestInducedPath w branch hb
-  obtain ⟨feedback,hf,b⟩ := BoundedMimAlgorithms.feedback w branch hb
+theorem optimization (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun {n} G input =>
+        ∀ problem : Problem n, algorithm.FindsOptimum problem G input := by
+  obtain ⟨⟨dom, hd⟩, d⟩ := BoundedMimAlgorithms.domination w decomposition
+  obtain ⟨⟨con, hc⟩, c⟩ := BoundedMimAlgorithms.connectedDominating w decomposition
+  obtain ⟨⟨path, hp⟩, p⟩ := BoundedMimAlgorithms.longestInducedPath w decomposition
+  obtain ⟨⟨feedback, hf⟩, b⟩ := BoundedMimAlgorithms.feedback w decomposition
   let raw : Realizes frame Request.raw := first (identity frame)
   let problem : Realizes frame (fun r => r.problem.words) := rest (identity frame)
   let tag := head problem
@@ -52,8 +52,9 @@ theorem optimization (w : ℕ) (branch : Tape → Tape) (hb : RamPolytime branch
     apply (WordPrograms.branch (WordPrograms.compare tag (literal frame 3)) dRun larger).congr
     rintro ⟨n,x,P⟩; cases P <;> simp [dispatch,Problem.words]
   obtain ⟨f,poly,eq⟩ := run
-  refine ⟨f,poly,?_⟩
+  refine ⟨⟨f,poly⟩, ?_⟩
   intro x n G T pref tree dec P
+  change P.Answer G (f (input x P))
   rw [show f (input x P)=dispatch dom con path feedback ⟨n,x,P⟩ from eq ⟨n,x,P⟩]
   cases P with
   | dominating => exact d x n G T pref tree dec _ (Or.inl rfl)

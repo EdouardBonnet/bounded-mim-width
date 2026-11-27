@@ -1,7 +1,4 @@
-import Lax528502.ContractionInput
-import Lax528502.MimWidth
-import Lax528502.GraphProblems
-import Lax759944.RamPolytime
+import Lax528502.DecompositionAlgorithms
 
 /-!
 ---
@@ -22,56 +19,45 @@ same subroutine handle all 7 optimization problems.
 
 namespace Lax528502.BoundedMimAlgorithms
 
-open Lax759944.RamPolytime Lax183560 GraphProblems
+open DecompositionAlgorithms GraphProblems
 
 /-- A polynomial-time branch-decomposition routine suffices for fixed-color decision. -/
-axiom fixedColoring (w k : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
-        ∃ b : Bool, solve x = [b.toNat] ∧ (b = true ↔ G.Colorable k)
+axiom fixedColoring (w k : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun G input =>
+        algorithm.Decides input (G.Colorable k)
 
 /-- The three domination variants that allow the selected set to be disconnected. -/
-axiom domination (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
-        ∀ P : Problem n, (P = .dominating ∨ P = .totalDominating ∨ P = .independentDominating) →
-          P.Answer G (solve (input x P))
+axiom domination (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun {n} G input =>
+        ∀ problem : Problem n,
+          (problem = .dominating ∨ problem = .totalDominating ∨ problem = .independentDominating) →
+          algorithm.FindsOptimum problem G input
 
 /-- A polynomial-time branch-decomposition routine suffices to find a minimum connected dominating set. -/
-axiom connectedDominating (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
-        Problem.connectedDominating.Answer G (solve x)
+axiom connectedDominating (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun G input =>
+        Problem.connectedDominating.Answer G (algorithm.run input)
 
 /-- A polynomial-time branch-decomposition routine suffices to find a longest induced path. -/
-axiom longestInducedPath (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
-        Problem.longestInducedPath.Answer G (solve x)
+axiom longestInducedPath (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun G input =>
+        Problem.longestInducedPath.Answer G (algorithm.run input)
 
 /-- A common word RAM minimizes deletion weight or hits all cycles through a marked vertex set. -/
-axiom feedback (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
-        (∀ cost : Fin n → ℕ, (Problem.weightedFeedback cost).Answer G (solve (input x (.weightedFeedback cost)))) ∧
-        (∀ marked : Finset (Fin n), (Problem.subsetFeedback marked).Answer G (solve (input x (.subsetFeedback marked))))
+axiom feedback (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun {n} G input =>
+        (∀ weight : Fin n → ℕ, algorithm.FindsOptimum (.weightedFeedback weight) G input) ∧
+        (∀ marked : Finset (Fin n), algorithm.FindsOptimum (.subsetFeedback marked) G input)
 
 /-- A common solver for every optimization problem in the corollary. -/
-axiom optimization (w : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x = MimWidth.encode (Equiv.refl _) T → MimWidth.Decomposes G w T →
-        ∀ P : Problem n, P.Answer G (solve (input x P))
+axiom optimization (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun {n} G input =>
+        ∀ problem : Problem n, algorithm.FindsOptimum problem G input
 
 end Lax528502.BoundedMimAlgorithms

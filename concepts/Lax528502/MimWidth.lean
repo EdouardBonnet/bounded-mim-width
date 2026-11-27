@@ -41,6 +41,11 @@ def Decomposes (G : SimpleGraph V) (k : ℕ) : Option (BranchDecompositions.Bina
   | none => IsEmpty V
   | some T => T.Valid Finset.univ ∧ T.cutWidth (cutMim G) ≤ k
 
+/-- The leaves of the branch tree are the vertices of G and every cut has
+mim-width at most the stated bound. The empty graph has an empty tree. -/
+abbrev IsBranchDecompositionOfWidthAtMost (G : SimpleGraph V) (T : Option (BranchDecompositions.BinaryTree V))
+    (widthAtMost : ℕ) : Prop := Decomposes G widthAtMost T
+
 /-- The minimum width of a branch decomposition. -/
 noncomputable def mimWidth (G : SimpleGraph V) : ℕ :=
   sInf {k | ∃ T, Decomposes G k T}

@@ -15,8 +15,7 @@ Compose the reduction to disjoint paths on a DAG with the clique construction.
 The latter supplies a 2-sequence on every output.
 -/
 theorem hardness_with_sequence (A : Language) (hA : A ∈ NP) :
-    ∃ f : Word → Word, Nonempty (Turing.TM2ComputableInPolyTime id id f) ∧
-      ∀ x, f x ∈ wellFormed ∧ (x ∈ A ↔ f x ∈ minimumColoring) := by
+    PolynomialManyOneReduction A minimumColoringWithTwoSequence (withOutputsIn := validColoringInstances) := by
   obtain ⟨g, hg, hgcorrect⟩ := DisjointPaths.np_complete.2 A hA
   obtain ⟨_, f, _, hf, _, hcorrect⟩ := ColoringReduction.reduce
   refine ⟨f ∘ g, Lax218471.Combinators.comp hg hf, ?_⟩
@@ -30,7 +29,7 @@ conclusion: Lax528502.MinimumColoring.np_complete
 ---
 Combine the coloring verifier with the promise-preserving reduction.
 -/
-theorem np_complete : NPComplete minimumColoring := by
+theorem np_complete : NPComplete minimumColoringWithTwoSequence := by
   refine ⟨ColoringReduction.membership, ?_⟩
   intro A hA
   obtain ⟨f, hf, h⟩ := Lax528502.MinimumColoring.hardness_with_sequence A hA

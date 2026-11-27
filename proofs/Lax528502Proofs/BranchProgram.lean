@@ -7,7 +7,7 @@ import Mathlib.Data.Nat.Size
 
 namespace Lax528502Proofs.BranchProgram
 
-open Lax528502 Lax528502.AuxiliaryTree Lax228581.TwinWidth Lax808846.Ram
+open Lax528502 Lax528502.DecompositionAlgorithms Lax528502.AuxiliaryTree Lax228581.TwinWidth Lax808846.Ram
 open Lax759944.RamPolytime Lax759944.BinaryWordEncoding Polynomial
 
 /-- Drop the distinction between the two kinds of forks. -/
@@ -96,23 +96,21 @@ binary tree. On its prefix encoding the final RAM pass takes 4 instructions
 per token plus 3 instructions for initialization and termination.
 -/
 theorem construct :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ {V : Type} [Fintype V] [DecidableEq V] {n : ℕ} (order : Fin n ≃ V)
-        (G : SimpleGraph V) (S : PartitionSequence G 2),
-        ∃ T, MimWidth.Decomposes G 8 T ∧
-          solve (ContractionInput.encode order G S) = MimWidth.encode order T := by
+    ∃ algorithm : PolynomialTimeAlgorithm, ∀ I : GraphWithTwoSequence,
+      ∃ T, MimWidth.IsBranchDecompositionOfWidthAtMost I.graph T 8 ∧
+        algorithm.OutputsBranchDecomposition I T := by
   obtain ⟨build, hbuild, hcorrect⟩ := AuxiliaryTree.construct
   let eqv := Lax759944.TuringRamPolytimeEquivalence.ramPolytime_iff_turingPolytime
-  refine ⟨forget ∘ build, (eqv _).2 (Lax218471.Combinators.comp
+  refine ⟨⟨forget ∘ build, (eqv _).2 (Lax218471.Combinators.comp
     (ea := Lax759944.BinaryWordEncoding.encode) (eb := Lax759944.BinaryWordEncoding.encode)
-    (ec := Lax759944.BinaryWordEncoding.encode) ((eqv _).1 hbuild) ((eqv _).1 forget_polytime)), ?_⟩
-  intro V _ _ n order G S
-  obtain ⟨h, hc, he⟩ := hcorrect order G S
-  refine ⟨h.map Tree.refine, BinaryRefinement.width_le_eight G h hc, ?_⟩
-  change forget (build _) = _
+    (ec := Lax759944.BinaryWordEncoding.encode) ((eqv _).1 hbuild) ((eqv _).1 forget_polytime))⟩, ?_⟩
+  intro I
+  obtain ⟨h, hc, he⟩ := hcorrect I.order I.graph I.sequence
+  refine ⟨h.map Tree.refine, BinaryRefinement.width_le_eight I.graph h hc, ?_⟩
+  change forget (build (ContractionInput.encode I.order I.graph I.sequence)) = _
   rw [he]
   cases h with
   | none => rfl
-  | some h => exact forget_word order h
+  | some h => exact forget_word I.order h
 
 end Lax528502Proofs.BranchProgram

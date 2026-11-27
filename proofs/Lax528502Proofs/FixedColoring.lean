@@ -6,7 +6,7 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace Lax528502Proofs.FixedColoring
 
-open Lax759944.RamPolytime Lax528502 Lax528502.MimWidth Lax183560
+open Lax759944.RamPolytime Lax528502 Lax528502.DecompositionAlgorithms Lax528502.MimWidth Lax183560
 open ContextNumbers ContextMaps ContextSums ListTables TableMachine TableOps
 open DecompositionTape IntervalColors RuleEncoding
 
@@ -38,19 +38,19 @@ A state gives one such representative for each color. A fixed polynomial
 number of word-RAM rounds combines compatible child states over intervals
 of the branch-tree word, including the empty graph and zero colors.
 -/
-theorem fixedColoring (w k : ℕ) (branch : List ℕ → List ℕ) (hb : RamPolytime branch) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (x : List ℕ) (n : ℕ) (G : SimpleGraph (Fin n)) (T : Option (BranchDecompositions.BinaryTree (Fin n))),
-        (ContractionInput.graph (Equiv.refl _) G).IsPrefix x →
-        branch x=encode (Equiv.refl _) T → Decomposes G w T →
-        ∃ b : Bool, solve x=[b.toNat] ∧ (b=true ↔ G.Colorable k) := by
+theorem fixedColoring (w k : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun G input =>
+        algorithm.Decides input (G.Colorable k) := by
+  obtain ⟨branch, hb⟩ := decomposition
   classical
   obtain ⟨build,poly,written⟩ := TableMachine.compile (rules w k)
   let prepare (xs : List ℕ) := padded 0 xs++branch xs
   let solve := RuleMachine.solve ∘ build ∘ prepare
   have hp : RamPolytime prepare := ForkProgram.append (padded_poly 0) hb
-  refine ⟨solve,ReductionBoundary.compose (ReductionBoundary.compose hp poly) RuleMachine.polynomial,?_⟩
+  refine ⟨⟨solve,ReductionBoundary.compose (ReductionBoundary.compose hp poly) RuleMachine.polynomial⟩, ?_⟩
   intro x n G T pref branchWord valid
+  change branch x = encode (Equiv.refl _) T at branchWord
   let s : Sample := ⟨n,G,x,pref,T⟩
   have inputWord : prepare x=tape s := by simp only [prepare,branchWord,tape,labels,s]
   have ok := ColorDerivations.decision (layout w k s) G T rfl valid
@@ -58,6 +58,7 @@ theorem fixedColoring (w k : ℕ) (branch : List ℕ → List ℕ) (hb : RamPoly
     change RuleMachine.solve (build (prepare x))=_
     rw [inputWord,written s]; exact ok
   refine ⟨decide (G.Colorable k),?_,by simp⟩
+  change solve x = _
   rw [result]; by_cases yes : G.Colorable k <;> simp [RuleMachine.truth,yes]
 
 end Lax528502Proofs.FixedColoring

@@ -26,6 +26,7 @@ def binary (words : List ℕ) : Word :=
     | .zero => [false, false]
     | .one => [false, true]
 
+/-- A graph, a witnessing 2-sequence, and the positive number of colors supplied as input. -/
 structure Instance where
   n : ℕ
   graph : SimpleGraph (Fin n)
@@ -38,9 +39,22 @@ noncomputable def Instance.words (I : Instance) : List ℕ :=
 
 noncomputable def Instance.bits (I : Instance) : Word := binary I.words
 
-def wellFormed : Language := {w | ∃ I : Instance, I.bits = w}
+/-- Encodings of all valid instances, including graphs that require more colors. -/
+def validColoringInstances : Language := {w | ∃ I : Instance, I.bits = w}
 
-def minimumColoring : Language :=
+/-- Minimum Coloring with a given 2-sequence and the color bound as part of the input. -/
+def minimumColoringWithTwoSequence : Language :=
   {w | ∃ I : Instance, I.bits = w ∧ I.graph.Colorable I.colors}
+
+/-- A polynomial many-one reduction whose output satisfies the promise on every input. -/
+def PolynomialManyOneReduction (source target : Language) (withOutputsIn : Language) : Prop :=
+  ∃ f : Word → Word, Nonempty (Turing.TM2ComputableInPolyTime id id f) ∧
+    ∀ x, f x ∈ withOutputsIn ∧ (x ∈ source ↔ f x ∈ target)
+
+/-- The promise language of the coloring verifier. -/
+abbrev wellFormed := validColoringInstances
+
+/-- The target language of the coloring reduction. -/
+abbrev minimumColoring := minimumColoringWithTwoSequence
 
 end Lax528502.ColoringInstances

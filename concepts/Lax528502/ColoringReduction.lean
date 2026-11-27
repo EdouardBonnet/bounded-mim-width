@@ -34,9 +34,9 @@ axiom reduce :
       Nonempty (Turing.TM2ComputableInPolyTime id id f) ∧
       (∀ I : DisjointPaths.Instance, ram (I.bits.map Bool.toNat) = CliqueConstruction.words I) ∧
       ∀ x, (∃ I : ColoringInstances.Instance, ram (x.map Bool.toNat) = I.words ∧ f x = I.bits) ∧
-        (x ∈ DisjointPaths.language ↔ f x ∈ minimumColoring)
+        (x ∈ DisjointPaths.language ↔ f x ∈ minimumColoringWithTwoSequence)
 
 /-- Verifying a supplied sequence and a coloring gives membership in NP. -/
-axiom membership : minimumColoring ∈ NP
+axiom membership : minimumColoringWithTwoSequence ∈ NP
 
 end Lax528502.ColoringReduction

@@ -7,6 +7,7 @@ import Lax528502.ColoringGadgets
 import Lax528502.ColoringInstances
 import Lax528502.ColoringReduction
 import Lax528502.ContractionInput
+import Lax528502.DecompositionAlgorithms
 import Lax528502.DisjointPaths
 import Lax528502.Fringes
 import Lax528502.GraphAlgorithms

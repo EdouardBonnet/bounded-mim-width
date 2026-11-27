@@ -17,7 +17,7 @@ namespace Lax528502.TreeIndependence
 
 open Lax228581.Treewidth
 
-variable {V : Type} [Fintype V] [DecidableEq V]
+variable {V : Type} [DecidableEq V]
 
 /-- Exclusion of an induced complete bipartite graph with both sides of size t. -/
 def InducedBicliqueFree (G : SimpleGraph V) (t : ℕ) : Prop :=
@@ -29,9 +29,22 @@ def InducedBicliqueFree (G : SimpleGraph V) (t : ℕ) : Prop :=
 def BagBound {G : SimpleGraph V} (D : TreeDecomposition G) (k : ℕ) : Prop :=
   ∀ i, ∀ A ⊆ D.bag i, G.IsIndepSet (A : Set V) → A.card ≤ k
 
-/-- Minimum over the independence bounds of the decompositions of G. -/
+/-- The largest size of an independent set contained in a bag of the decomposition. -/
+noncomputable def bagIndependenceNumber {G : SimpleGraph V} (D : TreeDecomposition G) : ℕ := by
+  classical
+  letI := D.nodeFintype
+  exact (Finset.univ : Finset D.Node).sup fun i =>
+    ((D.bag i).powerset.filter fun A : Finset V => G.IsIndepSet (A : Set V)).sup Finset.card
+
+/-- Bounding the maximum is equivalent to bounding every independent set in every bag. -/
+theorem bagIndependenceNumber_le_iff {G : SimpleGraph V} (D : TreeDecomposition G) (k : ℕ) :
+    bagIndependenceNumber D ≤ k ↔ BagBound D k := by
+  classical
+  simp [bagIndependenceNumber, BagBound, Finset.sup_le_iff]
+
+/-- The minimum bag independence number over the tree decompositions of G. -/
 noncomputable def treeIndependenceNumber (G : SimpleGraph V) : ℕ :=
-  sInf {k | ∃ D : TreeDecomposition G, BagBound D k}
+  sInf (Set.range fun D : TreeDecomposition G => bagIndependenceNumber D)
 
 /-- Number of tree nodes, adjacency matrix of the tree, then the node-by-vertex
 bag membership matrix. The choice of node numbering belongs to the producer. -/

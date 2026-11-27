@@ -3,7 +3,7 @@ import Lax528502Proofs.ConnectedDomination
 
 namespace Lax528502Proofs.PathProgram
 
-open Lax528502 Lax528502.MimWidth Lax528502.GraphProblems Lax759944.RamPolytime
+open Lax528502 Lax528502.DecompositionAlgorithms Lax528502.MimWidth Lax528502.GraphProblems Lax759944.RamPolytime
 open WordPrograms WordEnumeration WordGraph RowEncoding WordLogic OptimizationTables
 
 variable {X : Type} {src : X → Tape} {n : X → ℕ} {G : (x : X) → SimpleGraph (Fin (n x))}
@@ -90,17 +90,19 @@ and some vertex has degree at most 1. Sparse representatives preserve
 degrees truncated at 3 across a cut. The table maximizes the number
 of selected vertices and returns their incidence vector.
 -/
-theorem solve (w : ℕ) (branch : Tape → Tape) (hb : RamPolytime branch) :
-    ∃ f : Tape → Tape, RamPolytime f ∧ ∀ x n (G : SimpleGraph (Fin n)) (T : Option (OptimizationStack.Tree n)),
-      (ContractionInput.graph (Equiv.refl _) G).IsPrefix x → branch x=MimWidth.encode (Equiv.refl _) T →
-      Decomposes G w T → Problem.longestInducedPath.Answer G (f x) := by
+theorem solve (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun G input =>
+        Problem.longestInducedPath.Answer G (algorithm.run input) := by
+  obtain ⟨branch, hb⟩ := decomposition
   let I (s : DominationProgram.Sample) := instanceFor w s.G
   obtain ⟨run,poly,out⟩ := OptimizationProgram.program (I := I) (evaluator DominationProgram.inputGraph w)
     DecompositionTape.Sample.tree DominationProgram.readTree
   let prepare (xs : Tape) := TableMachine.padded 0 xs++branch xs
   have pp : RamPolytime prepare := ForkProgram.append (TableMachine.padded_poly 0) hb
-  refine ⟨run ∘ prepare,ReductionBoundary.compose pp poly,?_⟩
+  refine ⟨⟨run ∘ prepare,ReductionBoundary.compose pp poly⟩, ?_⟩
   intro x n G T pref tree width
+  change branch x = MimWidth.encode (Equiv.refl _) T at tree
   let s : DominationProgram.Sample := ⟨n,G,x,pref,T⟩
   have raw : prepare x=DominationProgram.data s := by
     simp [prepare,tree,DominationProgram.data,DecompositionTape.tape,DecompositionTape.labels,s]

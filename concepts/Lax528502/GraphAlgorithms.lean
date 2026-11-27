@@ -1,6 +1,4 @@
-import Lax528502.ContractionInput
-import Lax759944.RamPolytime
-import Lax528502.GraphProblems
+import Lax528502.DecompositionAlgorithms
 
 /-!
 ---
@@ -12,26 +10,24 @@ supplied with a $2$-sequence. One can also find a minimum dominating, total
 dominating, independent dominating, or connected dominating set, a minimum-weight
 feedback vertex set, a minimum subset feedback vertex set, or a longest induced path.
 
-These are Corollaries 1.2 and 3.11. They apply the algorithms of Bergougnoux,
-Dreier, and Jaffke, Jaffke, Kwon, and Telle, and Bergougnoux, Papadopoulos,
-and Telle to the branch decomposition of Theorem 1.1.
+Corollaries 1.2 and 3.11 follow by applying the bounded-mim-width
+algorithms to the branch decomposition from Theorem 1.1.
 -/
 
 namespace Lax528502.GraphAlgorithms
 
-open Lax228581.TwinWidth Lax759944.RamPolytime GraphProblems
+open DecompositionAlgorithms Lax228581.TwinWidth GraphProblems
 
-/-- The color bound is fixed before the polynomial-time program is chosen. -/
+/-- For every fixed k, decide k-colorability from a 2-sequence in polynomial time. -/
 axiom fixedColoring (k : ℕ) :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (S : PartitionSequence G 2),
-        ∃ b : Bool, solve (ContractionInput.encode (Equiv.refl _) G S) = [b.toNat] ∧
-          (b = true ↔ G.Colorable k)
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (sequence : PartitionSequence G 2),
+        algorithm.Decides (numberedSequenceInput sequence) (G.Colorable k)
 
-/-- Construct an optimum for each of the 7 optimization problems. -/
+/-- One polynomial-time algorithm finds an optimum for each of the 7 problems. -/
 axiom optimization :
-    ∃ solve : List ℕ → List ℕ, RamPolytime solve ∧
-      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (S : PartitionSequence G 2) (P : Problem n),
-        P.Answer G (solve (input (ContractionInput.encode (Equiv.refl _) G S) P))
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (sequence : PartitionSequence G 2) (problem : Problem n),
+        algorithm.FindsOptimum problem G (numberedSequenceInput sequence)
 
 end Lax528502.GraphAlgorithms

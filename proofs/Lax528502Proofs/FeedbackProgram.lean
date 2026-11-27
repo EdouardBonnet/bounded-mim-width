@@ -4,7 +4,7 @@ import Lax528502.BoundedMimAlgorithms
 
 namespace Lax528502Proofs.FeedbackProgram
 
-open Lax528502 Lax528502.GraphProblems Lax528502.MimWidth Lax759944.RamPolytime
+open Lax528502 Lax528502.DecompositionAlgorithms Lax528502.GraphProblems Lax528502.MimWidth Lax759944.RamPolytime
 open WordPrograms WordEnumeration WordGraph RowEncoding WordLogic OptimizationTables
 open scoped Classical
 
@@ -85,12 +85,12 @@ cycle rank. Maximizing the binary weight of retained vertices minimizes
 the weight of the returned deletion set. Unit weights give the minimum
 subset feedback vertex set.
 -/
-theorem solve (w : ℕ) (branch : Tape → Tape) (hb : RamPolytime branch) :
-    ∃ f : Tape → Tape, RamPolytime f ∧ ∀ x n (G : SimpleGraph (Fin n)) (T : Option (OptimizationStack.Tree n)),
-      (ContractionInput.graph (Equiv.refl _) G).IsPrefix x → branch x=MimWidth.encode (Equiv.refl _) T →
-      Decomposes G w T →
-      (∀ cost : Fin n → ℕ, (Problem.weightedFeedback cost).Answer G (f (input x (.weightedFeedback cost)))) ∧
-      (∀ marked : Finset (Fin n), (Problem.subsetFeedback marked).Answer G (f (input x (.subsetFeedback marked)))) := by
+theorem solve (w : ℕ) (decomposition : PolynomialTimeAlgorithm) :
+    ∃ algorithm : PolynomialTimeAlgorithm,
+      GivenBranchDecomposition w decomposition fun {n} G input =>
+        (∀ weight : Fin n → ℕ, algorithm.FindsOptimum (.weightedFeedback weight) G input) ∧
+        (∀ marked : Finset (Fin n), algorithm.FindsOptimum (.subsetFeedback marked) G input) := by
+  obtain ⟨branch, hb⟩ := decomposition
   let base : Realizes prepared (DominationProgram.data ∘ Sample.base) := first (identity prepared)
   let I (s : Sample) : Instance w := ⟨s.base.n,s.base.G,FeedbackProfiles.system s.base.G s.extra.marked s.extra.cost w⟩
   have eval : Evaluator prepared I := FeedbackProfiles.evaluator (DominationProgram.inputGraph.recode Sample.base base) fields.1 fields.2 w
@@ -107,7 +107,7 @@ theorem solve (w : ℕ) (branch : Tape → Tape) (hb : RamPolytime branch) :
   have prepare : Realizes src (prepared ∘ Subtype.val) := packed (padded.append labels) extra
   obtain ⟨run,hr,result⟩ := prepare.comp (computation.pull Subtype.val)
   obtain ⟨flip,hf,flipEq⟩ := complementOutput
-  refine ⟨flip ∘ run,ReductionBoundary.compose hr hf,?_⟩
+  refine ⟨⟨flip ∘ run,ReductionBoundary.compose hr hf⟩, ?_⟩
   intro x n G T pref eq valid
   have answer (e : Extra n) : e.problem.Answer G (flip (run (input x e.problem))) := by
     let s : Sample := ⟨⟨n,G,x,pref,T⟩,e⟩

@@ -3,7 +3,7 @@ import Lax528502.TreeIndependenceBound
 
 namespace Lax528502Proofs.TreeBags
 
-open Lax528502 Lax528502.AuxiliaryTree Lax528502.TreeBags Lax528502.TreeIndependence
+open Lax528502 Lax528502.DecompositionAlgorithms Lax528502.AuxiliaryTree Lax528502.TreeBags Lax528502.TreeIndependence
 open Lax228581.TwinWidth Lax228581.Treewidth Lax808846.Ram
 
 variable {V : Type}
@@ -99,25 +99,23 @@ tree and bags of the decomposition.
 -/
 theorem construct :
     ∃ (program : Program) (c : ℕ), 0 < c ∧
-      ∀ {V : Type} [Fintype V] [DecidableEq V] {n : ℕ} (order : Fin n ≃ V)
-        (G : SimpleGraph V) (S : PartitionSequence G 2) (t : ℕ),
-        2 ≤ t → InducedBicliqueFree G t →
-        ∀ w : ℕ, (n+2) ^ (c*t) < 2^w →
-          ∃ (D : TreeDecomposition G) (m : ℕ) (ns : Fin m ≃ D.Node) (steps : ℕ),
-            BagBound D (84*(t-1)) ∧ steps ≤ (n+2) ^ (c*t) ∧
-              RunsTo w program (ContractionInput.tape (t :: ContractionInput.encode order G S))
-                (TreeIndependence.encode order D ns) steps := by
+      ∀ (I : GraphWithTwoSequence) (t : ℕ), 2 ≤ t → InducedBicliqueFree I.graph t →
+        ∃ D : TreeDecomposition I.graph, bagIndependenceNumber D ≤ 84 * (t - 1) ∧
+          OutputsTreeDecompositionWithin program I t D ((I.n + 2) ^ (c * t)) := by
   obtain ⟨p, c, hc, label⟩ := TreeBags.compute
   refine ⟨p, c, hc, ?_⟩
-  intro V _ _ n order G S t ht hfree w hw
-  obtain ⟨h, valid, encoded⟩ := label order G S t ht
-  obtain ⟨D, ns, edges, bags⟩ := TreeBags.decomposition G t ht hfree h valid
-  obtain ⟨steps, bound, run⟩ := encoded w hw
-  refine ⟨D, _, ns, steps, ?_, bound, ?_⟩
-  · intro v
+  intro I t ht hfree
+  obtain ⟨h, valid, encoded⟩ := label I.order I.graph I.sequence t ht
+  obtain ⟨D, ns, edges, bags⟩ := TreeBags.decomposition I.graph t ht hfree h valid
+  refine ⟨D, ?_, _, ns, ?_⟩
+  · apply (bagIndependenceNumber_le_iff D _).mpr
+    intro v
     obtain ⟨i, rfl⟩ := ns.surjective v
     rw [bags i]
-    exact TreeBags.bag_bound G t ht hfree h valid i
-  · simpa only [TreeIndependence.encode, word, edges, bags] using run
+    exact TreeBags.bag_bound I.graph t ht hfree h valid i
+  · intro w hw
+    obtain ⟨steps, bound, run⟩ := encoded w hw
+    refine ⟨steps, bound, ?_⟩
+    simpa only [GraphWithTwoSequence.input, TreeIndependence.encode, word, edges, bags] using run
 
 end Lax528502Proofs.TreeBags

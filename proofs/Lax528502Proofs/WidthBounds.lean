@@ -10,17 +10,26 @@ open Lax528502 Lax228581.TwinWidth TreeIndependence
 
 /--
 ---
+conclusion: Lax528502.MimWidthBound.exists_branchDecomposition
+---
+Refine the tree of auxiliary parts to a binary tree. Every cut of this
+branch decomposition has mim-width at most 8.
+-/
+theorem exists_branchDecomposition {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (h : HasTwinWidthAtMost G 2) : ∃ T, MimWidth.IsBranchDecompositionOfWidthAtMost G T 8 := by
+  obtain ⟨S⟩ := h
+  obtain ⟨tree, parts⟩ := PartitionHierarchy.exists_tree G S
+  exact ⟨_, BinaryRefinement.width_le_eight G tree (AuxiliaryTree.certified_of parts)⟩
+
+/--
+---
 conclusion: Lax528502.MimWidthBound.mimWidth_le_eight
 ---
-Refine the tree of auxiliary parts to a binary tree. Its cuts witness the
-bound in the minimum over branch decompositions.
+The graph's mim-width is the minimum over its branch decompositions.
 -/
 theorem mimWidth_le_eight {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-    (h : HasTwinWidthAtMost G 2) : MimWidth.mimWidth G ≤ 8 := by
-  obtain ⟨S⟩ := h
-  obtain ⟨h,valid⟩ := PartitionHierarchy.exists_tree G S
-  exact Nat.sInf_le (show ∃ T, MimWidth.Decomposes G 8 T from
-    ⟨_,BinaryRefinement.width_le_eight G h (AuxiliaryTree.certified_of valid)⟩)
+    (h : HasTwinWidthAtMost G 2) : MimWidth.mimWidth G ≤ 8 :=
+  Nat.sInf_le (m := 8) (MimWidthBound.exists_branchDecomposition G h)
 
 /--
 ---
@@ -36,8 +45,9 @@ theorem treeIndependence_le {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGr
   obtain ⟨h,parts⟩ := PartitionHierarchy.exists_tree G S
   have valid := AuxiliaryTree.certified_of parts
   obtain ⟨D,number,_,bags⟩ := TreeBags.decomposition G t ht hfree h valid
-  apply Nat.sInf_le (m := 84 * (t - 1))
-  refine ⟨D,?_⟩
+  have minimum : treeIndependenceNumber G ≤ bagIndependenceNumber D := Nat.sInf_le ⟨D, rfl⟩
+  apply minimum.trans
+  apply (bagIndependenceNumber_le_iff D _).mpr
   intro u
   obtain ⟨j,rfl⟩ := number.surjective u
   rw [bags j]

@@ -3,7 +3,7 @@ import Lax429075.Reductions
 
 /-!
 ---
-title: Minimum Coloring is NP-complete at twin-width 2
+title: Minimum Coloring is NP-complete on graphs of twin-width at most 2
 type: theorem
 ---
 When $k$ is part of the input, deciding whether $G$ is $k$-colorable is
@@ -17,12 +17,11 @@ namespace Lax528502.MinimumColoring
 open Lax434930.PolynomialTime Lax434930.NondeterministicPolynomialTime
 open Lax429075.Reductions ColoringInstances
 
-/-- Every output belongs to the class and carries its own 2-sequence. -/
-axiom hardness_with_sequence (A : Language) (hA : A ∈ NP) :
-    ∃ f : Word → Word, Nonempty (Turing.TM2ComputableInPolyTime id id f) ∧
-      ∀ x, f x ∈ wellFormed ∧ (x ∈ A ↔ f x ∈ minimumColoring)
+/-- Minimum Coloring is NP-complete even when the input supplies a 2-sequence. -/
+axiom np_complete : NPComplete minimumColoringWithTwoSequence
 
-/-- NP-completeness under polynomial many-one reductions. -/
-axiom np_complete : NPComplete minimumColoring
+/-- The reduction supplies a valid 2-sequence on both yes and no instances. -/
+axiom hardness_with_sequence (A : Language) (hA : A ∈ NP) :
+    PolynomialManyOneReduction A minimumColoringWithTwoSequence (withOutputsIn := validColoringInstances)
 
 end Lax528502.MinimumColoring
